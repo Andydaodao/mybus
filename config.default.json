@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "cityId": "034",
+  "trips": [
+    {
+      "id": "am-home",
+      "label": "早上 · 去地铁",
+      "lineName": "1006",
+      "stopName": "高设路东靖路",
+      "towardsStop": "金京路源华路",
+      "resolved": {
+        "lineId": "21283603701",
+        "direction": 0,
+        "sourceDestination": "源华路双桥路",
+        "stationId": "021-883",
+        "physicalStopId": "6aeaf5a5cebe4625b24480cdc00c9e00",
+        "targetOrder": 8,
+        "towardsOrder": 11,
+        "lat": 31.294626,
+        "lng": 121.617846,
+        "firstTime": "06:20",
+        "lastTime": "20:15",
+        "resolvedAt": "2026-12-15T14:25:28.298639+00:00"
+      }
+    },
+    {
+      "id": "pm-home",
+      "label": "晚上 · 回家",
+      "lineName": "1006",
+      "stopName": "巨峰路金京路",
+      "towardsStop": "高设路东靖路",
+      "resolved": {
+        "lineId": "21283603701",
+        "direction": 0,
+        "sourceDestination": "源华路双桥路",
+        "stationId": "021-4864",
+        "physicalStopId": "6cf5876a9ed24f768d9513559fe2fa50",
+        "targetOrder": 4,
+        "towardsOrder": 8,
+        "lat": 31.281956,
+        "lng": 121.611146,
+        "firstTime": "06:20",
+        "lastTime": "20:15",
+        "resolvedAt": "2026-12-15T14:25:28.298767+00:00"
+      }
+    }
+  ]
+}
