@@ -1,0 +1,26 @@
+{
+  "reviewedAt": "2026-12-15T14:06:37.909426+00:00",
+  "repository": "https://github.com/ark930/shanghai-bus",
+  "defaultBranch": "master",
+  "pushedAt": "2019-05-18T13:12:47Z",
+  "license": null,
+  "codeCopied": false,
+  "projectExecuted": false,
+  "files": [
+    {
+      "path": "bus.py",
+      "sha256": "3da23e45c7391f8bb8b1d6bc8b749a93e79de2fe36fa0bc24dfad24ac2665daa",
+      "sourceUrl": "https://github.com/ark930/shanghai-bus/blob/master/bus.py"
+    },
+    {
+      "path": "bus_routers.py",
+      "sha256": "72a3617d67f2b3715f287161bb7d8ab9d2c595be37594ca5481f18563ac6d136",
+      "sourceUrl": "https://github.com/ark930/shanghai-bus/blob/master/bus_routers.py"
+    },
+    {
+      "path": "router.py",
+      "sha256": "47c5733a3199692bfa2d6a2ac097ad90dd63e3831cd75f4f99af3668f2347019",
+      "sourceUrl": "https://github.com/ark930/shanghai-bus/blob/master/router.py"
+    }
+  ]
+}

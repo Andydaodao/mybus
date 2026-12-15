@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#176449">
+  <title>MyBus · 我的公交站牌</title>
+  <link rel="stylesheet" href="./style.css?v=4">
+</head>
+<body>
+  <main>
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="MyBus 首页">
+        <span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="5" y="3" width="14" height="16" rx="4"/><path d="M5 11h14M9 6h6M7 19v2m10-2v2"/><circle cx="8.5" cy="15.5" r=".75"/><circle cx="15.5" cy="15.5" r=".75"/></svg></span>
+        <span>MyBus<span class="brand-subtitle">我的公交站牌</span></span>
+      </a>
+      <span class="preview-tag"><span aria-hidden="true">●</span> 每天的两趟车</span>
+    </header>
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow" id="line-title">MYBUS · 我的通勤</p>
+      <h1 id="page-title">出门前，看一眼。</h1>
+      <p class="intro-description">早上去地铁，晚上回家。下一辆公交，心里有数。</p>
+      <div class="station"><span class="station-dot" aria-hidden="true"></span><strong id="active-station">正在读取通勤设置…</strong><span id="active-scene">早晚两趟车</span></div>
+    </section>
+    <div class="query-bar">
+      <p id="status" role="status" aria-live="polite">打开后自动查询实时到站</p>
+      <button id="test-chelaile" type="button" disabled><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M6.1 7a7 7 0 0 1 11.6-1L20 9M4 15l2.3 3A7 7 0 0 0 17.9 17"/></svg><span id="button-label">正在读取</span></button>
+    </div>
+    <section id="arrivals" class="arrivals" aria-label="早晚通勤到站信息"></section>
+    <aside id="query-consent" class="preview-note" hidden><strong>连接一次，以后打开就能看</strong><p>同意向 ts-api.tundrey.com 发送这两趟车的线路、站台 ID 和公交站坐标，查询实时到站；不读取你的实时定位。</p><button id="allow-query" type="button">同意并查询到站 <span aria-hidden="true">→</span></button></aside>
+    <div class="source-note"><span class="source-dot" aria-hidden="true"></span><p>来源：车来了候选服务<br><span>源更新时间未知 · 到站预测以实际车况为准</span></p></div>
+    <aside class="preview-note usage-note"><strong>两趟车，固定顺序。</strong><p>先早上，后晚上。打开自动查询，前台每分钟更新。</p></aside>
+    <details class="settings-panel"><summary>通勤设置</summary><div class="settings-actions"><button id="import-config" type="button">导入通勤设置</button><button id="export-config" type="button" hidden>导出通勤设置</button><input id="config-file" type="file" accept="application/json,.json" hidden><span>设置仅保存在本机浏览器</span></div></details>
+    <details class="diagnostics"><summary>查看接口诊断</summary><p>用于排查查询失败。正常使用看上方站牌即可。</p><pre id="result">尚未查询</pre></details>
+    <footer>MyBus · 少等一会儿，再出发。</footer>
+  </main>
+  <script type="module" src="./app.js?v=5"></script>
+</body>
+</html>

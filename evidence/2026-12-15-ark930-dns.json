@@ -1,0 +1,31 @@
+{
+  "capturedAt": "2026-12-15T14:06:56.071690+00:00",
+  "resolver": "https://cloudflare-dns.com/dns-query",
+  "query": {
+    "name": "shanghaicity.openservice.kankanews.com",
+    "type": "A"
+  },
+  "response": {
+    "Status": 3,
+    "TC": false,
+    "RD": true,
+    "RA": true,
+    "AD": false,
+    "CD": false,
+    "Question": [
+      {
+        "name": "shanghaicity.openservice.kankanews.com",
+        "type": 1
+      }
+    ],
+    "Authority": [
+      {
+        "name": "kankanews.com",
+        "type": 6,
+        "TTL": 180,
+        "data": "ns1.dnsv5.com. enterprise3dnsadmin.dnspod.com. 1788401109 3600 180 1209600 180"
+      }
+    ]
+  },
+  "interpretation": "Status 3 = NXDOMAIN at queried resolver"
+}

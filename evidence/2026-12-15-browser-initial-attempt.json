@@ -1,0 +1,9 @@
+{
+  "capturedAt": "2026-12-15T14:03:30.924292+00:00",
+  "origin": "http://127.0.0.1:8000",
+  "engine": "system WKWebView",
+  "browserCors": "NOT_CONFIRMED",
+  "realtimeEta": "NOT_CONFIRMED",
+  "runnerError": "110-second timeout before window.probeResult; no result and no CORS conclusion",
+  "followUp": "runner now waits for module readiness before clicking; re-test stored separately"
+}

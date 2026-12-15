@@ -1,0 +1,117 @@
+{
+  "browser" : "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko)",
+  "browserCors" : "PASS",
+  "directions" : [
+    {
+      "destination" : "申昆路枢纽站",
+      "direction" : 0,
+      "etaSeconds" : [
+
+      ],
+      "physicalStopId" : "2868ecd4156f42b4b4cd38bfbd5dcb00",
+      "realData" : true,
+      "sourceUpdatedAt" : null,
+      "stationId" : "021-15232",
+      "targetOrder" : 2,
+      "vehicleCount" : 5
+    },
+    {
+      "destination" : "延安东路外滩",
+      "direction" : 1,
+      "etaSeconds" : [
+        592,
+        928,
+        1577,
+        1975,
+        2494,
+        2848,
+        3414,
+        3415
+      ],
+      "physicalStopId" : "a1b4b122613046b89ea3b92ea901c1e9",
+      "realData" : true,
+      "sourceUpdatedAt" : null,
+      "stationId" : "021-15232",
+      "targetOrder" : 23,
+      "vehicleCount" : 9
+    }
+  ],
+  "finishedAt" : "2026-12-15T14:03:41.918Z",
+  "origin" : "http://127.0.0.1:8000",
+  "publicTestLine" : "上海 71 路",
+  "publicTestStop" : "西藏中路",
+  "realtimeEta" : "PASS",
+  "requests" : [
+    {
+      "browserReadSucceeded" : true,
+      "elapsedMs" : 3316,
+      "httpStatus" : 200,
+      "origin" : "http://127.0.0.1:8000",
+      "params" : {
+        "city_id" : "034",
+        "keyword" : "71"
+      },
+      "path" : "/v1/search",
+      "queriedAt" : "2026-12-15T14:03:31.578Z"
+    },
+    {
+      "browserReadSucceeded" : true,
+      "elapsedMs" : 704,
+      "httpStatus" : 200,
+      "origin" : "http://127.0.0.1:8000",
+      "params" : {
+        "city_id" : "034",
+        "line_id" : "21283603183"
+      },
+      "path" : "/v1/lines/detail",
+      "queriedAt" : "2026-12-15T14:03:35.897Z"
+    },
+    {
+      "browserReadSucceeded" : true,
+      "elapsedMs" : 518,
+      "httpStatus" : 200,
+      "origin" : "http://127.0.0.1:8000",
+      "params" : {
+        "city_id" : "034",
+        "lat" : "31.231006",
+        "line_id" : "21283603183",
+        "lng" : "121.474316",
+        "station_id" : "021-15232",
+        "target_order" : "2"
+      },
+      "path" : "/v1/lines/realtime",
+      "queriedAt" : "2026-12-15T14:03:37.603Z"
+    },
+    {
+      "browserReadSucceeded" : true,
+      "elapsedMs" : 710,
+      "httpStatus" : 200,
+      "origin" : "http://127.0.0.1:8000",
+      "params" : {
+        "city_id" : "034",
+        "line_id" : "21283603182"
+      },
+      "path" : "/v1/lines/detail",
+      "queriedAt" : "2026-12-15T14:03:39.125Z"
+    },
+    {
+      "browserReadSucceeded" : true,
+      "elapsedMs" : 473,
+      "httpStatus" : 200,
+      "origin" : "http://127.0.0.1:8000",
+      "params" : {
+        "city_id" : "034",
+        "lat" : "31.230776",
+        "line_id" : "21283603182",
+        "lng" : "121.474546",
+        "station_id" : "021-15232",
+        "target_order" : "23"
+      },
+      "path" : "/v1/lines/realtime",
+      "queriedAt" : "2026-12-15T14:03:40.841Z"
+    }
+  ],
+  "sourceUpdatedAt" : null,
+  "sourceUpdateDescription" : "源更新时间未知",
+  "startedAt" : "2026-12-15T14:03:31.578Z"
+}

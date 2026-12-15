@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-12-15T14:05:48.999+00:00",
+  "provider": "ark930",
+  "testScope": "public_test_stop_only; not user commute",
+  "records": [
+    {
+      "provider": "ark930",
+      "path": "/public/bus",
+      "params": {},
+      "origin": "https://andydaodao.github.io",
+      "startedAt": "2026-12-15T14:05:48.999+00:00",
+      "requestBody": null,
+      "elapsedMs": 9,
+      "fetchedAt": "2026-12-15T14:05:49.008+00:00",
+      "curlExitCode": 6,
+      "httpStatus": 0,
+      "networkTimingsMs": {
+        "dns": 0,
+        "connect": 0,
+        "tls": 0,
+        "firstByte": 0,
+        "total": 1
+      },
+      "transportError": "dns_failure",
+      "headers": {},
+      "body": null,
+      "nonJson": {
+        "bytes": 0,
+        "title": null
+      },
+      "corsHeaderAllowsOrigin": false,
+      "outcome": "transport_error",
+      "kind": "public_page_availability"
+    }
+  ],
+  "summary": {
+    "realtimeRequests": 0,
+    "http2xx": 0,
+    "validEtaResponses": 0,
+    "unknownResponses": 0,
+    "noVehicleResponses": 0,
+    "medianLatencyMs": null,
+    "p95LatencyMs": null,
+    "distinctRealtimeBodies": 0,
+    "directionObservations": {},
+    "longTermStabilityVerified": false,
+    "physicalArrivalAccuracyVerified": false,
+    "mainlandMobileNetworkVerified": false,
+    "userCommuteVerified": false
+  },
+  "finishedAt": "2026-12-15T14:05:49.009+00:00"
+}

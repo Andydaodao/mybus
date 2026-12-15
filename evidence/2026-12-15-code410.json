@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-12-15T13:49:06.162+00:00",
+  "provider": "code410",
+  "testScope": "public_test_stop_only; not user commute",
+  "records": [
+    {
+      "provider": "code410",
+      "path": "/api/traffic/bus",
+      "params": {
+        "city": "上海",
+        "site": "延安东路西藏中路"
+      },
+      "origin": "https://andydaodao.github.io",
+      "startedAt": "2026-12-15T13:49:06.163+00:00",
+      "requestBody": null,
+      "elapsedMs": 815,
+      "fetchedAt": "2026-12-15T13:49:06.978+00:00",
+      "curlExitCode": 0,
+      "httpStatus": 403,
+      "headers": {
+        "date": "Tue, 15 Dec 2026 13:49:06 GMT",
+        "content-type": "text/html; charset=UTF-8",
+        "cf-mitigated": "challenge"
+      },
+      "body": null,
+      "nonJson": {
+        "bytes": 5445,
+        "title": "Just a moment..."
+      },
+      "corsHeaderAllowsOrigin": false,
+      "outcome": "http_error",
+      "kind": "availability"
+    }
+  ],
+  "summary": {
+    "realtimeRequests": 0,
+    "http2xx": 0,
+    "validEtaResponses": 0,
+    "unknownResponses": 0,
+    "noVehicleResponses": 0,
+    "medianLatencyMs": null,
+    "p95LatencyMs": null,
+    "distinctRealtimeBodies": 0,
+    "longTermStabilityVerified": false,
+    "physicalArrivalAccuracyVerified": false,
+    "mainlandMobileNetworkVerified": false,
+    "userCommuteVerified": false
+  },
+  "stoppedBecause": "access_restricted_or_rate_limited; no challenge bypass",
+  "finishedAt": "2026-12-15T13:49:06.980+00:00"
+}

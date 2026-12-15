@@ -1,0 +1,160 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-12-15T13:50:26.961+00:00",
+  "provider": "apizero",
+  "testScope": "public_test_stop_only; not user commute",
+  "records": [
+    {
+      "provider": "apizero",
+      "path": "/api/bus-realtime",
+      "params": {},
+      "origin": "https://andydaodao.github.io",
+      "startedAt": "2026-12-15T13:50:26.961+00:00",
+      "requestBody": {
+        "type": "stations",
+        "city": "上海",
+        "station": "凯旋路"
+      },
+      "elapsedMs": 3636,
+      "fetchedAt": "2026-12-15T13:50:30.597+00:00",
+      "curlExitCode": 0,
+      "httpStatus": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "access-control-allow-origin": "https://andydaodao.github.io",
+        "access-control-allow-methods": "GET, POST, PUT, DELETE, OPTIONS",
+        "access-control-allow-headers": "Authorization, Content-Type, X-Request-Id, Accept, X-API-Key, X-Api-Key",
+        "date": "Tue, 15 Dec 2026 13:50:28 GMT",
+        "cache-control": "max-age=0"
+      },
+      "body": {
+        "code": 0,
+        "msg": "成功",
+        "data": {
+          "city": "上海",
+          "coord_type": "WGS-84",
+          "keyword": "凯旋路",
+          "count": 12,
+          "stations": [
+            {
+              "name": "凯旋路",
+              "station_id": "e8234fb434334b468e0a4e26954048aa",
+              "kind": "bus",
+              "queryable": true,
+              "lat": 31.209716,
+              "lng": 121.411326
+            },
+            {
+              "name": "凯旋路宜山路",
+              "station_id": "373af7b9782c4b9aa2607b97383e44a3",
+              "kind": "bus",
+              "queryable": true,
+              "lat": 31.189906,
+              "lng": 121.421826
+            },
+            {
+              "name": "凯旋路虹桥路",
+              "station_id": "1850c04e8b06403dbefeb35a59bdb5ff",
+              "kind": "bus",
+              "queryable": true,
+              "lat": 31.200436,
+              "lng": 121.415686
+            },
+            {
+              "name": "凯旋路汇川路",
+              "station_id": "90da960300d24f628ac5b7ff5aa2e28e",
+              "kind": "bus",
+              "queryable": true,
+              "lat": 31.222116,
+              "lng": 121.410306
+            },
+            {
+              "name": "凯旋路武夷路",
+              "station_id": "6b3a3dd5c8144dd4851b5f7cef92cc0d",
+              "kind": "bus",
+              "queryable": true,
+              "lat": 31.215516,
+              "lng": 121.412726
+            },
+            {
+              "name": "凯旋路延安西路",
+              "station_id": "53a82473808e4d8f9583d962c847a77e",
+              "kind": "bus",
+              "queryable": true,
+              "lat": 31.212956,
+              "lng": 121.412556
+            },
+            {
+              "name": "武夷路凯旋路",
+              "station_id": "d299e1c9d0744f1d97d76746bc93e2ca",
+              "kind": "bus",
+              "queryable": true,
+              "lat": 31.214626,
+              "lng": 121.414486
+            },
+            {
+              "name": "安顺路凯旋路",
+              "station_id": "21d2b190b0674a6fb4423a20d6c12ead",
+              "kind": "bus",
+              "queryable": true,
+              "lat": 31.203576,
+              "lng": 121.416356
+            },
+            {
+              "name": "虹桥路凯旋路",
+              "station_id": "b8b1cbac319d4965b4cc346ed6b2298e",
+              "kind": "bus",
+              "queryable": true,
+              "lat": 31.196836,
+              "lng": 121.420206
+            },
+            {
+              "name": "延安西路凯旋路",
+              "station_id": "b5e197a25bee40179fdaa3736070c332",
+              "kind": "bus",
+              "queryable": true,
+              "lat": 31.210456,
+              "lng": 121.413596
+            },
+            {
+              "name": "淮海西路凯旋路",
+              "station_id": "a406ee0694a045ed85083746fdb7903d",
+              "kind": "bus",
+              "queryable": true,
+              "lat": 31.198296,
+              "lng": 121.418406
+            },
+            {
+              "name": "吴中东路凯旋路",
+              "station_id": "58d0efeac3424479ac9367c7c171ec7d",
+              "kind": "bus",
+              "queryable": true,
+              "lat": 31.192306,
+              "lng": 121.419416
+            }
+          ]
+        },
+        "tips": "极数本源 · https://apizero.cn",
+        "request_id": "mxorcncecacf889e"
+      },
+      "corsHeaderAllowsOrigin": true,
+      "outcome": "ok",
+      "kind": "availability"
+    }
+  ],
+  "summary": {
+    "realtimeRequests": 0,
+    "http2xx": 0,
+    "validEtaResponses": 0,
+    "unknownResponses": 0,
+    "noVehicleResponses": 0,
+    "medianLatencyMs": null,
+    "p95LatencyMs": null,
+    "distinctRealtimeBodies": 0,
+    "longTermStabilityVerified": false,
+    "physicalArrivalAccuracyVerified": false,
+    "mainlandMobileNetworkVerified": false,
+    "userCommuteVerified": false
+  },
+  "finishedAt": "2026-12-15T13:50:30.599+00:00"
+}

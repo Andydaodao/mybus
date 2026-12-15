@@ -1,0 +1,30 @@
+{
+  "testScope" : "ui_only; no API requests",
+  "ui" : {
+    "cards" : [
+      {
+        "destination" : "申昆路枢纽站",
+        "direction" : 0,
+        "label" : "待查询",
+        "next" : "下一班时间待查询",
+        "queriedAt" : "西藏中路站 · 尚未查询",
+        "unit" : "",
+        "value" : "—"
+      },
+      {
+        "destination" : "延安东路外滩",
+        "direction" : 1,
+        "label" : "待查询",
+        "next" : "下一班时间待查询",
+        "queriedAt" : "西藏中路站 · 尚未查询",
+        "unit" : "",
+        "value" : "—"
+      }
+    ],
+    "diagnosticsCollapsed" : true,
+    "diagnosticVisible" : false,
+    "documentWidth" : 390,
+    "title" : "MyBus · 我的公交站牌",
+    "viewportWidth" : 390
+  }
+}

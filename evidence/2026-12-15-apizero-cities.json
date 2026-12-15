@@ -1,0 +1,2939 @@
+{
+  "schemaVersion": 1,
+  "provider": "apizero",
+  "testScope": "anonymous_public_city_discovery",
+  "captureMethod": "initial curl; no raw headers captured",
+  "records": [
+    {
+      "path": "/api/bus-realtime",
+      "requestBody": {
+        "type": "cities"
+      },
+      "httpStatus": 200,
+      "elapsedMs": 5289,
+      "body": {
+        "code": 0,
+        "msg": "cached",
+        "data": {
+          "count": 727,
+          "cities": [
+            {
+              "name": "北京",
+              "pinyin": "BeiJing"
+            },
+            {
+              "name": "上海",
+              "pinyin": "ShangHai"
+            },
+            {
+              "name": "广州",
+              "pinyin": "GuangZhou"
+            },
+            {
+              "name": "深圳",
+              "pinyin": "ShenZhen"
+            },
+            {
+              "name": "杭州",
+              "pinyin": "HangZhou"
+            },
+            {
+              "name": "天津",
+              "pinyin": "TianJin"
+            },
+            {
+              "name": "成都",
+              "pinyin": "ChengDu"
+            },
+            {
+              "name": "重庆",
+              "pinyin": "ChongQing"
+            },
+            {
+              "name": "佛山",
+              "pinyin": "FoShan"
+            },
+            {
+              "name": "青岛",
+              "pinyin": "QingDao"
+            },
+            {
+              "name": "郑州",
+              "pinyin": "ZhengZhou"
+            },
+            {
+              "name": "武汉",
+              "pinyin": "WuHan"
+            },
+            {
+              "name": "厦门",
+              "pinyin": "XiaMen"
+            },
+            {
+              "name": "中山",
+              "pinyin": "ZhongShan"
+            },
+            {
+              "name": "乌鲁木齐",
+              "pinyin": "WuLuMuQi"
+            },
+            {
+              "name": "东莞",
+              "pinyin": "DongGuan"
+            },
+            {
+              "name": "苏州",
+              "pinyin": "SuZhou"
+            },
+            {
+              "name": "瑞安",
+              "pinyin": "RuiAn"
+            },
+            {
+              "name": "惠州",
+              "pinyin": "HuiZhou"
+            },
+            {
+              "name": "兰州",
+              "pinyin": "LanZhou"
+            },
+            {
+              "name": "太原",
+              "pinyin": "TaiYuan"
+            },
+            {
+              "name": "南昌",
+              "pinyin": "NanChang"
+            },
+            {
+              "name": "许昌",
+              "pinyin": "XuChang"
+            },
+            {
+              "name": "开封",
+              "pinyin": "KaiFeng"
+            },
+            {
+              "name": "邯郸",
+              "pinyin": "HanDan"
+            },
+            {
+              "name": "焦作",
+              "pinyin": "JiaoZuo"
+            },
+            {
+              "name": "嘉兴",
+              "pinyin": "JiaXing"
+            },
+            {
+              "name": "南阳",
+              "pinyin": "NanYang"
+            },
+            {
+              "name": "安阳",
+              "pinyin": "AnYang"
+            },
+            {
+              "name": "商丘",
+              "pinyin": "ShangQiu"
+            },
+            {
+              "name": "驻马店",
+              "pinyin": "ZhuMaDian"
+            },
+            {
+              "name": "新乡",
+              "pinyin": "XinXiang"
+            },
+            {
+              "name": "沈阳",
+              "pinyin": "ShenYang"
+            },
+            {
+              "name": "张家口",
+              "pinyin": "ZhangJiaKou"
+            },
+            {
+              "name": "赣州",
+              "pinyin": "GanZhou"
+            },
+            {
+              "name": "南京",
+              "pinyin": "NanJing"
+            },
+            {
+              "name": "绍兴",
+              "pinyin": "ShaoXing"
+            },
+            {
+              "name": "昌吉",
+              "pinyin": "ChangJi"
+            },
+            {
+              "name": "宁波",
+              "pinyin": "NingBo"
+            },
+            {
+              "name": "济南",
+              "pinyin": "JiNan"
+            },
+            {
+              "name": "南宁",
+              "pinyin": "NanNing"
+            },
+            {
+              "name": "拉萨",
+              "pinyin": "LaSa"
+            },
+            {
+              "name": "福州",
+              "pinyin": "FuZhou"
+            },
+            {
+              "name": "石家庄",
+              "pinyin": "ShiJiaZhuang"
+            },
+            {
+              "name": "无锡",
+              "pinyin": "WuXi"
+            },
+            {
+              "name": "唐山",
+              "pinyin": "TangShan"
+            },
+            {
+              "name": "徐州",
+              "pinyin": "XuZhou"
+            },
+            {
+              "name": "常州",
+              "pinyin": "ChangZhou"
+            },
+            {
+              "name": "泉州",
+              "pinyin": "QuanZhou"
+            },
+            {
+              "name": "温州",
+              "pinyin": "WenZhou"
+            },
+            {
+              "name": "莆田",
+              "pinyin": "PuTian"
+            },
+            {
+              "name": "南通",
+              "pinyin": "NanTong"
+            },
+            {
+              "name": "大连",
+              "pinyin": "DaLian"
+            },
+            {
+              "name": "烟台",
+              "pinyin": "YanTai"
+            },
+            {
+              "name": "长春",
+              "pinyin": "ChangChun"
+            },
+            {
+              "name": "包头",
+              "pinyin": "BaoTou"
+            },
+            {
+              "name": "保定",
+              "pinyin": "BaoDing"
+            },
+            {
+              "name": "岳阳",
+              "pinyin": "YueYang"
+            },
+            {
+              "name": "鞍山",
+              "pinyin": "AnShan"
+            },
+            {
+              "name": "长沙",
+              "pinyin": "ChangSha"
+            },
+            {
+              "name": "三亚",
+              "pinyin": "SanYa"
+            },
+            {
+              "name": "淮安",
+              "pinyin": "HuaiAn"
+            },
+            {
+              "name": "呼和浩特",
+              "pinyin": "HuHeHaoTe"
+            },
+            {
+              "name": "西安",
+              "pinyin": "XiAn"
+            },
+            {
+              "name": "临沂",
+              "pinyin": "LinYi"
+            },
+            {
+              "name": "台州",
+              "pinyin": "TaiZhou"
+            },
+            {
+              "name": "吉林",
+              "pinyin": "JiLin"
+            },
+            {
+              "name": "精河县",
+              "pinyin": "JingHeXian"
+            },
+            {
+              "name": "贵阳",
+              "pinyin": "GuiYang"
+            },
+            {
+              "name": "昆明",
+              "pinyin": "KunMing"
+            },
+            {
+              "name": "泰安",
+              "pinyin": "TaiAn"
+            },
+            {
+              "name": "济宁",
+              "pinyin": "JiNing"
+            },
+            {
+              "name": "长治",
+              "pinyin": "ChangZhi"
+            },
+            {
+              "name": "香港",
+              "pinyin": "XiangGang"
+            },
+            {
+              "name": "沧州",
+              "pinyin": "CangZhou"
+            },
+            {
+              "name": "祁阳",
+              "pinyin": "QiYang"
+            },
+            {
+              "name": "银川",
+              "pinyin": "YinChuan"
+            },
+            {
+              "name": "洛阳",
+              "pinyin": "LuoYang"
+            },
+            {
+              "name": "阿勒泰",
+              "pinyin": "ALeTai"
+            },
+            {
+              "name": "吐鲁番",
+              "pinyin": "TuLuFan"
+            },
+            {
+              "name": "宝泉岭",
+              "pinyin": "BaoQuanLing"
+            },
+            {
+              "name": "盘锦",
+              "pinyin": "PanJin"
+            },
+            {
+              "name": "淄博",
+              "pinyin": "ZiBo"
+            },
+            {
+              "name": "秦皇岛",
+              "pinyin": "QinHuangDao"
+            },
+            {
+              "name": "哈尔滨",
+              "pinyin": "HaErBin"
+            },
+            {
+              "name": "威海",
+              "pinyin": "WeiHai"
+            },
+            {
+              "name": "潮州",
+              "pinyin": "ChaoZhou"
+            },
+            {
+              "name": "淮南",
+              "pinyin": "HuaiNan"
+            },
+            {
+              "name": "陇南",
+              "pinyin": "LongNan"
+            },
+            {
+              "name": "丽江",
+              "pinyin": "LiJiang"
+            },
+            {
+              "name": "日照",
+              "pinyin": "RiZhao"
+            },
+            {
+              "name": "辽阳",
+              "pinyin": "LiaoYang"
+            },
+            {
+              "name": "海口",
+              "pinyin": "HaiKou"
+            },
+            {
+              "name": "内江",
+              "pinyin": "NeiJiang"
+            },
+            {
+              "name": "牡丹江",
+              "pinyin": "MuDanJiang"
+            },
+            {
+              "name": "绵阳",
+              "pinyin": "MianYang"
+            },
+            {
+              "name": "广汉",
+              "pinyin": "GuangHan"
+            },
+            {
+              "name": "滨州",
+              "pinyin": "BinZhou"
+            },
+            {
+              "name": "聊城",
+              "pinyin": "LiaoCheng"
+            },
+            {
+              "name": "潍坊",
+              "pinyin": "WeiFang"
+            },
+            {
+              "name": "德州",
+              "pinyin": "DeZhou"
+            },
+            {
+              "name": "菏泽",
+              "pinyin": "HeZe"
+            },
+            {
+              "name": "枣庄",
+              "pinyin": "ZaoZhuang"
+            },
+            {
+              "name": "东营",
+              "pinyin": "DongYing"
+            },
+            {
+              "name": "莱芜",
+              "pinyin": "LaiWu"
+            },
+            {
+              "name": "漳州",
+              "pinyin": "ZhangZhou"
+            },
+            {
+              "name": "滕州",
+              "pinyin": "TengZhou"
+            },
+            {
+              "name": "铁岭",
+              "pinyin": "TieLing"
+            },
+            {
+              "name": "泰州",
+              "pinyin": "TaiZhou"
+            },
+            {
+              "name": "江门",
+              "pinyin": "JiangMen"
+            },
+            {
+              "name": "桂平",
+              "pinyin": "GuiPing"
+            },
+            {
+              "name": "绥芬河",
+              "pinyin": "SuiFenHe"
+            },
+            {
+              "name": "陵水",
+              "pinyin": "LingShui"
+            },
+            {
+              "name": "海林",
+              "pinyin": "HaiLin"
+            },
+            {
+              "name": "科右中旗",
+              "pinyin": "KeYouZhongQi"
+            },
+            {
+              "name": "突泉",
+              "pinyin": "TuQuan"
+            },
+            {
+              "name": "扎兰屯",
+              "pinyin": "ZhaLanTun"
+            },
+            {
+              "name": "珲春",
+              "pinyin": "HunChun"
+            },
+            {
+              "name": "岫岩",
+              "pinyin": "XiuYan"
+            },
+            {
+              "name": "调兵山",
+              "pinyin": "DiaoBingShan"
+            },
+            {
+              "name": "抚顺",
+              "pinyin": "FuShun"
+            },
+            {
+              "name": "湛江",
+              "pinyin": "ZhanJiang"
+            },
+            {
+              "name": "阳江",
+              "pinyin": "YangJiang"
+            },
+            {
+              "name": "汕尾",
+              "pinyin": "ShanWei"
+            },
+            {
+              "name": "清远",
+              "pinyin": "QingYuan"
+            },
+            {
+              "name": "云浮",
+              "pinyin": "YunFu"
+            },
+            {
+              "name": "吴忠",
+              "pinyin": "WuZhong"
+            },
+            {
+              "name": "曲靖",
+              "pinyin": "QuJing"
+            },
+            {
+              "name": "遵义",
+              "pinyin": "ZunYi"
+            },
+            {
+              "name": "梧州",
+              "pinyin": "WuZhou"
+            },
+            {
+              "name": "濮阳",
+              "pinyin": "PuYang"
+            },
+            {
+              "name": "平顶山",
+              "pinyin": "PingDingShan"
+            },
+            {
+              "name": "湘潭",
+              "pinyin": "XiangTan"
+            },
+            {
+              "name": "邵阳",
+              "pinyin": "ShaoYang"
+            },
+            {
+              "name": "湘西",
+              "pinyin": "XiangXi"
+            },
+            {
+              "name": "永州",
+              "pinyin": "YongZhou"
+            },
+            {
+              "name": "张家界",
+              "pinyin": "zhnagJiaJie"
+            },
+            {
+              "name": "晋中",
+              "pinyin": "JinZhong"
+            },
+            {
+              "name": "大同",
+              "pinyin": "DaTong"
+            },
+            {
+              "name": "固原",
+              "pinyin": "GuYuan"
+            },
+            {
+              "name": "黔东南",
+              "pinyin": "QianDongNan"
+            },
+            {
+              "name": "临汾",
+              "pinyin": "LinFen"
+            },
+            {
+              "name": "吕梁",
+              "pinyin": "LvLiang"
+            },
+            {
+              "name": "朔州",
+              "pinyin": "SuoZhou"
+            },
+            {
+              "name": "忻州",
+              "pinyin": "XiZhou"
+            },
+            {
+              "name": "阳泉",
+              "pinyin": "YangQuan"
+            },
+            {
+              "name": "运城",
+              "pinyin": "YunCheng"
+            },
+            {
+              "name": "金华",
+              "pinyin": "JinHua"
+            },
+            {
+              "name": "衢州",
+              "pinyin": "QuZhou"
+            },
+            {
+              "name": "乐山",
+              "pinyin": "LeShan"
+            },
+            {
+              "name": "攀枝花",
+              "pinyin": "PanZhiHua"
+            },
+            {
+              "name": "宜宾",
+              "pinyin": "YiBin"
+            },
+            {
+              "name": "雅安",
+              "pinyin": "YaAn"
+            },
+            {
+              "name": "新余",
+              "pinyin": "XinYu"
+            },
+            {
+              "name": "鹰潭",
+              "pinyin": "YingTan"
+            },
+            {
+              "name": "锦州",
+              "pinyin": "JinZhou"
+            },
+            {
+              "name": "营口",
+              "pinyin": "YingKou"
+            },
+            {
+              "name": "阜阳",
+              "pinyin": "FuYang"
+            },
+            {
+              "name": "亳州",
+              "pinyin": "BoZhou"
+            },
+            {
+              "name": "马鞍山",
+              "pinyin": "MaAnShan"
+            },
+            {
+              "name": "龙岩",
+              "pinyin": "LongYan"
+            },
+            {
+              "name": "三明",
+              "pinyin": "SanMing"
+            },
+            {
+              "name": "南平",
+              "pinyin": "NanPing"
+            },
+            {
+              "name": "赤峰",
+              "pinyin": "ChiFeng"
+            },
+            {
+              "name": "巴彦淖尔",
+              "pinyin": "BaYanNaoEr"
+            },
+            {
+              "name": "郴州",
+              "pinyin": "ChenZhou"
+            },
+            {
+              "name": "铜陵",
+              "pinyin": "TongLing"
+            },
+            {
+              "name": "宁德",
+              "pinyin": "NingDe"
+            },
+            {
+              "name": "襄阳",
+              "pinyin": "XiangYang"
+            },
+            {
+              "name": "廊坊",
+              "pinyin": "LangFang"
+            },
+            {
+              "name": "宜昌",
+              "pinyin": "YiChang"
+            },
+            {
+              "name": "娄底",
+              "pinyin": "LouDi"
+            },
+            {
+              "name": "六盘水",
+              "pinyin": "LiuPanShui"
+            },
+            {
+              "name": "衡水",
+              "pinyin": "HengShui"
+            },
+            {
+              "name": "晋城",
+              "pinyin": "JinCheng"
+            },
+            {
+              "name": "祁县",
+              "pinyin": "QiXian"
+            },
+            {
+              "name": "东海",
+              "pinyin": "DongHai"
+            },
+            {
+              "name": "宿迁",
+              "pinyin": "SuQian"
+            },
+            {
+              "name": "伊春",
+              "pinyin": "YiChun"
+            },
+            {
+              "name": "开远",
+              "pinyin": "KaiYuan"
+            },
+            {
+              "name": "镇江",
+              "pinyin": "ZhenJiang"
+            },
+            {
+              "name": "珠海",
+              "pinyin": "ZhuHai"
+            },
+            {
+              "name": "阳城",
+              "pinyin": "YangCheng"
+            },
+            {
+              "name": "韶关",
+              "pinyin": "ShaoGuan"
+            },
+            {
+              "name": "九江",
+              "pinyin": "JiuJiang"
+            },
+            {
+              "name": "东兴",
+              "pinyin": "DongXing"
+            },
+            {
+              "name": "讷河",
+              "pinyin": "NeHe"
+            },
+            {
+              "name": "齐齐哈尔",
+              "pinyin": "QiQiHaEr"
+            },
+            {
+              "name": "吉安",
+              "pinyin": "JiAn"
+            },
+            {
+              "name": "江油",
+              "pinyin": "JiangYou"
+            },
+            {
+              "name": "滁州",
+              "pinyin": "ChuZhou"
+            },
+            {
+              "name": "龙海",
+              "pinyin": "LongHai"
+            },
+            {
+              "name": "资阳",
+              "pinyin": "ZiYang"
+            },
+            {
+              "name": "涠洲岛",
+              "pinyin": "WeiZhouDao"
+            },
+            {
+              "name": "盘州",
+              "pinyin": "PanZhou"
+            },
+            {
+              "name": "北海",
+              "pinyin": "BeiHai"
+            },
+            {
+              "name": "永丰",
+              "pinyin": "YongFeng"
+            },
+            {
+              "name": "茂名",
+              "pinyin": "MaoMing"
+            },
+            {
+              "name": "荣县",
+              "pinyin": "RongXian"
+            },
+            {
+              "name": "都江堰",
+              "pinyin": "DuJiangYan"
+            },
+            {
+              "name": "普洱",
+              "pinyin": "PuEr"
+            },
+            {
+              "name": "沂源",
+              "pinyin": "YiYuan"
+            },
+            {
+              "name": "招远",
+              "pinyin": "ZhaoYuan"
+            },
+            {
+              "name": "梅州",
+              "pinyin": "MeiZhou"
+            },
+            {
+              "name": "张家港",
+              "pinyin": "ZhangJiaGang"
+            },
+            {
+              "name": "河源",
+              "pinyin": "HeYuan"
+            },
+            {
+              "name": "奉化",
+              "pinyin": "FengHua"
+            },
+            {
+              "name": "庄河",
+              "pinyin": "ZhuangHe"
+            },
+            {
+              "name": "天门",
+              "pinyin": "TianMen"
+            },
+            {
+              "name": "陵川",
+              "pinyin": "LingChuan"
+            },
+            {
+              "name": "牙克石",
+              "pinyin": "YaKeShi"
+            },
+            {
+              "name": "巴中",
+              "pinyin": "BaZhong"
+            },
+            {
+              "name": "昭通",
+              "pinyin": "ZhaoTong"
+            },
+            {
+              "name": "惠水",
+              "pinyin": "HuiShui"
+            },
+            {
+              "name": "镇远",
+              "pinyin": "ZhenYuan"
+            },
+            {
+              "name": "六枝",
+              "pinyin": "LiuZhi"
+            },
+            {
+              "name": "咸宁",
+              "pinyin": "XianNing"
+            },
+            {
+              "name": "安庆",
+              "pinyin": "AnQing"
+            },
+            {
+              "name": "楚雄",
+              "pinyin": "ChuXiong"
+            },
+            {
+              "name": "河池",
+              "pinyin": "HeChi"
+            },
+            {
+              "name": "贺州",
+              "pinyin": "HeZhou"
+            },
+            {
+              "name": "农安",
+              "pinyin": "NongAn"
+            },
+            {
+              "name": "白山",
+              "pinyin": "BaiShan"
+            },
+            {
+              "name": "松原",
+              "pinyin": "SongYuan"
+            },
+            {
+              "name": "安顺",
+              "pinyin": "AnShun"
+            },
+            {
+              "name": "博乐",
+              "pinyin": "BoLe"
+            },
+            {
+              "name": "新沂",
+              "pinyin": "XinYi"
+            },
+            {
+              "name": "琼中",
+              "pinyin": "QiongZhong"
+            },
+            {
+              "name": "太仓",
+              "pinyin": "TaiCang"
+            },
+            {
+              "name": "甘孜",
+              "pinyin": "GanZi"
+            },
+            {
+              "name": "克拉玛依",
+              "pinyin": "KeLaMaYi"
+            },
+            {
+              "name": "毕节",
+              "pinyin": "BiJie"
+            },
+            {
+              "name": "舟山",
+              "pinyin": "ZhouShan"
+            },
+            {
+              "name": "杨陵",
+              "pinyin": "YangLing"
+            },
+            {
+              "name": "宝鸡",
+              "pinyin": "BaoJi"
+            },
+            {
+              "name": "兴义",
+              "pinyin": "XingYi"
+            },
+            {
+              "name": "贵港",
+              "pinyin": "GuiGang"
+            },
+            {
+              "name": "威宁",
+              "pinyin": "WeiNing"
+            },
+            {
+              "name": "沙湾",
+              "pinyin": "ShaWan"
+            },
+            {
+              "name": "佳木斯",
+              "pinyin": "JiaMuSi"
+            },
+            {
+              "name": "信丰",
+              "pinyin": "XinFeng"
+            },
+            {
+              "name": "达州",
+              "pinyin": "DaZhou"
+            },
+            {
+              "name": "柳州",
+              "pinyin": "LiuZhou"
+            },
+            {
+              "name": "额敏",
+              "pinyin": "EMin"
+            },
+            {
+              "name": "塔城",
+              "pinyin": "TaCheng"
+            },
+            {
+              "name": "托里",
+              "pinyin": "TuoLi"
+            },
+            {
+              "name": "鄂尔多斯",
+              "pinyin": "EErDuoSi"
+            },
+            {
+              "name": "锡林浩特",
+              "pinyin": "XiLinHaoTe"
+            },
+            {
+              "name": "宁武",
+              "pinyin": "NingWu"
+            },
+            {
+              "name": "高平",
+              "pinyin": "GaoPing"
+            },
+            {
+              "name": "沁水",
+              "pinyin": "QinShui"
+            },
+            {
+              "name": "安宁",
+              "pinyin": "AnNing"
+            },
+            {
+              "name": "涿鹿",
+              "pinyin": "ZhuoLu"
+            },
+            {
+              "name": "万宁",
+              "pinyin": "WanNing"
+            },
+            {
+              "name": "海宁",
+              "pinyin": "HaiNing"
+            },
+            {
+              "name": "侯马",
+              "pinyin": "HouMa"
+            },
+            {
+              "name": "图们",
+              "pinyin": "TuMen"
+            },
+            {
+              "name": "泸州",
+              "pinyin": "LuZhou"
+            },
+            {
+              "name": "海盐",
+              "pinyin": "HaiYan"
+            },
+            {
+              "name": "汕头",
+              "pinyin": "ShanTou"
+            },
+            {
+              "name": "萍乡",
+              "pinyin": "PingXiang"
+            },
+            {
+              "name": "西丰",
+              "pinyin": "XiFeng"
+            },
+            {
+              "name": "兖州",
+              "pinyin": "YanZhou"
+            },
+            {
+              "name": "蒙自",
+              "pinyin": "MengZi"
+            },
+            {
+              "name": "赤壁",
+              "pinyin": "ChiBi"
+            },
+            {
+              "name": "白银",
+              "pinyin": "BaiYin"
+            },
+            {
+              "name": "温岭",
+              "pinyin": "WenLing"
+            },
+            {
+              "name": "曲阜",
+              "pinyin": "QuFu"
+            },
+            {
+              "name": "四会",
+              "pinyin": "SiHui"
+            },
+            {
+              "name": "镇雄",
+              "pinyin": "ZhenXiong"
+            },
+            {
+              "name": "临海",
+              "pinyin": "LinHai"
+            },
+            {
+              "name": "桂林",
+              "pinyin": "GuiLin"
+            },
+            {
+              "name": "汾西",
+              "pinyin": "FenXi"
+            },
+            {
+              "name": "扬州",
+              "pinyin": "YangZhou"
+            },
+            {
+              "name": "天水",
+              "pinyin": "TianShui"
+            },
+            {
+              "name": "乌拉特前旗",
+              "pinyin": "WuLaTeQianQi"
+            },
+            {
+              "name": "十堰",
+              "pinyin": "ShiYan"
+            },
+            {
+              "name": "曲阳",
+              "pinyin": "QuYang"
+            },
+            {
+              "name": "仁怀",
+              "pinyin": "RenHuai"
+            },
+            {
+              "name": "阿图什",
+              "pinyin": "ATuShi"
+            },
+            {
+              "name": "淮北",
+              "pinyin": "HuaiBei"
+            },
+            {
+              "name": "承德",
+              "pinyin": "ChengDe"
+            },
+            {
+              "name": "自贡",
+              "pinyin": "ZiGong"
+            },
+            {
+              "name": "道孚",
+              "pinyin": "DaoFu"
+            },
+            {
+              "name": "来宾",
+              "pinyin": "LaiBin"
+            },
+            {
+              "name": "揭阳",
+              "pinyin": "JieYang"
+            },
+            {
+              "name": "恩施",
+              "pinyin": "EnShi"
+            },
+            {
+              "name": "壶关",
+              "pinyin": "HuGuan"
+            },
+            {
+              "name": "怀化",
+              "pinyin": "HuaiHua"
+            },
+            {
+              "name": "大庆",
+              "pinyin": "DaQing"
+            },
+            {
+              "name": "依兰",
+              "pinyin": "YiLan"
+            },
+            {
+              "name": "合肥",
+              "pinyin": "HeFei"
+            },
+            {
+              "name": "临高",
+              "pinyin": "LinGao"
+            },
+            {
+              "name": "天长",
+              "pinyin": "TianChang"
+            },
+            {
+              "name": "迁安",
+              "pinyin": "QianAn"
+            },
+            {
+              "name": "霍州",
+              "pinyin": "HuoZhou"
+            },
+            {
+              "name": "都匀",
+              "pinyin": "DuYun"
+            },
+            {
+              "name": "当涂",
+              "pinyin": "DangTu"
+            },
+            {
+              "name": "淳安",
+              "pinyin": "ChunAn"
+            },
+            {
+              "name": "双鸭山",
+              "pinyin": "ShuangYaShan"
+            },
+            {
+              "name": "三门峡",
+              "pinyin": "SanMenXia"
+            },
+            {
+              "name": "启东",
+              "pinyin": "QiDong"
+            },
+            {
+              "name": "敦煌",
+              "pinyin": "DunHuang"
+            },
+            {
+              "name": "平湖",
+              "pinyin": "PingHu"
+            },
+            {
+              "name": "准格尔旗",
+              "pinyin": "ZhunGeErQi"
+            },
+            {
+              "name": "兰考",
+              "pinyin": "LanKao"
+            },
+            {
+              "name": "蚌埠",
+              "pinyin": "BengBu"
+            },
+            {
+              "name": "乳山",
+              "pinyin": "RuShan"
+            },
+            {
+              "name": "邢台",
+              "pinyin": "XingTai"
+            },
+            {
+              "name": "岳池",
+              "pinyin": "YueChi"
+            },
+            {
+              "name": "宿州",
+              "pinyin": "SuZhou"
+            },
+            {
+              "name": "福清",
+              "pinyin": "FuQing"
+            },
+            {
+              "name": "武冈",
+              "pinyin": "WuGang"
+            },
+            {
+              "name": "石阡",
+              "pinyin": "ShiQian"
+            },
+            {
+              "name": "盐城",
+              "pinyin": "YanCheng"
+            },
+            {
+              "name": "平定",
+              "pinyin": "PingDing"
+            },
+            {
+              "name": "安吉",
+              "pinyin": "AnJi"
+            },
+            {
+              "name": "襄垣",
+              "pinyin": "XiangYuan"
+            },
+            {
+              "name": "景德镇",
+              "pinyin": "JingDeZhen"
+            },
+            {
+              "name": "义乌",
+              "pinyin": "YiWu"
+            },
+            {
+              "name": "高邑",
+              "pinyin": "GaoYi"
+            },
+            {
+              "name": "定西",
+              "pinyin": "DingXi"
+            },
+            {
+              "name": "海东",
+              "pinyin": "HaiDong"
+            },
+            {
+              "name": "林芝",
+              "pinyin": "LinZhi"
+            },
+            {
+              "name": "海拉尔",
+              "pinyin": "HaiLaEr"
+            },
+            {
+              "name": "七台河",
+              "pinyin": "QiTaiHe"
+            },
+            {
+              "name": "漯河",
+              "pinyin": "LuoHe"
+            },
+            {
+              "name": "山南",
+              "pinyin": "ShanNan"
+            },
+            {
+              "name": "抚州",
+              "pinyin": "FuZhou"
+            },
+            {
+              "name": "天镇",
+              "pinyin": "TianZhen"
+            },
+            {
+              "name": "双河",
+              "pinyin": "ShuangHe"
+            },
+            {
+              "name": "黄骅",
+              "pinyin": "HuangHua"
+            },
+            {
+              "name": "玉林",
+              "pinyin": "YuLin"
+            },
+            {
+              "name": "清徐",
+              "pinyin": "QingXu"
+            },
+            {
+              "name": "章丘",
+              "pinyin": "ZhangQiu"
+            },
+            {
+              "name": "苏尼特右旗",
+              "pinyin": "SuNiTeYouQi"
+            },
+            {
+              "name": "永济",
+              "pinyin": "YongJi"
+            },
+            {
+              "name": "周口",
+              "pinyin": "ZhouKou"
+            },
+            {
+              "name": "咸阳",
+              "pinyin": "XianYang"
+            },
+            {
+              "name": "阳曲",
+              "pinyin": "YangQu"
+            },
+            {
+              "name": "德清",
+              "pinyin": "DeQing"
+            },
+            {
+              "name": "磐安",
+              "pinyin": "PanAn"
+            },
+            {
+              "name": "铁力",
+              "pinyin": "TieLi"
+            },
+            {
+              "name": "信阳",
+              "pinyin": "XinYang"
+            },
+            {
+              "name": "多伦",
+              "pinyin": "DuoLun"
+            },
+            {
+              "name": "香河",
+              "pinyin": "XiangHe"
+            },
+            {
+              "name": "开原",
+              "pinyin": "KaiYuan"
+            },
+            {
+              "name": "江阴",
+              "pinyin": "JiangYin"
+            },
+            {
+              "name": "门源",
+              "pinyin": "MenYuan"
+            },
+            {
+              "name": "大理",
+              "pinyin": "DaLi"
+            },
+            {
+              "name": "大冶",
+              "pinyin": "DaYe"
+            },
+            {
+              "name": "龙南",
+              "pinyin": "LongNan"
+            },
+            {
+              "name": "嵊州",
+              "pinyin": "ShengZhou"
+            },
+            {
+              "name": "朝阳",
+              "pinyin": "ChaoYang"
+            },
+            {
+              "name": "哈密",
+              "pinyin": "HaMi"
+            },
+            {
+              "name": "丹东",
+              "pinyin": "DanDong"
+            },
+            {
+              "name": "东乌珠穆沁",
+              "pinyin": "DongWuZhuMuQin"
+            },
+            {
+              "name": "荆门",
+              "pinyin": "JingMen"
+            },
+            {
+              "name": "随州",
+              "pinyin": "SuiZhou"
+            },
+            {
+              "name": "临沧",
+              "pinyin": "LinCang"
+            },
+            {
+              "name": "衡阳",
+              "pinyin": "HengYang"
+            },
+            {
+              "name": "玉溪",
+              "pinyin": "YuXi"
+            },
+            {
+              "name": "滨海",
+              "pinyin": "BinHai"
+            },
+            {
+              "name": "宜春",
+              "pinyin": "YiChun"
+            },
+            {
+              "name": "阜宁",
+              "pinyin": "FuNing"
+            },
+            {
+              "name": "射阳",
+              "pinyin": "SheYang"
+            },
+            {
+              "name": "仙桃",
+              "pinyin": "XianTao"
+            },
+            {
+              "name": "独山子",
+              "pinyin": "DuShanZi"
+            },
+            {
+              "name": "青州",
+              "pinyin": "QingZhou"
+            },
+            {
+              "name": "洋浦",
+              "pinyin": "YangPu"
+            },
+            {
+              "name": "香格里拉",
+              "pinyin": "XiangGeLiLa"
+            },
+            {
+              "name": "益阳",
+              "pinyin": "YiYang"
+            },
+            {
+              "name": "石城",
+              "pinyin": "ShiCheng"
+            },
+            {
+              "name": "荆州",
+              "pinyin": "JingZhou"
+            },
+            {
+              "name": "伊宁",
+              "pinyin": "YiNing"
+            },
+            {
+              "name": "建水",
+              "pinyin": "JianShui"
+            },
+            {
+              "name": "常德",
+              "pinyin": "ChangDe"
+            },
+            {
+              "name": "澄城",
+              "pinyin": "ChengCheng"
+            },
+            {
+              "name": "固安",
+              "pinyin": "GuAn"
+            },
+            {
+              "name": "邹城",
+              "pinyin": "ZouCheng"
+            },
+            {
+              "name": "个旧",
+              "pinyin": "GeJiu"
+            },
+            {
+              "name": "京山",
+              "pinyin": "JingShan"
+            },
+            {
+              "name": "可克达拉",
+              "pinyin": "KeKeDaLa"
+            },
+            {
+              "name": "河津",
+              "pinyin": "HeJin"
+            },
+            {
+              "name": "习水",
+              "pinyin": "XiShui"
+            },
+            {
+              "name": "乌兰浩特",
+              "pinyin": "WuLanHaoTe"
+            },
+            {
+              "name": "寿阳",
+              "pinyin": "ShouYang"
+            },
+            {
+              "name": "那曲",
+              "pinyin": "NaQu"
+            },
+            {
+              "name": "桐城",
+              "pinyin": "TongCheng"
+            },
+            {
+              "name": "西平",
+              "pinyin": "XiPing"
+            },
+            {
+              "name": "罗甸",
+              "pinyin": "LuoDian"
+            },
+            {
+              "name": "中卫",
+              "pinyin": "ZhongWei"
+            },
+            {
+              "name": "甘泉",
+              "pinyin": "GanQuan"
+            },
+            {
+              "name": "通化",
+              "pinyin": "TongHua"
+            },
+            {
+              "name": "新民",
+              "pinyin": "XinMin"
+            },
+            {
+              "name": "潜山",
+              "pinyin": "QianShan"
+            },
+            {
+              "name": "奎屯",
+              "pinyin": "KuiTun"
+            },
+            {
+              "name": "扶绥",
+              "pinyin": "FuSui"
+            },
+            {
+              "name": "柳林",
+              "pinyin": "LiuLin"
+            },
+            {
+              "name": "绥德",
+              "pinyin": "SuiDe"
+            },
+            {
+              "name": "崇州",
+              "pinyin": "ChongZhou"
+            },
+            {
+              "name": "湖州",
+              "pinyin": "HuZhou"
+            },
+            {
+              "name": "辽源",
+              "pinyin": "LiaoYuan"
+            },
+            {
+              "name": "黄石",
+              "pinyin": "HuangShi"
+            },
+            {
+              "name": "六安",
+              "pinyin": "LuAn"
+            },
+            {
+              "name": "灵丘",
+              "pinyin": "LingQiu"
+            },
+            {
+              "name": "正安",
+              "pinyin": "ZhengAn"
+            },
+            {
+              "name": "铜仁",
+              "pinyin": "TongRen"
+            },
+            {
+              "name": "孝感",
+              "pinyin": "XiaoGan"
+            },
+            {
+              "name": "黎城",
+              "pinyin": "LiCheng"
+            },
+            {
+              "name": "肇庆",
+              "pinyin": "ZhaoQing"
+            },
+            {
+              "name": "隆昌",
+              "pinyin": "LongChang"
+            },
+            {
+              "name": "原平",
+              "pinyin": "YuanPing"
+            },
+            {
+              "name": "南充",
+              "pinyin": "NanChong"
+            },
+            {
+              "name": "日喀则",
+              "pinyin": "RiKaZe"
+            },
+            {
+              "name": "榆林",
+              "pinyin": "YuLin"
+            },
+            {
+              "name": "内乡",
+              "pinyin": "NeiXiang"
+            },
+            {
+              "name": "兴县",
+              "pinyin": "XingXian"
+            },
+            {
+              "name": "芜湖",
+              "pinyin": "WuHu"
+            },
+            {
+              "name": "宜都",
+              "pinyin": "YiDu"
+            },
+            {
+              "name": "雄安新区",
+              "pinyin": "XiongAnXinQu"
+            },
+            {
+              "name": "福泉",
+              "pinyin": "FuQuan"
+            },
+            {
+              "name": "青铜峡",
+              "pinyin": "QingTongXia"
+            },
+            {
+              "name": "荥经",
+              "pinyin": "YingJing"
+            },
+            {
+              "name": "石河子",
+              "pinyin": "ShiHeZi"
+            },
+            {
+              "name": "阳高",
+              "pinyin": "YangGao"
+            },
+            {
+              "name": "乌兰察布",
+              "pinyin": "WuLanChaBu"
+            },
+            {
+              "name": "府谷",
+              "pinyin": "FuGu"
+            },
+            {
+              "name": "孝义",
+              "pinyin": "XiaoYi"
+            },
+            {
+              "name": "娄烦",
+              "pinyin": "LouFan"
+            },
+            {
+              "name": "阿拉善左旗",
+              "pinyin": "ALaShanZuoQi"
+            },
+            {
+              "name": "百色",
+              "pinyin": "BaiSe"
+            },
+            {
+              "name": "老河口",
+              "pinyin": "LaoHeKou"
+            },
+            {
+              "name": "庆阳",
+              "pinyin": "QingYang"
+            },
+            {
+              "name": "乌拉特后旗",
+              "pinyin": "WuLaTeHouQi"
+            },
+            {
+              "name": "张掖",
+              "pinyin": "ZhangYe"
+            },
+            {
+              "name": "酒泉",
+              "pinyin": "JiuQuan"
+            },
+            {
+              "name": "宣化",
+              "pinyin": "XuanHua"
+            },
+            {
+              "name": "胡杨河",
+              "pinyin": "HuYangHe"
+            },
+            {
+              "name": "平塘",
+              "pinyin": "PingTang"
+            },
+            {
+              "name": "眉山",
+              "pinyin": "MeiShan"
+            },
+            {
+              "name": "仁寿",
+              "pinyin": "RenShou"
+            },
+            {
+              "name": "绥化",
+              "pinyin": "SuiHua"
+            },
+            {
+              "name": "儋州",
+              "pinyin": "DanZhou"
+            },
+            {
+              "name": "会同",
+              "pinyin": "HuiTong"
+            },
+            {
+              "name": "上犹",
+              "pinyin": "ShangYou"
+            },
+            {
+              "name": "四平",
+              "pinyin": "SiPing"
+            },
+            {
+              "name": "连云港",
+              "pinyin": "LianYunGan"
+            },
+            {
+              "name": "白城",
+              "pinyin": "BaiCheng"
+            },
+            {
+              "name": "鹤壁",
+              "pinyin": "HeBi"
+            },
+            {
+              "name": "上饶",
+              "pinyin": "ShangRao"
+            },
+            {
+              "name": "黑河",
+              "pinyin": "HeiHe"
+            },
+            {
+              "name": "瓮安",
+              "pinyin": "WengAn"
+            },
+            {
+              "name": "敦化",
+              "pinyin": "DunHua"
+            },
+            {
+              "name": "西宁",
+              "pinyin": "XiNing"
+            },
+            {
+              "name": "宁东",
+              "pinyin": "NingDong"
+            },
+            {
+              "name": "公主岭",
+              "pinyin": "GongZhuLing"
+            },
+            {
+              "name": "五家渠",
+              "pinyin": "WuJiaQu"
+            },
+            {
+              "name": "阿拉尔",
+              "pinyin": "ALaEr"
+            },
+            {
+              "name": "罗田",
+              "pinyin": "LuoTian"
+            },
+            {
+              "name": "武穴",
+              "pinyin": "WuXue"
+            },
+            {
+              "name": "定安",
+              "pinyin": "DingAn"
+            },
+            {
+              "name": "丹江口",
+              "pinyin": "DanJiangKou"
+            },
+            {
+              "name": "崇阳",
+              "pinyin": "ChongYang"
+            },
+            {
+              "name": "荔波",
+              "pinyin": "libo"
+            },
+            {
+              "name": "通城",
+              "pinyin": "TongCheng"
+            },
+            {
+              "name": "温江",
+              "pinyin": "WenJiang"
+            },
+            {
+              "name": "安龙",
+              "pinyin": "AnLong"
+            },
+            {
+              "name": "和田地区",
+              "pinyin": "HeTianDiQu"
+            },
+            {
+              "name": "双流",
+              "pinyin": "ShuangLiu"
+            },
+            {
+              "name": "黄冈",
+              "pinyin": "HuangGang"
+            },
+            {
+              "name": "草湖",
+              "pinyin": "CaoHu"
+            },
+            {
+              "name": "册亨",
+              "pinyin": "CeHeng"
+            },
+            {
+              "name": "穆棱",
+              "pinyin": "MuLing"
+            },
+            {
+              "name": "鹿邑",
+              "pinyin": "LuYi"
+            },
+            {
+              "name": "鸡西",
+              "pinyin": "JiXi"
+            },
+            {
+              "name": "库尔勒",
+              "pinyin": "KuErLe"
+            },
+            {
+              "name": "彭州",
+              "pinyin": "PengZhou"
+            },
+            {
+              "name": "新郑",
+              "pinyin": "XinZheng"
+            },
+            {
+              "name": "简阳",
+              "pinyin": "JianYang"
+            },
+            {
+              "name": "南康",
+              "pinyin": "NanKang"
+            },
+            {
+              "name": "昌江",
+              "pinyin": "ChangJiang"
+            },
+            {
+              "name": "株洲",
+              "pinyin": "ZhuZhou"
+            },
+            {
+              "name": "金昌",
+              "pinyin": "JinChang"
+            },
+            {
+              "name": "海南藏族自治州",
+              "pinyin": "HaiNanZangZuZiZhiZhou"
+            },
+            {
+              "name": "宣城",
+              "pinyin": "XuanCheng"
+            },
+            {
+              "name": "大兴安岭",
+              "pinyin": "DaXingAnLing"
+            },
+            {
+              "name": "临夏回族自治州",
+              "pinyin": "LinXia"
+            },
+            {
+              "name": "葫芦岛",
+              "pinyin": "HuLuDao"
+            },
+            {
+              "name": "阜新",
+              "pinyin": "FuXin"
+            },
+            {
+              "name": "遂宁",
+              "pinyin": "SuiNing"
+            },
+            {
+              "name": "文昌",
+              "pinyin": "WenChang"
+            },
+            {
+              "name": "崇左",
+              "pinyin": "ChongZuo"
+            },
+            {
+              "name": "三河市",
+              "pinyin": null
+            },
+            {
+              "name": "东山县",
+              "pinyin": null
+            },
+            {
+              "name": "东港市",
+              "pinyin": null
+            },
+            {
+              "name": "东阳市",
+              "pinyin": null
+            },
+            {
+              "name": "丰县",
+              "pinyin": null
+            },
+            {
+              "name": "临江市",
+              "pinyin": null
+            },
+            {
+              "name": "临沂市(公交)",
+              "pinyin": null
+            },
+            {
+              "name": "临沂沂水",
+              "pinyin": null
+            },
+            {
+              "name": "临沂莒南",
+              "pinyin": null
+            },
+            {
+              "name": "临湘市",
+              "pinyin": null
+            },
+            {
+              "name": "丽水市",
+              "pinyin": null
+            },
+            {
+              "name": "义马市",
+              "pinyin": null
+            },
+            {
+              "name": "乌海市",
+              "pinyin": null
+            },
+            {
+              "name": "乌苏市",
+              "pinyin": null
+            },
+            {
+              "name": "乐平市",
+              "pinyin": null
+            },
+            {
+              "name": "习酒通勤",
+              "pinyin": null
+            },
+            {
+              "name": "云和县",
+              "pinyin": null
+            },
+            {
+              "name": "任丘市",
+              "pinyin": null
+            },
+            {
+              "name": "保亭黎族苗族自治县",
+              "pinyin": null
+            },
+            {
+              "name": "保定市(保运)",
+              "pinyin": null
+            },
+            {
+              "name": "保山市",
+              "pinyin": null
+            },
+            {
+              "name": "兰溪市",
+              "pinyin": null
+            },
+            {
+              "name": "兴化市",
+              "pinyin": null
+            },
+            {
+              "name": "兴城市",
+              "pinyin": null
+            },
+            {
+              "name": "兴宁市",
+              "pinyin": null
+            },
+            {
+              "name": "兴安盟",
+              "pinyin": null
+            },
+            {
+              "name": "冷水江市",
+              "pinyin": null
+            },
+            {
+              "name": "凤凰县",
+              "pinyin": null
+            },
+            {
+              "name": "利川市",
+              "pinyin": null
+            },
+            {
+              "name": "利辛县",
+              "pinyin": null
+            },
+            {
+              "name": "北流市",
+              "pinyin": null
+            },
+            {
+              "name": "博尔塔拉蒙古自治州",
+              "pinyin": null
+            },
+            {
+              "name": "双辽市",
+              "pinyin": null
+            },
+            {
+              "name": "句容市",
+              "pinyin": null
+            },
+            {
+              "name": "吴川市",
+              "pinyin": null
+            },
+            {
+              "name": "呼伦贝尔市",
+              "pinyin": null
+            },
+            {
+              "name": "咸丰县",
+              "pinyin": null
+            },
+            {
+              "name": "商洛市",
+              "pinyin": null
+            },
+            {
+              "name": "喀什地区",
+              "pinyin": null
+            },
+            {
+              "name": "围场满族蒙古族自治县",
+              "pinyin": null
+            },
+            {
+              "name": "固镇县",
+              "pinyin": null
+            },
+            {
+              "name": "国防科技大学",
+              "pinyin": null
+            },
+            {
+              "name": "大兴区",
+              "pinyin": null
+            },
+            {
+              "name": "大安市",
+              "pinyin": null
+            },
+            {
+              "name": "大悟县",
+              "pinyin": null
+            },
+            {
+              "name": "天峨县",
+              "pinyin": null
+            },
+            {
+              "name": "天津滨海",
+              "pinyin": null
+            },
+            {
+              "name": "太仆寺旗",
+              "pinyin": null
+            },
+            {
+              "name": "太谷区",
+              "pinyin": null
+            },
+            {
+              "name": "威县",
+              "pinyin": null
+            },
+            {
+              "name": "威远县",
+              "pinyin": null
+            },
+            {
+              "name": "宁乡市",
+              "pinyin": null
+            },
+            {
+              "name": "宁晋县",
+              "pinyin": null
+            },
+            {
+              "name": "宁海县",
+              "pinyin": null
+            },
+            {
+              "name": "安义县",
+              "pinyin": null
+            },
+            {
+              "name": "安化县",
+              "pinyin": null
+            },
+            {
+              "name": "安康市",
+              "pinyin": null
+            },
+            {
+              "name": "安陆市",
+              "pinyin": null
+            },
+            {
+              "name": "定兴县",
+              "pinyin": null
+            },
+            {
+              "name": "定州市",
+              "pinyin": null
+            },
+            {
+              "name": "宜兴市",
+              "pinyin": null
+            },
+            {
+              "name": "宜昌市远安县",
+              "pinyin": null
+            },
+            {
+              "name": "宣恩县",
+              "pinyin": null
+            },
+            {
+              "name": "容县",
+              "pinyin": null
+            },
+            {
+              "name": "宿州市(公交)",
+              "pinyin": null
+            },
+            {
+              "name": "密云区",
+              "pinyin": null
+            },
+            {
+              "name": "富顺县",
+              "pinyin": null
+            },
+            {
+              "name": "寿光市",
+              "pinyin": null
+            },
+            {
+              "name": "屯昌县",
+              "pinyin": null
+            },
+            {
+              "name": "峨眉山市",
+              "pinyin": null
+            },
+            {
+              "name": "巢湖市",
+              "pinyin": null
+            },
+            {
+              "name": "巴东县",
+              "pinyin": null
+            },
+            {
+              "name": "巴音郭楞蒙古自治州",
+              "pinyin": null
+            },
+            {
+              "name": "常熟市",
+              "pinyin": null
+            },
+            {
+              "name": "平凉市",
+              "pinyin": null
+            },
+            {
+              "name": "平原县",
+              "pinyin": null
+            },
+            {
+              "name": "平泉市",
+              "pinyin": null
+            },
+            {
+              "name": "平潭县",
+              "pinyin": null
+            },
+            {
+              "name": "平潭综合实验区",
+              "pinyin": null
+            },
+            {
+              "name": "平谷区",
+              "pinyin": null
+            },
+            {
+              "name": "平遥县",
+              "pinyin": null
+            },
+            {
+              "name": "平阳县",
+              "pinyin": null
+            },
+            {
+              "name": "广元市",
+              "pinyin": null
+            },
+            {
+              "name": "广安市",
+              "pinyin": null
+            },
+            {
+              "name": "库车市",
+              "pinyin": null
+            },
+            {
+              "name": "廊坊莱尼线束",
+              "pinyin": null
+            },
+            {
+              "name": "延安市",
+              "pinyin": null
+            },
+            {
+              "name": "延边州",
+              "pinyin": null
+            },
+            {
+              "name": "建始县",
+              "pinyin": null
+            },
+            {
+              "name": "建湖县",
+              "pinyin": null
+            },
+            {
+              "name": "开化县",
+              "pinyin": null
+            },
+            {
+              "name": "开平市",
+              "pinyin": null
+            },
+            {
+              "name": "开平车站",
+              "pinyin": null
+            },
+            {
+              "name": "当阳市",
+              "pinyin": null
+            },
+            {
+              "name": "德兴市",
+              "pinyin": null
+            },
+            {
+              "name": "德惠市",
+              "pinyin": null
+            },
+            {
+              "name": "德阳市",
+              "pinyin": null
+            },
+            {
+              "name": "恩平市",
+              "pinyin": null
+            },
+            {
+              "name": "慈溪市",
+              "pinyin": null
+            },
+            {
+              "name": "扎鲁特旗",
+              "pinyin": null
+            },
+            {
+              "name": "扶余市",
+              "pinyin": null
+            },
+            {
+              "name": "文山壮族苗族自治州",
+              "pinyin": null
+            },
+            {
+              "name": "文山州",
+              "pinyin": null
+            },
+            {
+              "name": "文成县",
+              "pinyin": null
+            },
+            {
+              "name": "新密市",
+              "pinyin": null
+            },
+            {
+              "name": "新野县",
+              "pinyin": null
+            },
+            {
+              "name": "旬阳县",
+              "pinyin": null
+            },
+            {
+              "name": "昌都市",
+              "pinyin": null
+            },
+            {
+              "name": "晋江市",
+              "pinyin": null
+            },
+            {
+              "name": "景德镇昌江区",
+              "pinyin": null
+            },
+            {
+              "name": "曼谷",
+              "pinyin": null
+            },
+            {
+              "name": "本溪市",
+              "pinyin": null
+            },
+            {
+              "name": "松溪县",
+              "pinyin": null
+            },
+            {
+              "name": "松滋市",
+              "pinyin": null
+            },
+            {
+              "name": "松阳县",
+              "pinyin": null
+            },
+            {
+              "name": "桑植县",
+              "pinyin": null
+            },
+            {
+              "name": "桦甸市",
+              "pinyin": null
+            },
+            {
+              "name": "梅河口市",
+              "pinyin": null
+            },
+            {
+              "name": "榆树市",
+              "pinyin": null
+            },
+            {
+              "name": "榆社县",
+              "pinyin": null
+            },
+            {
+              "name": "樟树市",
+              "pinyin": null
+            },
+            {
+              "name": "正阳县",
+              "pinyin": null
+            },
+            {
+              "name": "武夷山市",
+              "pinyin": null
+            },
+            {
+              "name": "武威市",
+              "pinyin": null
+            },
+            {
+              "name": "民乐县",
+              "pinyin": null
+            },
+            {
+              "name": "永嘉县",
+              "pinyin": null
+            },
+            {
+              "name": "永城市",
+              "pinyin": null
+            },
+            {
+              "name": "永安市",
+              "pinyin": null
+            },
+            {
+              "name": "汉中市",
+              "pinyin": null
+            },
+            {
+              "name": "江山市",
+              "pinyin": null
+            },
+            {
+              "name": "池州市",
+              "pinyin": null
+            },
+            {
+              "name": "汨罗市",
+              "pinyin": null
+            },
+            {
+              "name": "沅江市",
+              "pinyin": null
+            },
+            {
+              "name": "沙县",
+              "pinyin": null
+            },
+            {
+              "name": "沛县",
+              "pinyin": null
+            },
+            {
+              "name": "泗洪县",
+              "pinyin": null
+            },
+            {
+              "name": "洋浦经济开发区",
+              "pinyin": null
+            },
+            {
+              "name": "洮南市",
+              "pinyin": null
+            },
+            {
+              "name": "济源市",
+              "pinyin": null
+            },
+            {
+              "name": "浏阳市",
+              "pinyin": null
+            },
+            {
+              "name": "浮梁县",
+              "pinyin": null
+            },
+            {
+              "name": "海西蒙古族藏族自治州",
+              "pinyin": null
+            },
+            {
+              "name": "涞源县",
+              "pinyin": null
+            },
+            {
+              "name": "涟源市",
+              "pinyin": null
+            },
+            {
+              "name": "清河县",
+              "pinyin": null
+            },
+            {
+              "name": "渭南市",
+              "pinyin": null
+            },
+            {
+              "name": "溆浦县",
+              "pinyin": null
+            },
+            {
+              "name": "满洲里市",
+              "pinyin": null
+            },
+            {
+              "name": "漳州市角美台商投资区",
+              "pinyin": null
+            },
+            {
+              "name": "漳州港",
+              "pinyin": null
+            },
+            {
+              "name": "漳平市",
+              "pinyin": null
+            },
+            {
+              "name": "潜江市",
+              "pinyin": null
+            },
+            {
+              "name": "灵宝市",
+              "pinyin": null
+            },
+            {
+              "name": "灵寿县",
+              "pinyin": null
+            },
+            {
+              "name": "灵武市",
+              "pinyin": null
+            },
+            {
+              "name": "灵璧县",
+              "pinyin": null
+            },
+            {
+              "name": "玉环市",
+              "pinyin": null
+            },
+            {
+              "name": "甘南藏族自治州",
+              "pinyin": null
+            },
+            {
+              "name": "白云区",
+              "pinyin": null
+            },
+            {
+              "name": "盐城市射阳县",
+              "pinyin": null
+            },
+            {
+              "name": "盐城市滨海县",
+              "pinyin": null
+            },
+            {
+              "name": "监利市",
+              "pinyin": null
+            },
+            {
+              "name": "睢宁县",
+              "pinyin": null
+            },
+            {
+              "name": "石嘴山市",
+              "pinyin": null
+            },
+            {
+              "name": "磐石市",
+              "pinyin": null
+            },
+            {
+              "name": "祁东县",
+              "pinyin": null
+            },
+            {
+              "name": "神农架林区",
+              "pinyin": null
+            },
+            {
+              "name": "福州长乐机场",
+              "pinyin": null
+            },
+            {
+              "name": "秦安县",
+              "pinyin": null
+            },
+            {
+              "name": "竹山县",
+              "pinyin": null
+            },
+            {
+              "name": "红河哈尼族彝族自治州",
+              "pinyin": null
+            },
+            {
+              "name": "缙云县",
+              "pinyin": null
+            },
+            {
+              "name": "耒阳市",
+              "pinyin": null
+            },
+            {
+              "name": "肇庆粤运",
+              "pinyin": null
+            },
+            {
+              "name": "舒兰市",
+              "pinyin": null
+            },
+            {
+              "name": "花垣县",
+              "pinyin": null
+            },
+            {
+              "name": "荔浦市",
+              "pinyin": null
+            },
+            {
+              "name": "荥阳市",
+              "pinyin": null
+            },
+            {
+              "name": "莫罗瓦利",
+              "pinyin": null
+            },
+            {
+              "name": "莱阳市",
+              "pinyin": null
+            },
+            {
+              "name": "蒙城县",
+              "pinyin": null
+            },
+            {
+              "name": "蒲江县",
+              "pinyin": null
+            },
+            {
+              "name": "蛟河市",
+              "pinyin": null
+            },
+            {
+              "name": "行唐县",
+              "pinyin": null
+            },
+            {
+              "name": "衡东县",
+              "pinyin": null
+            },
+            {
+              "name": "西双版纳傣族自治州",
+              "pinyin": null
+            },
+            {
+              "name": "角美台商投资区",
+              "pinyin": null
+            },
+            {
+              "name": "诸城",
+              "pinyin": null
+            },
+            {
+              "name": "象山县",
+              "pinyin": null
+            },
+            {
+              "name": "贵阳市白云区",
+              "pinyin": null
+            },
+            {
+              "name": "辉县市",
+              "pinyin": null
+            },
+            {
+              "name": "辛集市",
+              "pinyin": null
+            },
+            {
+              "name": "达拉特旗",
+              "pinyin": null
+            },
+            {
+              "name": "迪庆藏族自治州",
+              "pinyin": null
+            },
+            {
+              "name": "通山市",
+              "pinyin": null
+            },
+            {
+              "name": "通辽市",
+              "pinyin": null
+            },
+            {
+              "name": "遂昌县",
+              "pinyin": null
+            },
+            {
+              "name": "邛崃市",
+              "pinyin": null
+            },
+            {
+              "name": "邳州市",
+              "pinyin": null
+            },
+            {
+              "name": "郎溪县",
+              "pinyin": null
+            },
+            {
+              "name": "郧西县",
+              "pinyin": null
+            },
+            {
+              "name": "都安瑶族自治县",
+              "pinyin": null
+            },
+            {
+              "name": "鄂州市",
+              "pinyin": null
+            },
+            {
+              "name": "鄂托克旗",
+              "pinyin": null
+            },
+            {
+              "name": "醴陵市",
+              "pinyin": null
+            },
+            {
+              "name": "金堂县",
+              "pinyin": null
+            },
+            {
+              "name": "钦州市",
+              "pinyin": null
+            },
+            {
+              "name": "铜川市",
+              "pinyin": null
+            },
+            {
+              "name": "锡林郭勒盟",
+              "pinyin": null
+            },
+            {
+              "name": "镇安县",
+              "pinyin": null
+            },
+            {
+              "name": "长丰县",
+              "pinyin": null
+            },
+            {
+              "name": "长兴县",
+              "pinyin": null
+            },
+            {
+              "name": "长垣市",
+              "pinyin": null
+            },
+            {
+              "name": "长宁县",
+              "pinyin": null
+            },
+            {
+              "name": "长武县",
+              "pinyin": null
+            },
+            {
+              "name": "防城港市",
+              "pinyin": null
+            },
+            {
+              "name": "阳新县",
+              "pinyin": null
+            },
+            {
+              "name": "阿克苏市",
+              "pinyin": null
+            },
+            {
+              "name": "阿坝藏族羌族自治州",
+              "pinyin": null
+            },
+            {
+              "name": "隆德县",
+              "pinyin": null
+            },
+            {
+              "name": "集安市",
+              "pinyin": null
+            },
+            {
+              "name": "霸州市",
+              "pinyin": null
+            },
+            {
+              "name": "靖宇县",
+              "pinyin": null
+            },
+            {
+              "name": "靖江市",
+              "pinyin": null
+            },
+            {
+              "name": "顺义区",
+              "pinyin": null
+            },
+            {
+              "name": "顺平县",
+              "pinyin": null
+            },
+            {
+              "name": "高安市",
+              "pinyin": null
+            },
+            {
+              "name": "麻城市",
+              "pinyin": null
+            },
+            {
+              "name": "黄南藏族自治州",
+              "pinyin": null
+            },
+            {
+              "name": "黄山市",
+              "pinyin": null
+            },
+            {
+              "name": "黔南布依族苗族自治州",
+              "pinyin": null
+            },
+            {
+              "name": "黔西南布依族苗族自治州",
+              "pinyin": null
+            },
+            {
+              "name": "龙泉驿区",
+              "pinyin": null
+            },
+            {
+              "name": "龙港市",
+              "pinyin": null
+            }
+          ]
+        },
+        "tips": "极数本源 · https://apizero.cn",
+        "request_id": "mxor7qon2f7b2892"
+      },
+      "capturedAt": "2026-12-15T13:46:42.902922+00:00",
+      "corsHeaderAllowsOrigin": null,
+      "kind": "availability",
+      "outcome": "ok"
+    }
+  ]
+}

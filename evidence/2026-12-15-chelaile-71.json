@@ -1,0 +1,3485 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-12-15T13:48:46.571+00:00",
+  "provider": "chelaile",
+  "testScope": "public_test_stop_only; not user commute",
+  "records": [
+    {
+      "provider": "chelaile",
+      "path": "/v1/search",
+      "params": {
+        "city_id": "034",
+        "keyword": "71"
+      },
+      "origin": "https://andydaodao.github.io",
+      "startedAt": "2026-12-15T13:48:46.572+00:00",
+      "requestBody": null,
+      "elapsedMs": 4655,
+      "fetchedAt": "2026-12-15T13:48:51.227+00:00",
+      "curlExitCode": 0,
+      "httpStatus": 200,
+      "headers": {
+        "date": "Tue, 15 Dec 2026 13:48:50 GMT",
+        "content-type": "application/json; charset=utf-8",
+        "access-control-allow-origin": "*",
+        "cache-control": "no-store",
+        "access-control-allow-headers": "Content-Type, X-API-Key, Authorization",
+        "access-control-allow-methods": "GET, HEAD, OPTIONS"
+      },
+      "body": {
+        "highlightKey": "71",
+        "lines": [
+          {
+            "name": "71",
+            "lineNo": "r95817",
+            "isSubway": false,
+            "directions": [
+              {
+                "direction": 0,
+                "lineId": "21283603183",
+                "startSn": "延安东路外滩",
+                "endSn": "申昆路枢纽站"
+              },
+              {
+                "direction": 1,
+                "lineId": "21283603182",
+                "startSn": "申昆路枢纽站",
+                "endSn": "延安东路外滩"
+              }
+            ],
+            "lineId": "21283603183",
+            "direction": 0,
+            "startSn": "延安东路外滩",
+            "endSn": "申昆路枢纽站"
+          },
+          {
+            "name": "71路区间",
+            "lineNo": "r96412",
+            "isSubway": false,
+            "directions": [
+              {
+                "direction": 0,
+                "lineId": "21283604321",
+                "startSn": "黄陂北路",
+                "endSn": "丰虹路"
+              },
+              {
+                "direction": 1,
+                "lineId": "21283604320",
+                "startSn": "丰虹路",
+                "endSn": "黄陂北路"
+              }
+            ],
+            "lineId": "21283604321",
+            "direction": 0,
+            "startSn": "黄陂北路",
+            "endSn": "丰虹路"
+          },
+          {
+            "name": "71路T2线",
+            "lineNo": "r95821",
+            "isSubway": false,
+            "directions": [
+              {
+                "direction": 0,
+                "lineId": "21283603191",
+                "startSn": "申昆路枢纽站",
+                "endSn": "丰虹路"
+              },
+              {
+                "direction": 1,
+                "lineId": "21283603190",
+                "startSn": "丰虹路",
+                "endSn": "申昆路枢纽站"
+              }
+            ],
+            "lineId": "21283603191",
+            "direction": 0,
+            "startSn": "申昆路枢纽站",
+            "endSn": "丰虹路"
+          },
+          {
+            "name": "嘉定71",
+            "lineNo": "r95662",
+            "isSubway": false,
+            "directions": [
+              {
+                "direction": 0,
+                "lineId": "21283602881",
+                "startSn": "公交嘉定北站",
+                "endSn": "外冈车站"
+              },
+              {
+                "direction": 1,
+                "lineId": "21283602880",
+                "startSn": "外冈车站",
+                "endSn": "公交嘉定北站"
+              }
+            ],
+            "lineId": "21283602881",
+            "direction": 0,
+            "startSn": "公交嘉定北站",
+            "endSn": "外冈车站"
+          },
+          {
+            "name": "浦东71",
+            "lineNo": "r96962",
+            "isSubway": false,
+            "directions": [
+              {
+                "direction": 0,
+                "lineId": "21283605389",
+                "startSn": "人民东路学海路（南汇大学城）",
+                "endSn": "迪士尼地铁站"
+              },
+              {
+                "direction": 1,
+                "lineId": "21283605388",
+                "startSn": "迪士尼地铁站",
+                "endSn": "人民东路学海路（南汇大学城）"
+              }
+            ],
+            "lineId": "21283605389",
+            "direction": 0,
+            "startSn": "人民东路学海路（南汇大学城）",
+            "endSn": "迪士尼地铁站"
+          }
+        ],
+        "stations": [],
+        "pois": [
+          {
+            "name": "71路",
+            "address": "延安东路外滩(中运量)-申昆路枢纽站",
+            "tag": "公交线路",
+            "district": "黄浦区",
+            "lat": 31.233021,
+            "lng": 121.49073,
+            "gpsType": "gcj"
+          },
+          {
+            "name": "71路",
+            "address": "申昆路枢纽站-延安东路外滩(中运量)",
+            "tag": "公交线路",
+            "district": "闵行区",
+            "lat": 31.172195,
+            "lng": 121.335079,
+            "gpsType": "gcj"
+          },
+          {
+            "name": "713路",
+            "address": "锦西路打虎山路-淞南新村",
+            "tag": "公交线路",
+            "district": "杨浦区",
+            "lat": 31.274797,
+            "lng": 121.509679,
+            "gpsType": "gcj"
+          }
+        ]
+      },
+      "corsHeaderAllowsOrigin": true,
+      "outcome": "ok",
+      "kind": "discovery"
+    },
+    {
+      "provider": "chelaile",
+      "path": "/v1/lines/detail",
+      "params": {
+        "city_id": "034",
+        "line_id": "21283603183"
+      },
+      "origin": "https://andydaodao.github.io",
+      "startedAt": "2026-12-15T13:48:52.233+00:00",
+      "requestBody": null,
+      "elapsedMs": 2328,
+      "fetchedAt": "2026-12-15T13:48:54.561+00:00",
+      "curlExitCode": 0,
+      "httpStatus": 200,
+      "headers": {
+        "date": "Tue, 15 Dec 2026 13:48:54 GMT",
+        "content-type": "application/json; charset=utf-8",
+        "access-control-allow-origin": "*",
+        "cache-control": "no-store",
+        "access-control-allow-headers": "Content-Type, X-API-Key, Authorization",
+        "access-control-allow-methods": "GET, HEAD, OPTIONS"
+      },
+      "body": {
+        "line": {
+          "lineId": "21283603183",
+          "name": "71",
+          "lineNo": "r95817",
+          "direction": 0,
+          "startSn": "延安东路外滩",
+          "endSn": "申昆路枢纽站",
+          "firstTime": "05:30",
+          "lastTime": "23:30",
+          "price": "2元",
+          "stationsNum": 24
+        },
+        "stations": [
+          {
+            "order": 1,
+            "sId": "021-15234",
+            "sn": "延安东路外滩",
+            "wgsLat": 31.234976,
+            "wgsLng": 121.486256,
+            "physicalStId": "e396fb29498b43eb85a4542eac556ae1",
+            "namesakeStId": "07093db2d4485561f2c92a7cfb89d360",
+            "metros": [
+              {
+                "name": "地铁14号线",
+                "lineNo": "14号线",
+                "color": "97,96,32"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "sId": "021-15232",
+            "sn": "西藏中路",
+            "wgsLat": 31.231006,
+            "wgsLng": 121.474316,
+            "physicalStId": "2868ecd4156f42b4b4cd38bfbd5dcb00",
+            "namesakeStId": "c2bd23ef55aa0701976b156087099c9c",
+            "metros": [
+              {
+                "name": "地铁14号线",
+                "lineNo": "14号线",
+                "color": "97,96,32"
+              },
+              {
+                "name": "地铁8号线",
+                "lineNo": "8号线",
+                "color": "0,158,219"
+              }
+            ]
+          },
+          {
+            "order": 3,
+            "sId": "021-15231",
+            "sn": "黄陂北路",
+            "wgsLat": 31.228206,
+            "wgsLng": 121.469056,
+            "physicalStId": "07c6a1dfdb1a48148bc6e9766862087a",
+            "namesakeStId": "5038358392fda962355a6eede01f0ef8",
+            "metros": [
+              {
+                "name": "地铁14号线",
+                "lineNo": "14号线",
+                "color": "97,96,32"
+              },
+              {
+                "name": "地铁1号线",
+                "lineNo": "1号线",
+                "color": "230,0,42"
+              }
+            ]
+          },
+          {
+            "order": 4,
+            "sId": "021-15230",
+            "sn": "成都北路",
+            "wgsLat": 31.225906,
+            "wgsLng": 121.463166,
+            "physicalStId": "9bb2d8c711fe4e04a17af8c799b0ac79",
+            "namesakeStId": "af536f7e79b4b6c38e9639e3664e7b48",
+            "metros": [
+              {
+                "name": "地铁14号线",
+                "lineNo": "14号线",
+                "color": "97,96,32"
+              }
+            ]
+          },
+          {
+            "order": 5,
+            "sId": "021-15229",
+            "sn": "茂名北路",
+            "wgsLat": 31.225966,
+            "wgsLng": 121.456956,
+            "physicalStId": "ea4aa56c118e47cbb87bfef2613407cb",
+            "namesakeStId": "de1b85d86b5671bed4096a0bd1c56e72",
+            "metros": [
+              {
+                "name": "地铁12号线",
+                "lineNo": "12号线",
+                "color": "1,121,96"
+              }
+            ]
+          },
+          {
+            "order": 6,
+            "sId": "021-15228",
+            "sn": "上海展览中心",
+            "wgsLat": 31.225326,
+            "wgsLng": 121.448766,
+            "physicalStId": "ab1655f8690b4d2c8a0296367f26db6e",
+            "namesakeStId": "9d8df3c013671c46cf734105f07d2a40",
+            "metros": [
+              {
+                "name": "地铁7号线",
+                "lineNo": "7号线",
+                "color": "243,112,32"
+              }
+            ]
+          },
+          {
+            "order": 7,
+            "sId": "021-15227",
+            "sn": "常德路",
+            "wgsLat": 31.223476,
+            "wgsLng": 121.443986,
+            "physicalStId": "74375eb1357d49a3a7c90b2d695029f1",
+            "namesakeStId": "e74209cf5537a5aa00a712a1cfa10eac",
+            "metros": [
+              {
+                "name": "地铁14号线",
+                "lineNo": "14号线",
+                "color": "97,96,32"
+              },
+              {
+                "name": "地铁2号线",
+                "lineNo": "2号线",
+                "color": "140,194,32"
+              },
+              {
+                "name": "地铁7号线",
+                "lineNo": "7号线",
+                "color": "243,112,32"
+              }
+            ]
+          },
+          {
+            "order": 8,
+            "sId": "021-6442",
+            "sn": "华山路",
+            "wgsLat": 31.222766,
+            "wgsLng": 121.440226,
+            "physicalStId": "2f8d54c6930740a893e3491a21387369",
+            "namesakeStId": "b322050a1b97832c88b795ad4f539f0d",
+            "metros": [
+              {
+                "name": "地铁14号线",
+                "lineNo": "14号线",
+                "color": "97,96,32"
+              },
+              {
+                "name": "地铁2号线",
+                "lineNo": "2号线",
+                "color": "140,194,32"
+              },
+              {
+                "name": "地铁7号线",
+                "lineNo": "7号线",
+                "color": "243,112,32"
+              }
+            ]
+          },
+          {
+            "order": 9,
+            "sId": "021-15226",
+            "sn": "镇宁路",
+            "wgsLat": 31.219716,
+            "wgsLng": 121.433566,
+            "physicalStId": "505bcdc0fcdc4bccb6d7d59a382036b1",
+            "namesakeStId": "ff52753d59085789a93930b3591f5bc2",
+            "metros": []
+          },
+          {
+            "order": 10,
+            "sId": "021-15225",
+            "sn": "江苏路",
+            "wgsLat": 31.215556,
+            "wgsLng": 121.427016,
+            "physicalStId": "bc1a268820674d4683d13ccb417ecc4b",
+            "namesakeStId": "536fb1ffb26aaecf7adf0cd08c1d8bd1",
+            "metros": []
+          },
+          {
+            "order": 11,
+            "sId": "021-15224",
+            "sn": "番禺路",
+            "wgsLat": 31.213456,
+            "wgsLng": 121.425226,
+            "physicalStId": "86018fdfce1e4a06a916ced46befb19f",
+            "namesakeStId": "14f77aac9c23a9b7d42a0e445578d9fa",
+            "metros": []
+          },
+          {
+            "order": 12,
+            "sId": "021-15223",
+            "sn": "定西路",
+            "wgsLat": 31.211396,
+            "wgsLng": 121.418006,
+            "physicalStId": "8fc6398675de4ee09e14cb41d6a966ce",
+            "namesakeStId": "1772a47a0210e45f49174bb5b145eb4c",
+            "metros": []
+          },
+          {
+            "order": 13,
+            "sId": "021-15222",
+            "sn": "凯旋路",
+            "wgsLat": 31.209916,
+            "wgsLng": 121.410996,
+            "physicalStId": "8a0209eac6d04851b9ac6826333be1f4",
+            "namesakeStId": "90392316c3ff4bdd9e8d30a8ecf200ed",
+            "metros": [
+              {
+                "name": "地铁3号线",
+                "lineNo": "3号线",
+                "color": "252,214,0"
+              },
+              {
+                "name": "地铁4号线",
+                "lineNo": "4号线",
+                "color": "70,29,132"
+              }
+            ]
+          },
+          {
+            "order": 14,
+            "sId": "021-15221",
+            "sn": "娄山关路",
+            "wgsLat": 31.203656,
+            "wgsLng": 121.399446,
+            "physicalStId": "7379a2209aa74f759253e305f15bd8e7",
+            "namesakeStId": "cbf09e540f5970fb1093ca38ca66e99f",
+            "metros": [
+              {
+                "name": "地铁10号线",
+                "lineNo": "10号线",
+                "color": "188,167,210"
+              }
+            ]
+          },
+          {
+            "order": 15,
+            "sId": "021-15220",
+            "sn": "水城南路",
+            "wgsLat": 31.198786,
+            "wgsLng": 121.387676,
+            "physicalStId": "5772793a69d441908104ffc609824ee3",
+            "namesakeStId": "c040c72715fede78dcb1e3b46bbd697d",
+            "metros": [
+              {
+                "name": "地铁10号线",
+                "lineNo": "10号线",
+                "color": "188,167,210"
+              }
+            ]
+          },
+          {
+            "order": 16,
+            "sId": "021-15219",
+            "sn": "虹许路",
+            "wgsLat": 31.196036,
+            "wgsLng": 121.382926,
+            "physicalStId": "6C2456D055924CE899740BBC870E2285",
+            "namesakeStId": "511701d95888d14b45a2e9909361b329",
+            "metros": []
+          },
+          {
+            "order": 17,
+            "sId": "021-15218",
+            "sn": "虹梅路",
+            "wgsLat": 31.193866,
+            "wgsLng": 121.379086,
+            "physicalStId": "93249c0b310c4773a7c14bfbf877b4bb",
+            "namesakeStId": "be5aee42c2d460a8686bf18ed113a369",
+            "metros": [
+              {
+                "name": "地铁10号线",
+                "lineNo": "10号线",
+                "color": "188,167,210"
+              }
+            ]
+          },
+          {
+            "order": 18,
+            "sId": "021-15217",
+            "sn": "剑河路",
+            "wgsLat": 31.191506,
+            "wgsLng": 121.372536,
+            "physicalStId": "414a2a95afe84eb390b17047fc5b1581",
+            "namesakeStId": "3d618c0bb0b7be0deeaa96938b78663b",
+            "metros": []
+          },
+          {
+            "order": 19,
+            "sId": "021-15216",
+            "sn": "虹井路",
+            "wgsLat": 31.188946,
+            "wgsLng": 121.364496,
+            "physicalStId": "c51429f021c942baa771ac0d49bc81a8",
+            "namesakeStId": "47c43f1c4160b17ec0cb7d431dab6745",
+            "metros": [
+              {
+                "name": "地铁10号线",
+                "lineNo": "10号线",
+                "color": "188,167,210"
+              }
+            ]
+          },
+          {
+            "order": 20,
+            "sId": "021-15215",
+            "sn": "外环路",
+            "wgsLat": 31.186116,
+            "wgsLng": 121.355906,
+            "physicalStId": "1a1f6c7b7497409f8f55bc4d481e625f",
+            "namesakeStId": "2b63e81f964348969611fdf7e662fd4f",
+            "metros": []
+          },
+          {
+            "order": 21,
+            "sId": "021-15214",
+            "sn": "航东路",
+            "wgsLat": 31.183416,
+            "wgsLng": 121.348056,
+            "physicalStId": "ff240c6a39474cffbc8908c7d7bbf333",
+            "namesakeStId": "7ad9439dd02a7b614d7fa6898fdcb505",
+            "metros": []
+          },
+          {
+            "order": 22,
+            "sId": "021-15213",
+            "sn": "航新路",
+            "wgsLat": 31.178126,
+            "wgsLng": 121.339986,
+            "physicalStId": "19e658ae6cae4504b411a672409af865",
+            "namesakeStId": "966d84f7020d9aabfebbbb540a7d3eb1",
+            "metros": []
+          },
+          {
+            "order": 23,
+            "sId": "021-15212",
+            "sn": "吴宝路",
+            "wgsLat": 31.174956,
+            "wgsLng": 121.335526,
+            "physicalStId": "a9370a75f51048388f3275cfaba9d8f3",
+            "namesakeStId": "87d0531988c14b227cafa1eb41eca697",
+            "metros": []
+          },
+          {
+            "order": 24,
+            "sId": "021-15168",
+            "sn": "申昆路枢纽站",
+            "wgsLat": 31.174356,
+            "wgsLng": 121.330726,
+            "physicalStId": "b048646ffdf649a8a8b7685e47042d16",
+            "namesakeStId": "b7a9808c4d2b1379247ab5426544e936",
+            "metros": []
+          }
+        ],
+        "buses": [
+          {
+            "busId": "vehicle-a75847711c82",
+            "order": 3,
+            "lat": 31.229501,
+            "lng": 121.471341,
+            "speed": 11.1,
+            "capacity": 0,
+            "distanceToWaitStn": 16026
+          },
+          {
+            "busId": "vehicle-2b06892d53d8",
+            "order": 6,
+            "lat": 31.22567,
+            "lng": 121.450301,
+            "speed": 1.8,
+            "capacity": 0,
+            "distanceToWaitStn": 13877
+          },
+          {
+            "busId": "vehicle-eac69c85c080",
+            "order": 11,
+            "lat": 31.213776,
+            "lng": 121.424771,
+            "speed": 2.4,
+            "capacity": 0,
+            "distanceToWaitStn": 11103
+          },
+          {
+            "busId": "vehicle-ef459c7a2451",
+            "order": 15,
+            "lat": 31.202405,
+            "lng": 121.394941,
+            "speed": 3.8,
+            "capacity": 0,
+            "distanceToWaitStn": 7611
+          },
+          {
+            "busId": "vehicle-140135087627",
+            "order": 19,
+            "lat": 31.191141,
+            "lng": 121.371051,
+            "speed": 3.2,
+            "capacity": 0,
+            "distanceToWaitStn": 5241
+          },
+          {
+            "busId": "vehicle-24d43da150f6",
+            "order": 21,
+            "lat": 31.183861,
+            "lng": 121.34976,
+            "speed": 11.1,
+            "capacity": 0,
+            "distanceToWaitStn": 2990
+          },
+          {
+            "busId": "vehicle-7ef581df62c2",
+            "order": 24,
+            "lat": 31.173621,
+            "lng": 121.333525,
+            "speed": 2.4,
+            "capacity": 0,
+            "distanceToWaitStn": 1052
+          }
+        ],
+        "reverseDirection": {
+          "lineId": "21283603182",
+          "startSn": "申昆路枢纽站",
+          "endSn": "延安东路外滩",
+          "firstTime": "04:30",
+          "lastTime": "22:30",
+          "price": "2元"
+        },
+        "targetOrder": 24
+      },
+      "corsHeaderAllowsOrigin": true,
+      "outcome": "ok",
+      "kind": "discovery"
+    },
+    {
+      "provider": "chelaile",
+      "path": "/v1/lines/detail",
+      "params": {
+        "city_id": "034",
+        "line_id": "21283603182"
+      },
+      "origin": "https://andydaodao.github.io",
+      "startedAt": "2026-12-15T13:48:55.565+00:00",
+      "requestBody": null,
+      "elapsedMs": 4302,
+      "fetchedAt": "2026-12-15T13:48:59.868+00:00",
+      "curlExitCode": 0,
+      "httpStatus": 200,
+      "headers": {
+        "date": "Tue, 15 Dec 2026 13:48:59 GMT",
+        "content-type": "application/json; charset=utf-8",
+        "access-control-allow-origin": "*",
+        "cache-control": "no-store",
+        "access-control-allow-headers": "Content-Type, X-API-Key, Authorization",
+        "access-control-allow-methods": "GET, HEAD, OPTIONS"
+      },
+      "body": {
+        "line": {
+          "lineId": "21283603182",
+          "name": "71",
+          "lineNo": "r95817",
+          "direction": 1,
+          "startSn": "申昆路枢纽站",
+          "endSn": "延安东路外滩",
+          "firstTime": "04:30",
+          "lastTime": "22:30",
+          "price": "2元",
+          "stationsNum": 25
+        },
+        "stations": [
+          {
+            "order": 1,
+            "sId": "021-15168",
+            "sn": "申昆路枢纽站",
+            "wgsLat": 31.174306,
+            "wgsLng": 121.330616,
+            "physicalStId": "db6b35b6c308443b9e6d9d5fe52497f5",
+            "namesakeStId": "b7a9808c4d2b1379247ab5426544e936",
+            "metros": []
+          },
+          {
+            "order": 2,
+            "sId": "021-15212",
+            "sn": "吴宝路",
+            "wgsLat": 31.174336,
+            "wgsLng": 121.334826,
+            "physicalStId": "90c98459568e4b72b37fd2bb3aec17e9",
+            "namesakeStId": "87d0531988c14b227cafa1eb41eca697",
+            "metros": []
+          },
+          {
+            "order": 3,
+            "sId": "021-15213",
+            "sn": "航新路",
+            "wgsLat": 31.177336,
+            "wgsLng": 121.339156,
+            "physicalStId": "a5510f5fe7f44d2cb1aeb4b8d627ae22",
+            "namesakeStId": "966d84f7020d9aabfebbbb540a7d3eb1",
+            "metros": []
+          },
+          {
+            "order": 4,
+            "sId": "021-15214",
+            "sn": "航东路",
+            "wgsLat": 31.182946,
+            "wgsLng": 121.347066,
+            "physicalStId": "78a233dcc6c7493e80499998c0f268a5",
+            "namesakeStId": "7ad9439dd02a7b614d7fa6898fdcb505",
+            "metros": []
+          },
+          {
+            "order": 5,
+            "sId": "021-15215",
+            "sn": "外环路",
+            "wgsLat": 31.186066,
+            "wgsLng": 121.356326,
+            "physicalStId": "a718c38ca34447d5859eb042962ee7dc",
+            "namesakeStId": "2b63e81f964348969611fdf7e662fd4f",
+            "metros": []
+          },
+          {
+            "order": 6,
+            "sId": "021-15216",
+            "sn": "虹井路",
+            "wgsLat": 31.188866,
+            "wgsLng": 121.364896,
+            "physicalStId": "5149e6b375d04dcfa905ce9ee571b0c4",
+            "namesakeStId": "47c43f1c4160b17ec0cb7d431dab6745",
+            "metros": [
+              {
+                "name": "地铁10号线",
+                "lineNo": "10号线",
+                "color": "188,167,210"
+              }
+            ]
+          },
+          {
+            "order": 7,
+            "sId": "021-15217",
+            "sn": "剑河路",
+            "wgsLat": 31.191336,
+            "wgsLng": 121.372836,
+            "physicalStId": "31220720a3874fefb8f2bdb53ecb8aea",
+            "namesakeStId": "3d618c0bb0b7be0deeaa96938b78663b",
+            "metros": []
+          },
+          {
+            "order": 8,
+            "sId": "021-15218",
+            "sn": "虹梅路",
+            "wgsLat": 31.193746,
+            "wgsLng": 121.379376,
+            "physicalStId": "be55745d7d924b1992f2b4954355761a",
+            "namesakeStId": "be5aee42c2d460a8686bf18ed113a369",
+            "metros": [
+              {
+                "name": "地铁10号线",
+                "lineNo": "10号线",
+                "color": "188,167,210"
+              }
+            ]
+          },
+          {
+            "order": 9,
+            "sId": "021-15219",
+            "sn": "虹许路",
+            "wgsLat": 31.195816,
+            "wgsLng": 121.383106,
+            "physicalStId": "78a791e644bc4c11bed559e80c7b0dc7",
+            "namesakeStId": "511701d95888d14b45a2e9909361b329",
+            "metros": []
+          },
+          {
+            "order": 10,
+            "sId": "021-15220",
+            "sn": "水城南路",
+            "wgsLat": 31.198666,
+            "wgsLng": 121.387856,
+            "physicalStId": "7bd1cd73e0ad4bf188c8b43eb74caa17",
+            "namesakeStId": "c040c72715fede78dcb1e3b46bbd697d",
+            "metros": [
+              {
+                "name": "地铁10号线",
+                "lineNo": "10号线",
+                "color": "188,167,210"
+              }
+            ]
+          },
+          {
+            "order": 11,
+            "sId": "021-15221",
+            "sn": "娄山关路",
+            "wgsLat": 31.203226,
+            "wgsLng": 121.398606,
+            "physicalStId": "7907a2209b924149a4b28c8b8deb0a3d",
+            "namesakeStId": "cbf09e540f5970fb1093ca38ca66e99f",
+            "metros": [
+              {
+                "name": "地铁10号线",
+                "lineNo": "10号线",
+                "color": "188,167,210"
+              }
+            ]
+          },
+          {
+            "order": 12,
+            "sId": "021-15222",
+            "sn": "凯旋路",
+            "wgsLat": 31.209716,
+            "wgsLng": 121.411326,
+            "physicalStId": "e8234fb434334b468e0a4e26954048aa",
+            "namesakeStId": "90392316c3ff4bdd9e8d30a8ecf200ed",
+            "metros": [
+              {
+                "name": "地铁3号线",
+                "lineNo": "3号线",
+                "color": "252,214,0"
+              },
+              {
+                "name": "地铁4号线",
+                "lineNo": "4号线",
+                "color": "70,29,132"
+              }
+            ]
+          },
+          {
+            "order": 13,
+            "sId": "021-15223",
+            "sn": "定西路",
+            "wgsLat": 31.211256,
+            "wgsLng": 121.418346,
+            "physicalStId": "ee644e961c654b0a85c7246b6073dd0c",
+            "namesakeStId": "1772a47a0210e45f49174bb5b145eb4c",
+            "metros": []
+          },
+          {
+            "order": 14,
+            "sId": "021-15224",
+            "sn": "番禺路",
+            "wgsLat": 31.213526,
+            "wgsLng": 121.425566,
+            "physicalStId": "f5643e2e16354c42a587a462107303ad",
+            "namesakeStId": "14f77aac9c23a9b7d42a0e445578d9fa",
+            "metros": []
+          },
+          {
+            "order": 15,
+            "sId": "021-15225",
+            "sn": "江苏路",
+            "wgsLat": 31.215286,
+            "wgsLng": 121.427086,
+            "physicalStId": "cb25f406a55444ecb637ca420d8ac5df",
+            "namesakeStId": "536fb1ffb26aaecf7adf0cd08c1d8bd1",
+            "metros": []
+          },
+          {
+            "order": 16,
+            "sId": "021-15226",
+            "sn": "镇宁路",
+            "wgsLat": 31.219356,
+            "wgsLng": 121.433546,
+            "physicalStId": "e056f426e08040a2baacdbd5ac9b3421",
+            "namesakeStId": "ff52753d59085789a93930b3591f5bc2",
+            "metros": []
+          },
+          {
+            "order": 17,
+            "sId": "021-6442",
+            "sn": "华山路",
+            "wgsLat": 31.222506,
+            "wgsLng": 121.440336,
+            "physicalStId": "10c9b9a896fc418486f1d02daddc5b02",
+            "namesakeStId": "b322050a1b97832c88b795ad4f539f0d",
+            "metros": [
+              {
+                "name": "地铁14号线",
+                "lineNo": "14号线",
+                "color": "97,96,32"
+              },
+              {
+                "name": "地铁2号线",
+                "lineNo": "2号线",
+                "color": "140,194,32"
+              },
+              {
+                "name": "地铁7号线",
+                "lineNo": "7号线",
+                "color": "243,112,32"
+              }
+            ]
+          },
+          {
+            "order": 18,
+            "sId": "021-15227",
+            "sn": "常德路",
+            "wgsLat": 31.223336,
+            "wgsLng": 121.444256,
+            "physicalStId": "f71227e89e3a4ec8894517f39abd21cc",
+            "namesakeStId": "e74209cf5537a5aa00a712a1cfa10eac",
+            "metros": [
+              {
+                "name": "地铁14号线",
+                "lineNo": "14号线",
+                "color": "97,96,32"
+              },
+              {
+                "name": "地铁2号线",
+                "lineNo": "2号线",
+                "color": "140,194,32"
+              },
+              {
+                "name": "地铁7号线",
+                "lineNo": "7号线",
+                "color": "243,112,32"
+              }
+            ]
+          },
+          {
+            "order": 19,
+            "sId": "021-15228",
+            "sn": "上海展览中心",
+            "wgsLat": 31.225066,
+            "wgsLng": 121.448866,
+            "physicalStId": "b535b740dea24f1a969aa91d45dd4f99",
+            "namesakeStId": "9d8df3c013671c46cf734105f07d2a40",
+            "metros": [
+              {
+                "name": "地铁7号线",
+                "lineNo": "7号线",
+                "color": "243,112,32"
+              }
+            ]
+          },
+          {
+            "order": 20,
+            "sId": "021-15229",
+            "sn": "茂名北路",
+            "wgsLat": 31.225726,
+            "wgsLng": 121.457256,
+            "physicalStId": "47e9fdee14be49a3aff7266f6cb210d1",
+            "namesakeStId": "de1b85d86b5671bed4096a0bd1c56e72",
+            "metros": [
+              {
+                "name": "地铁13号线",
+                "lineNo": "13号线",
+                "color": "232,149,193"
+              }
+            ]
+          },
+          {
+            "order": 21,
+            "sId": "021-15230",
+            "sn": "成都北路",
+            "wgsLat": 31.225696,
+            "wgsLng": 121.463366,
+            "physicalStId": "cda4545aab2145a6afba4487667902fc",
+            "namesakeStId": "af536f7e79b4b6c38e9639e3664e7b48",
+            "metros": [
+              {
+                "name": "地铁14号线",
+                "lineNo": "14号线",
+                "color": "97,96,32"
+              }
+            ]
+          },
+          {
+            "order": 22,
+            "sId": "021-15231",
+            "sn": "黄陂北路",
+            "wgsLat": 31.228126,
+            "wgsLng": 121.469456,
+            "physicalStId": "6013bf4b88f843b898e3b3be72b5cf05",
+            "namesakeStId": "5038358392fda962355a6eede01f0ef8",
+            "metros": [
+              {
+                "name": "地铁14号线",
+                "lineNo": "14号线",
+                "color": "97,96,32"
+              },
+              {
+                "name": "地铁1号线",
+                "lineNo": "1号线",
+                "color": "230,0,42"
+              }
+            ]
+          },
+          {
+            "order": 23,
+            "sId": "021-15232",
+            "sn": "西藏中路",
+            "wgsLat": 31.230776,
+            "wgsLng": 121.474546,
+            "physicalStId": "a1b4b122613046b89ea3b92ea901c1e9",
+            "namesakeStId": "c2bd23ef55aa0701976b156087099c9c",
+            "metros": [
+              {
+                "name": "地铁14号线",
+                "lineNo": "14号线",
+                "color": "97,96,32"
+              },
+              {
+                "name": "地铁8号线",
+                "lineNo": "8号线",
+                "color": "0,158,219"
+              }
+            ]
+          },
+          {
+            "order": 24,
+            "sId": "021-15233",
+            "sn": "河南中路",
+            "wgsLat": 31.233186,
+            "wgsLng": 121.483176,
+            "physicalStId": "a9e9419da51247ecb76fc13c6755d79f",
+            "namesakeStId": "d7dedd3678f709da229403d3e6049359",
+            "metros": [
+              {
+                "name": "地铁10号线",
+                "lineNo": "10号线",
+                "color": "188,167,210"
+              },
+              {
+                "name": "地铁14号线",
+                "lineNo": "14号线",
+                "color": "97,96,32"
+              }
+            ]
+          },
+          {
+            "order": 25,
+            "sId": "021-15234",
+            "sn": "延安东路外滩",
+            "wgsLat": 31.234976,
+            "wgsLng": 121.486256,
+            "physicalStId": "e396fb29498b43eb85a4542eac556ae1",
+            "namesakeStId": "07093db2d4485561f2c92a7cfb89d360",
+            "metros": [
+              {
+                "name": "地铁14号线",
+                "lineNo": "14号线",
+                "color": "97,96,32"
+              }
+            ]
+          }
+        ],
+        "buses": [
+          {
+            "busId": "vehicle-d0ae930e2d5d",
+            "order": 2,
+            "lat": 31.17125,
+            "lng": 121.328496,
+            "speed": 1.6,
+            "capacity": 0,
+            "distanceToWaitStn": 17225
+          },
+          {
+            "busId": "vehicle-75a64d82da67",
+            "order": 4,
+            "lat": 31.181806,
+            "lng": 121.344696,
+            "speed": 5.5,
+            "capacity": 0,
+            "distanceToWaitStn": 15094
+          },
+          {
+            "busId": "vehicle-7c3f947fa09c",
+            "order": 6,
+            "lat": 31.188766,
+            "lng": 121.364551,
+            "speed": 4.6,
+            "capacity": 0,
+            "distanceToWaitStn": 13187
+          },
+          {
+            "busId": "vehicle-222885c74450",
+            "order": 12,
+            "lat": 31.205606,
+            "lng": 121.404156,
+            "speed": 5,
+            "capacity": 0,
+            "distanceToWaitStn": 8926
+          },
+          {
+            "busId": "vehicle-ddc5c46333c4",
+            "order": 13,
+            "lat": 31.209816,
+            "lng": 121.411845,
+            "speed": 2.1,
+            "capacity": 0,
+            "distanceToWaitStn": 8057
+          },
+          {
+            "busId": "vehicle-9cfd9a4e900a",
+            "order": 17,
+            "lat": 31.220375,
+            "lng": 121.435866,
+            "speed": 11.1,
+            "capacity": 0,
+            "distanceToWaitStn": 5283
+          },
+          {
+            "busId": "vehicle-df6258fee7a7",
+            "order": 21,
+            "lat": 31.225596,
+            "lng": 121.458461,
+            "speed": 5,
+            "capacity": 0,
+            "distanceToWaitStn": 3010
+          },
+          {
+            "busId": "vehicle-7c87b6887c13",
+            "order": 24,
+            "lat": 31.232855,
+            "lng": 121.482746,
+            "speed": 2.9,
+            "capacity": 0,
+            "distanceToWaitStn": 505
+          }
+        ],
+        "reverseDirection": {
+          "lineId": "21283603183",
+          "startSn": "延安东路外滩",
+          "endSn": "申昆路枢纽站",
+          "firstTime": "05:30",
+          "lastTime": "23:30",
+          "price": "2元"
+        },
+        "targetOrder": 25
+      },
+      "corsHeaderAllowsOrigin": true,
+      "outcome": "ok",
+      "kind": "discovery"
+    },
+    {
+      "provider": "chelaile",
+      "path": "/v1/lines/realtime",
+      "params": {
+        "city_id": "034",
+        "line_id": "21283603183",
+        "target_order": 13,
+        "station_id": "021-15222",
+        "lat": 31.209916,
+        "lng": 121.410996
+      },
+      "origin": "https://andydaodao.github.io",
+      "startedAt": "2026-12-15T13:48:59.872+00:00",
+      "requestBody": null,
+      "elapsedMs": 3867,
+      "fetchedAt": "2026-12-15T13:49:03.739+00:00",
+      "curlExitCode": 0,
+      "httpStatus": 200,
+      "headers": {
+        "date": "Tue, 15 Dec 2026 13:49:03 GMT",
+        "content-type": "application/json; charset=utf-8",
+        "access-control-allow-origin": "*",
+        "cache-control": "no-store",
+        "access-control-allow-headers": "Content-Type, X-API-Key, Authorization",
+        "access-control-allow-methods": "GET, HEAD, OPTIONS"
+      },
+      "body": {
+        "line": {
+          "lineId": "21283603183",
+          "name": "71",
+          "direction": 0,
+          "endSn": "申昆路枢纽站"
+        },
+        "targetOrder": 13,
+        "realData": true,
+        "buses": [
+          {
+            "busId": "vehicle-a75847711c82",
+            "order": 3,
+            "lat": 31.228956,
+            "lng": 121.470844,
+            "speed": 11.1,
+            "capacity": 0,
+            "distanceToWaitStn": 6308,
+            "eta": {
+              "travelTime": 1427,
+              "arrivalTime": 1797343970374,
+              "displayTime": "22:12"
+            }
+          },
+          {
+            "busId": "vehicle-2b06892d53d8",
+            "order": 6,
+            "lat": 31.225316,
+            "lng": 121.448754,
+            "speed": 1.9,
+            "capacity": 0,
+            "distanceToWaitStn": 4115,
+            "eta": {
+              "travelTime": 875,
+              "arrivalTime": 1797343418374,
+              "displayTime": "22:03"
+            }
+          },
+          {
+            "busId": "vehicle-eac69c85c080",
+            "order": 11,
+            "lat": 31.213433,
+            "lng": 121.425206,
+            "speed": 5,
+            "capacity": 0,
+            "distanceToWaitStn": 1432,
+            "eta": {
+              "travelTime": 206,
+              "arrivalTime": 1797342749374,
+              "displayTime": "21:52"
+            }
+          },
+          {
+            "busId": "vehicle-ef459c7a2451",
+            "order": 15,
+            "lat": 31.200132,
+            "lng": 121.389982,
+            "speed": 9.8,
+            "capacity": 0,
+            "eta": null
+          },
+          {
+            "busId": "vehicle-140135087627",
+            "order": 19,
+            "lat": 31.190815,
+            "lng": 121.370346,
+            "speed": 6.9,
+            "capacity": 0,
+            "eta": null
+          },
+          {
+            "busId": "vehicle-24d43da150f6",
+            "order": 21,
+            "lat": 31.183396,
+            "lng": 121.347987,
+            "speed": 11.1,
+            "capacity": 0,
+            "eta": null
+          },
+          {
+            "busId": "vehicle-7ef581df62c2",
+            "order": 24,
+            "lat": 31.172999,
+            "lng": 121.332665,
+            "speed": 2.8,
+            "capacity": 0,
+            "eta": null
+          }
+        ],
+        "note": "Upstream only predicts an ETA for the nearest bus heading to your stop. Buses farther down the line are still listed (with position) but their `eta` is null."
+      },
+      "corsHeaderAllowsOrigin": true,
+      "outcome": "ok",
+      "kind": "realtime",
+      "sampleIndex": 1,
+      "resolvedStop": {
+        "lineId": "21283603183",
+        "lineName": "71",
+        "direction": 0,
+        "destination": "申昆路枢纽站",
+        "stopName": "凯旋路",
+        "stationId": "021-15222",
+        "targetOrder": 13,
+        "lat": 31.209916,
+        "lng": 121.410996
+      },
+      "normalized": {
+        "provider": "chelaile",
+        "status": "ok",
+        "line": "71",
+        "stopName": "凯旋路",
+        "destination": "申昆路枢纽站",
+        "fetchedAt": "2026-12-15T13:49:03.739+00:00",
+        "sourceUpdatedAt": null,
+        "arrivals": [
+          {
+            "etaSeconds": 206,
+            "stopsAway": null,
+            "distanceMeters": null,
+            "vehicleId": "vehicle-eac69c85c080"
+          },
+          {
+            "etaSeconds": 875,
+            "stopsAway": null,
+            "distanceMeters": null,
+            "vehicleId": "vehicle-2b06892d53d8"
+          },
+          {
+            "etaSeconds": 1427,
+            "stopsAway": null,
+            "distanceMeters": null,
+            "vehicleId": "vehicle-a75847711c82"
+          }
+        ],
+        "issues": []
+      }
+    },
+    {
+      "provider": "chelaile",
+      "path": "/v1/lines/realtime",
+      "params": {
+        "city_id": "034",
+        "line_id": "21283603182",
+        "target_order": 12,
+        "station_id": "021-15222",
+        "lat": 31.209716,
+        "lng": 121.411326
+      },
+      "origin": "https://andydaodao.github.io",
+      "startedAt": "2026-12-15T13:49:04.744+00:00",
+      "requestBody": null,
+      "elapsedMs": 2762,
+      "fetchedAt": "2026-12-15T13:49:07.506+00:00",
+      "curlExitCode": 0,
+      "httpStatus": 200,
+      "headers": {
+        "date": "Tue, 15 Dec 2026 13:49:07 GMT",
+        "content-type": "application/json; charset=utf-8",
+        "access-control-allow-origin": "*",
+        "cache-control": "no-store",
+        "access-control-allow-headers": "Content-Type, X-API-Key, Authorization",
+        "access-control-allow-methods": "GET, HEAD, OPTIONS"
+      },
+      "body": {
+        "line": {
+          "lineId": "21283603182",
+          "name": "71",
+          "direction": 1,
+          "endSn": "延安东路外滩"
+        },
+        "targetOrder": 12,
+        "realData": true,
+        "buses": [
+          {
+            "busId": "vehicle-d0ae930e2d5d",
+            "order": 2,
+            "lat": 31.171003,
+            "lng": 121.328849,
+            "speed": 1.6,
+            "capacity": 0,
+            "distanceToWaitStn": 9082,
+            "eta": {
+              "travelTime": 1738,
+              "arrivalTime": 1797344285157,
+              "displayTime": "22:18"
+            }
+          },
+          {
+            "busId": "vehicle-75a64d82da67",
+            "order": 4,
+            "lat": 31.181736,
+            "lng": 121.344799,
+            "speed": 5,
+            "capacity": 0,
+            "distanceToWaitStn": 7141,
+            "eta": {
+              "travelTime": 1376,
+              "arrivalTime": 1797343923157,
+              "displayTime": "22:12"
+            }
+          },
+          {
+            "busId": "vehicle-7c3f947fa09c",
+            "order": 6,
+            "lat": 31.188879,
+            "lng": 121.364931,
+            "speed": 0.8,
+            "capacity": 0,
+            "distanceToWaitStn": 5057,
+            "eta": {
+              "travelTime": 997,
+              "arrivalTime": 1797343544157,
+              "displayTime": "22:05"
+            }
+          },
+          {
+            "busId": "vehicle-222885c74450",
+            "order": 12,
+            "lat": 31.205782,
+            "lng": 121.404399,
+            "speed": 5,
+            "capacity": 0,
+            "distanceToWaitStn": 813,
+            "eta": {
+              "travelTime": 167,
+              "arrivalTime": 1797342714157,
+              "displayTime": "21:51"
+            }
+          },
+          {
+            "busId": "vehicle-ddc5c46333c4",
+            "order": 13,
+            "lat": 31.210029,
+            "lng": 121.412875,
+            "speed": 2.9,
+            "capacity": 0,
+            "eta": null
+          },
+          {
+            "busId": "vehicle-9cfd9a4e900a",
+            "order": 17,
+            "lat": 31.221267,
+            "lng": 121.437737,
+            "speed": 11.1,
+            "capacity": 0,
+            "eta": null
+          },
+          {
+            "busId": "vehicle-df6258fee7a7",
+            "order": 21,
+            "lat": 31.225745,
+            "lng": 121.460091,
+            "speed": 2.7,
+            "capacity": 0,
+            "eta": null
+          },
+          {
+            "busId": "vehicle-7c87b6887c13",
+            "order": 24,
+            "lat": 31.233228,
+            "lng": 121.48324,
+            "speed": 2,
+            "capacity": 0,
+            "eta": null
+          }
+        ],
+        "note": "Upstream only predicts an ETA for the nearest bus heading to your stop. Buses farther down the line are still listed (with position) but their `eta` is null."
+      },
+      "corsHeaderAllowsOrigin": true,
+      "outcome": "ok",
+      "kind": "realtime",
+      "sampleIndex": 1,
+      "resolvedStop": {
+        "lineId": "21283603182",
+        "lineName": "71",
+        "direction": 1,
+        "destination": "延安东路外滩",
+        "stopName": "凯旋路",
+        "stationId": "021-15222",
+        "targetOrder": 12,
+        "lat": 31.209716,
+        "lng": 121.411326
+      },
+      "normalized": {
+        "provider": "chelaile",
+        "status": "ok",
+        "line": "71",
+        "stopName": "凯旋路",
+        "destination": "延安东路外滩",
+        "fetchedAt": "2026-12-15T13:49:07.506+00:00",
+        "sourceUpdatedAt": null,
+        "arrivals": [
+          {
+            "etaSeconds": 167,
+            "stopsAway": null,
+            "distanceMeters": null,
+            "vehicleId": "vehicle-222885c74450"
+          },
+          {
+            "etaSeconds": 997,
+            "stopsAway": null,
+            "distanceMeters": null,
+            "vehicleId": "vehicle-7c3f947fa09c"
+          },
+          {
+            "etaSeconds": 1376,
+            "stopsAway": null,
+            "distanceMeters": null,
+            "vehicleId": "vehicle-75a64d82da67"
+          },
+          {
+            "etaSeconds": 1738,
+            "stopsAway": null,
+            "distanceMeters": null,
+            "vehicleId": "vehicle-d0ae930e2d5d"
+          }
+        ],
+        "issues": []
+      }
+    },
+    {
+      "provider": "chelaile",
+      "path": "/v1/lines/realtime",
+      "params": {
+        "city_id": "034",
+        "line_id": "21283603183",
+        "target_order": 13,
+        "station_id": "021-15222",
+        "lat": 31.209916,
+        "lng": 121.410996
+      },
+      "origin": "https://andydaodao.github.io",
+      "startedAt": "2026-12-15T13:49:59.874+00:00",
+      "requestBody": null,
+      "elapsedMs": 8033,
+      "fetchedAt": "2026-12-15T13:50:07.908+00:00",
+      "curlExitCode": 28,
+      "httpStatus": 0,
+      "headers": {},
+      "body": null,
+      "nonJson": {
+        "bytes": 0,
+        "title": null
+      },
+      "corsHeaderAllowsOrigin": false,
+      "outcome": "transport_error",
+      "kind": "realtime",
+      "sampleIndex": 2,
+      "resolvedStop": {
+        "lineId": "21283603183",
+        "lineName": "71",
+        "direction": 0,
+        "destination": "申昆路枢纽站",
+        "stopName": "凯旋路",
+        "stationId": "021-15222",
+        "targetOrder": 13,
+        "lat": 31.209916,
+        "lng": 121.410996
+      },
+      "normalized": {
+        "status": "error",
+        "arrivals": [],
+        "issues": [
+          "transport_error"
+        ]
+      }
+    },
+    {
+      "provider": "chelaile",
+      "path": "/v1/lines/realtime",
+      "params": {
+        "city_id": "034",
+        "line_id": "21283603182",
+        "target_order": 12,
+        "station_id": "021-15222",
+        "lat": 31.209716,
+        "lng": 121.411326
+      },
+      "origin": "https://andydaodao.github.io",
+      "startedAt": "2026-12-15T13:50:08.913+00:00",
+      "requestBody": null,
+      "elapsedMs": 8026,
+      "fetchedAt": "2026-12-15T13:50:16.939+00:00",
+      "curlExitCode": 28,
+      "httpStatus": 0,
+      "headers": {},
+      "body": null,
+      "nonJson": {
+        "bytes": 0,
+        "title": null
+      },
+      "corsHeaderAllowsOrigin": false,
+      "outcome": "transport_error",
+      "kind": "realtime",
+      "sampleIndex": 2,
+      "resolvedStop": {
+        "lineId": "21283603182",
+        "lineName": "71",
+        "direction": 1,
+        "destination": "延安东路外滩",
+        "stopName": "凯旋路",
+        "stationId": "021-15222",
+        "targetOrder": 12,
+        "lat": 31.209716,
+        "lng": 121.411326
+      },
+      "normalized": {
+        "status": "error",
+        "arrivals": [],
+        "issues": [
+          "transport_error"
+        ]
+      }
+    },
+    {
+      "provider": "chelaile",
+      "path": "/v1/lines/realtime",
+      "params": {
+        "city_id": "034",
+        "line_id": "21283603183",
+        "target_order": 13,
+        "station_id": "021-15222",
+        "lat": 31.209916,
+        "lng": 121.410996
+      },
+      "origin": "https://andydaodao.github.io",
+      "startedAt": "2026-12-15T13:50:59.878+00:00",
+      "requestBody": null,
+      "elapsedMs": 6447,
+      "fetchedAt": "2026-12-15T13:51:06.324+00:00",
+      "curlExitCode": 0,
+      "httpStatus": 200,
+      "headers": {
+        "date": "Tue, 15 Dec 2026 13:51:03 GMT",
+        "content-type": "application/json; charset=utf-8",
+        "access-control-allow-origin": "*",
+        "cache-control": "no-store",
+        "access-control-allow-headers": "Content-Type, X-API-Key, Authorization",
+        "access-control-allow-methods": "GET, HEAD, OPTIONS"
+      },
+      "body": {
+        "line": {
+          "lineId": "21283603183",
+          "name": "71",
+          "direction": 0,
+          "endSn": "申昆路枢纽站"
+        },
+        "targetOrder": 13,
+        "realData": true,
+        "buses": [
+          {
+            "busId": "vehicle-a75847711c82",
+            "order": 4,
+            "lat": 31.227649,
+            "lng": 121.467705,
+            "speed": 2.4,
+            "capacity": 0,
+            "distanceToWaitStn": 5976,
+            "eta": {
+              "travelTime": 1281,
+              "arrivalTime": 1797343944586,
+              "displayTime": "22:12"
+            }
+          },
+          {
+            "busId": "vehicle-2b06892d53d8",
+            "order": 8,
+            "lat": 31.223008,
+            "lng": 121.44122,
+            "speed": 5.8,
+            "capacity": 0,
+            "distanceToWaitStn": 3346,
+            "eta": {
+              "travelTime": 673,
+              "arrivalTime": 1797343336586,
+              "displayTime": "22:02"
+            }
+          },
+          {
+            "busId": "vehicle-eac69c85c080",
+            "order": 12,
+            "lat": 31.212035,
+            "lng": 121.420848,
+            "speed": 3,
+            "capacity": 0,
+            "distanceToWaitStn": 972,
+            "eta": {
+              "travelTime": 156,
+              "arrivalTime": 1797342819586,
+              "displayTime": "21:53"
+            }
+          },
+          {
+            "busId": "vehicle-ef459c7a2451",
+            "order": 15,
+            "lat": 31.198772,
+            "lng": 121.387633,
+            "speed": 0.1,
+            "capacity": 0,
+            "eta": null
+          },
+          {
+            "busId": "vehicle-140135087627",
+            "order": 19,
+            "lat": 31.188924,
+            "lng": 121.364431,
+            "speed": 0.5,
+            "capacity": 0,
+            "eta": null
+          },
+          {
+            "busId": "vehicle-24d43da150f6",
+            "order": 22,
+            "lat": 31.178083,
+            "lng": 121.339921,
+            "speed": 11.1,
+            "capacity": 0,
+            "eta": null
+          },
+          {
+            "busId": "vehicle-7ef581df62c2",
+            "order": 24,
+            "lat": 31.172886,
+            "lng": 121.328718,
+            "speed": 7.8,
+            "capacity": 0,
+            "eta": null
+          }
+        ],
+        "note": "Upstream only predicts an ETA for the nearest bus heading to your stop. Buses farther down the line are still listed (with position) but their `eta` is null."
+      },
+      "corsHeaderAllowsOrigin": true,
+      "outcome": "ok",
+      "kind": "realtime",
+      "sampleIndex": 3,
+      "resolvedStop": {
+        "lineId": "21283603183",
+        "lineName": "71",
+        "direction": 0,
+        "destination": "申昆路枢纽站",
+        "stopName": "凯旋路",
+        "stationId": "021-15222",
+        "targetOrder": 13,
+        "lat": 31.209916,
+        "lng": 121.410996
+      },
+      "normalized": {
+        "provider": "chelaile",
+        "status": "ok",
+        "line": "71",
+        "stopName": "凯旋路",
+        "destination": "申昆路枢纽站",
+        "fetchedAt": "2026-12-15T13:51:06.324+00:00",
+        "sourceUpdatedAt": null,
+        "arrivals": [
+          {
+            "etaSeconds": 156,
+            "stopsAway": null,
+            "distanceMeters": null,
+            "vehicleId": "vehicle-eac69c85c080"
+          },
+          {
+            "etaSeconds": 673,
+            "stopsAway": null,
+            "distanceMeters": null,
+            "vehicleId": "vehicle-2b06892d53d8"
+          },
+          {
+            "etaSeconds": 1281,
+            "stopsAway": null,
+            "distanceMeters": null,
+            "vehicleId": "vehicle-a75847711c82"
+          }
+        ],
+        "issues": []
+      }
+    },
+    {
+      "provider": "chelaile",
+      "path": "/v1/lines/realtime",
+      "params": {
+        "city_id": "034",
+        "line_id": "21283603182",
+        "target_order": 12,
+        "station_id": "021-15222",
+        "lat": 31.209716,
+        "lng": 121.411326
+      },
+      "origin": "https://andydaodao.github.io",
+      "startedAt": "2026-12-15T13:51:07.334+00:00",
+      "requestBody": null,
+      "elapsedMs": 4425,
+      "fetchedAt": "2026-12-15T13:51:11.758+00:00",
+      "curlExitCode": 0,
+      "httpStatus": 200,
+      "headers": {
+        "date": "Tue, 15 Dec 2026 13:51:10 GMT",
+        "content-type": "application/json; charset=utf-8",
+        "access-control-allow-origin": "*",
+        "cache-control": "no-store",
+        "access-control-allow-headers": "Content-Type, X-API-Key, Authorization",
+        "access-control-allow-methods": "GET, HEAD, OPTIONS"
+      },
+      "body": {
+        "line": {
+          "lineId": "21283603182",
+          "name": "71",
+          "direction": 1,
+          "endSn": "延安东路外滩"
+        },
+        "targetOrder": 12,
+        "realData": true,
+        "buses": [
+          {
+            "busId": "vehicle-d0ae930e2d5d",
+            "order": 2,
+            "lat": 31.173099,
+            "lng": 121.333032,
+            "speed": 5,
+            "capacity": 0,
+            "distanceToWaitStn": 8619,
+            "eta": {
+              "travelTime": 1659,
+              "arrivalTime": 1797344329356,
+              "displayTime": "22:18"
+            }
+          },
+          {
+            "busId": "vehicle-75a64d82da67",
+            "order": 5,
+            "lat": 31.184874,
+            "lng": 121.353317,
+            "speed": 7.4,
+            "capacity": 0,
+            "distanceToWaitStn": 6253,
+            "eta": {
+              "travelTime": 1175,
+              "arrivalTime": 1797343845356,
+              "displayTime": "22:10"
+            }
+          },
+          {
+            "busId": "vehicle-7c3f947fa09c",
+            "order": 8,
+            "lat": 31.192262,
+            "lng": 121.375731,
+            "speed": 8.9,
+            "capacity": 0,
+            "distanceToWaitStn": 3962,
+            "eta": {
+              "travelTime": 844,
+              "arrivalTime": 1797343514356,
+              "displayTime": "22:05"
+            }
+          },
+          {
+            "busId": "vehicle-222885c74450",
+            "order": 12,
+            "lat": 31.208398,
+            "lng": 121.408102,
+            "speed": 4.9,
+            "capacity": 0,
+            "distanceToWaitStn": 356,
+            "eta": {
+              "travelTime": 78,
+              "arrivalTime": 1797342748356,
+              "displayTime": "21:52"
+            }
+          },
+          {
+            "busId": "vehicle-ddc5c46333c4",
+            "order": 14,
+            "lat": 31.211938,
+            "lng": 121.421806,
+            "speed": 10.8,
+            "capacity": 0,
+            "eta": null
+          },
+          {
+            "busId": "vehicle-9cfd9a4e900a",
+            "order": 17,
+            "lat": 31.222525,
+            "lng": 121.440391,
+            "speed": 2.5,
+            "capacity": 0,
+            "eta": null
+          },
+          {
+            "busId": "vehicle-df6258fee7a7",
+            "order": 21,
+            "lat": 31.225715,
+            "lng": 121.463439,
+            "speed": 2,
+            "capacity": 0,
+            "eta": null
+          }
+        ],
+        "note": "Upstream only predicts an ETA for the nearest bus heading to your stop. Buses farther down the line are still listed (with position) but their `eta` is null."
+      },
+      "corsHeaderAllowsOrigin": true,
+      "outcome": "ok",
+      "kind": "realtime",
+      "sampleIndex": 3,
+      "resolvedStop": {
+        "lineId": "21283603182",
+        "lineName": "71",
+        "direction": 1,
+        "destination": "延安东路外滩",
+        "stopName": "凯旋路",
+        "stationId": "021-15222",
+        "targetOrder": 12,
+        "lat": 31.209716,
+        "lng": 121.411326
+      },
+      "normalized": {
+        "provider": "chelaile",
+        "status": "ok",
+        "line": "71",
+        "stopName": "凯旋路",
+        "destination": "延安东路外滩",
+        "fetchedAt": "2026-12-15T13:51:11.758+00:00",
+        "sourceUpdatedAt": null,
+        "arrivals": [
+          {
+            "etaSeconds": 78,
+            "stopsAway": null,
+            "distanceMeters": null,
+            "vehicleId": "vehicle-222885c74450"
+          },
+          {
+            "etaSeconds": 844,
+            "stopsAway": null,
+            "distanceMeters": null,
+            "vehicleId": "vehicle-7c3f947fa09c"
+          },
+          {
+            "etaSeconds": 1175,
+            "stopsAway": null,
+            "distanceMeters": null,
+            "vehicleId": "vehicle-75a64d82da67"
+          },
+          {
+            "etaSeconds": 1659,
+            "stopsAway": null,
+            "distanceMeters": null,
+            "vehicleId": "vehicle-d0ae930e2d5d"
+          }
+        ],
+        "issues": []
+      }
+    },
+    {
+      "provider": "chelaile",
+      "path": "/v1/lines/realtime",
+      "params": {
+        "city_id": "034",
+        "line_id": "21283603183",
+        "target_order": 13,
+        "station_id": "021-15222",
+        "lat": 31.209916,
+        "lng": 121.410996
+      },
+      "origin": "https://andydaodao.github.io",
+      "startedAt": "2026-12-15T13:51:59.879+00:00",
+      "requestBody": null,
+      "elapsedMs": 2858,
+      "fetchedAt": "2026-12-15T13:52:02.738+00:00",
+      "curlExitCode": 0,
+      "httpStatus": 200,
+      "headers": {
+        "date": "Tue, 15 Dec 2026 13:52:02 GMT",
+        "content-type": "application/json; charset=utf-8",
+        "access-control-allow-origin": "*",
+        "cache-control": "no-store",
+        "access-control-allow-headers": "Content-Type, X-API-Key, Authorization",
+        "access-control-allow-methods": "GET, HEAD, OPTIONS"
+      },
+      "body": {
+        "line": {
+          "lineId": "21283603183",
+          "name": "71",
+          "direction": 0,
+          "endSn": "申昆路枢纽站"
+        },
+        "targetOrder": 13,
+        "realData": true,
+        "buses": [
+          {
+            "busId": "vehicle-a75847711c82",
+            "order": 4,
+            "lat": 31.227598,
+            "lng": 121.467582,
+            "speed": 4.8,
+            "capacity": 0,
+            "distanceToWaitStn": 5963,
+            "eta": {
+              "travelTime": 1278,
+              "arrivalTime": 1797344000497,
+              "displayTime": "22:13"
+            }
+          },
+          {
+            "busId": "vehicle-2b06892d53d8",
+            "order": 8,
+            "lat": 31.222993,
+            "lng": 121.441106,
+            "speed": 5,
+            "capacity": 0,
+            "distanceToWaitStn": 3335,
+            "eta": {
+              "travelTime": 664,
+              "arrivalTime": 1797343386497,
+              "displayTime": "22:03"
+            }
+          },
+          {
+            "busId": "vehicle-eac69c85c080",
+            "order": 13,
+            "lat": 31.210806,
+            "lng": 121.415321,
+            "speed": 9.7,
+            "capacity": 0,
+            "distanceToWaitStn": 427,
+            "eta": {
+              "travelTime": 50,
+              "arrivalTime": 1797342772497,
+              "displayTime": "21:52"
+            }
+          },
+          {
+            "busId": "vehicle-ef459c7a2451",
+            "order": 16,
+            "lat": 31.196426,
+            "lng": 121.383625,
+            "speed": 7.5,
+            "capacity": 0,
+            "eta": null
+          },
+          {
+            "busId": "vehicle-140135087627",
+            "order": 19,
+            "lat": 31.188924,
+            "lng": 121.364431,
+            "speed": 5,
+            "capacity": 0,
+            "eta": null
+          },
+          {
+            "busId": "vehicle-24d43da150f6",
+            "order": 23,
+            "lat": 31.177446,
+            "lng": 121.339092,
+            "speed": 3.1,
+            "capacity": 0,
+            "eta": null
+          }
+        ],
+        "note": "Upstream only predicts an ETA for the nearest bus heading to your stop. Buses farther down the line are still listed (with position) but their `eta` is null."
+      },
+      "corsHeaderAllowsOrigin": true,
+      "outcome": "ok",
+      "kind": "realtime",
+      "sampleIndex": 4,
+      "resolvedStop": {
+        "lineId": "21283603183",
+        "lineName": "71",
+        "direction": 0,
+        "destination": "申昆路枢纽站",
+        "stopName": "凯旋路",
+        "stationId": "021-15222",
+        "targetOrder": 13,
+        "lat": 31.209916,
+        "lng": 121.410996
+      },
+      "normalized": {
+        "provider": "chelaile",
+        "status": "ok",
+        "line": "71",
+        "stopName": "凯旋路",
+        "destination": "申昆路枢纽站",
+        "fetchedAt": "2026-12-15T13:52:02.738+00:00",
+        "sourceUpdatedAt": null,
+        "arrivals": [
+          {
+            "etaSeconds": 50,
+            "stopsAway": null,
+            "distanceMeters": null,
+            "vehicleId": "vehicle-eac69c85c080"
+          },
+          {
+            "etaSeconds": 664,
+            "stopsAway": null,
+            "distanceMeters": null,
+            "vehicleId": "vehicle-2b06892d53d8"
+          },
+          {
+            "etaSeconds": 1278,
+            "stopsAway": null,
+            "distanceMeters": null,
+            "vehicleId": "vehicle-a75847711c82"
+          }
+        ],
+        "issues": []
+      }
+    },
+    {
+      "provider": "chelaile",
+      "path": "/v1/lines/realtime",
+      "params": {
+        "city_id": "034",
+        "line_id": "21283603182",
+        "target_order": 12,
+        "station_id": "021-15222",
+        "lat": 31.209716,
+        "lng": 121.411326
+      },
+      "origin": "https://andydaodao.github.io",
+      "startedAt": "2026-12-15T13:52:03.744+00:00",
+      "requestBody": null,
+      "elapsedMs": 5993,
+      "fetchedAt": "2026-12-15T13:52:09.737+00:00",
+      "curlExitCode": 0,
+      "httpStatus": 200,
+      "headers": {
+        "date": "Tue, 15 Dec 2026 13:52:08 GMT",
+        "content-type": "application/json; charset=utf-8",
+        "access-control-allow-origin": "*",
+        "cache-control": "no-store",
+        "access-control-allow-headers": "Content-Type, X-API-Key, Authorization",
+        "access-control-allow-methods": "GET, HEAD, OPTIONS"
+      },
+      "body": {
+        "line": {
+          "lineId": "21283603182",
+          "name": "71",
+          "direction": 1,
+          "endSn": "延安东路外滩"
+        },
+        "targetOrder": 12,
+        "realData": true,
+        "buses": [
+          {
+            "busId": "vehicle-d0ae930e2d5d",
+            "order": 2,
+            "lat": 31.173121,
+            "lng": 121.333065,
+            "speed": 5,
+            "capacity": 0,
+            "distanceToWaitStn": 8615,
+            "eta": {
+              "travelTime": 1659,
+              "arrivalTime": 1797344387731,
+              "displayTime": "22:19"
+            }
+          },
+          {
+            "busId": "vehicle-75a64d82da67",
+            "order": 5,
+            "lat": 31.185583,
+            "lng": 121.355307,
+            "speed": 8.7,
+            "capacity": 0,
+            "distanceToWaitStn": 6047,
+            "eta": {
+              "travelTime": 1143,
+              "arrivalTime": 1797343871731,
+              "displayTime": "22:11"
+            }
+          },
+          {
+            "busId": "vehicle-7c3f947fa09c",
+            "order": 8,
+            "lat": 31.192882,
+            "lng": 121.377399,
+            "speed": 3.5,
+            "capacity": 0,
+            "distanceToWaitStn": 3789,
+            "eta": {
+              "travelTime": 821,
+              "arrivalTime": 1797343549731,
+              "displayTime": "22:05"
+            }
+          },
+          {
+            "busId": "vehicle-222885c74450",
+            "order": 12,
+            "lat": 31.209739,
+            "lng": 121.411368,
+            "speed": 4.1,
+            "capacity": 0,
+            "distanceToWaitStn": 0,
+            "eta": null
+          },
+          {
+            "busId": "vehicle-ddc5c46333c4",
+            "order": 14,
+            "lat": 31.213569,
+            "lng": 121.425606,
+            "speed": 6.4,
+            "capacity": 0,
+            "eta": null
+          },
+          {
+            "busId": "vehicle-9cfd9a4e900a",
+            "order": 18,
+            "lat": 31.222703,
+            "lng": 121.441075,
+            "speed": 0.8,
+            "capacity": 0,
+            "eta": null
+          },
+          {
+            "busId": "vehicle-df6258fee7a7",
+            "order": 22,
+            "lat": 31.226706,
+            "lng": 121.466028,
+            "speed": 4.7,
+            "capacity": 0,
+            "eta": null
+          }
+        ],
+        "note": "Upstream only predicts an ETA for the nearest bus heading to your stop. Buses farther down the line are still listed (with position) but their `eta` is null."
+      },
+      "corsHeaderAllowsOrigin": true,
+      "outcome": "ok",
+      "kind": "realtime",
+      "sampleIndex": 4,
+      "resolvedStop": {
+        "lineId": "21283603182",
+        "lineName": "71",
+        "direction": 1,
+        "destination": "延安东路外滩",
+        "stopName": "凯旋路",
+        "stationId": "021-15222",
+        "targetOrder": 12,
+        "lat": 31.209716,
+        "lng": 121.411326
+      },
+      "normalized": {
+        "provider": "chelaile",
+        "status": "ok",
+        "line": "71",
+        "stopName": "凯旋路",
+        "destination": "延安东路外滩",
+        "fetchedAt": "2026-12-15T13:52:09.737+00:00",
+        "sourceUpdatedAt": null,
+        "arrivals": [
+          {
+            "etaSeconds": 821,
+            "stopsAway": null,
+            "distanceMeters": null,
+            "vehicleId": "vehicle-7c3f947fa09c"
+          },
+          {
+            "etaSeconds": 1143,
+            "stopsAway": null,
+            "distanceMeters": null,
+            "vehicleId": "vehicle-75a64d82da67"
+          },
+          {
+            "etaSeconds": 1659,
+            "stopsAway": null,
+            "distanceMeters": null,
+            "vehicleId": "vehicle-d0ae930e2d5d"
+          },
+          {
+            "etaSeconds": null,
+            "stopsAway": null,
+            "distanceMeters": null,
+            "vehicleId": "vehicle-222885c74450"
+          }
+        ],
+        "issues": []
+      }
+    },
+    {
+      "provider": "chelaile",
+      "path": "/v1/lines/realtime",
+      "params": {
+        "city_id": "034",
+        "line_id": "21283603183",
+        "target_order": 13,
+        "station_id": "021-15222",
+        "lat": 31.209916,
+        "lng": 121.410996
+      },
+      "origin": "https://andydaodao.github.io",
+      "startedAt": "2026-12-15T13:52:59.884+00:00",
+      "requestBody": null,
+      "elapsedMs": 3950,
+      "fetchedAt": "2026-12-15T13:53:03.834+00:00",
+      "curlExitCode": 0,
+      "httpStatus": 200,
+      "headers": {
+        "date": "Tue, 15 Dec 2026 13:53:03 GMT",
+        "content-type": "application/json; charset=utf-8",
+        "access-control-allow-origin": "*",
+        "cache-control": "no-store",
+        "access-control-allow-headers": "Content-Type, X-API-Key, Authorization",
+        "access-control-allow-methods": "GET, HEAD, OPTIONS"
+      },
+      "body": {
+        "line": {
+          "lineId": "21283603183",
+          "name": "71",
+          "direction": 0,
+          "endSn": "申昆路枢纽站"
+        },
+        "targetOrder": 13,
+        "realData": true,
+        "buses": [
+          {
+            "busId": "vehicle-a75847711c82",
+            "order": 4,
+            "lat": 31.226401,
+            "lng": 121.464708,
+            "speed": 3.6,
+            "capacity": 0,
+            "distanceToWaitStn": 5659,
+            "eta": {
+              "travelTime": 1221,
+              "arrivalTime": 1797344004411,
+              "displayTime": "22:13"
+            }
+          },
+          {
+            "busId": "vehicle-2b06892d53d8",
+            "order": 8,
+            "lat": 31.222766,
+            "lng": 121.440208,
+            "speed": 0.3,
+            "capacity": 0,
+            "distanceToWaitStn": 3245,
+            "eta": {
+              "travelTime": 614,
+              "arrivalTime": 1797343397411,
+              "displayTime": "22:03"
+            }
+          },
+          {
+            "busId": "vehicle-eac69c85c080",
+            "order": 13,
+            "lat": 31.209905,
+            "lng": 121.410967,
+            "speed": 0,
+            "capacity": 0,
+            "distanceToWaitStn": 0,
+            "eta": null
+          },
+          {
+            "busId": "vehicle-ef459c7a2451",
+            "order": 16,
+            "lat": 31.196022,
+            "lng": 121.382885,
+            "speed": 5,
+            "capacity": 0,
+            "eta": null
+          },
+          {
+            "busId": "vehicle-140135087627",
+            "order": 19,
+            "lat": 31.188924,
+            "lng": 121.364431,
+            "speed": 0,
+            "capacity": 0,
+            "eta": null
+          },
+          {
+            "busId": "vehicle-24d43da150f6",
+            "order": 24,
+            "lat": 31.174303,
+            "lng": 121.334542,
+            "speed": 5.5,
+            "capacity": 0,
+            "eta": null
+          }
+        ],
+        "note": "Upstream only predicts an ETA for the nearest bus heading to your stop. Buses farther down the line are still listed (with position) but their `eta` is null."
+      },
+      "corsHeaderAllowsOrigin": true,
+      "outcome": "ok",
+      "kind": "realtime",
+      "sampleIndex": 5,
+      "resolvedStop": {
+        "lineId": "21283603183",
+        "lineName": "71",
+        "direction": 0,
+        "destination": "申昆路枢纽站",
+        "stopName": "凯旋路",
+        "stationId": "021-15222",
+        "targetOrder": 13,
+        "lat": 31.209916,
+        "lng": 121.410996
+      },
+      "normalized": {
+        "provider": "chelaile",
+        "status": "ok",
+        "line": "71",
+        "stopName": "凯旋路",
+        "destination": "申昆路枢纽站",
+        "fetchedAt": "2026-12-15T13:53:03.834+00:00",
+        "sourceUpdatedAt": null,
+        "arrivals": [
+          {
+            "etaSeconds": 614,
+            "stopsAway": null,
+            "distanceMeters": null,
+            "vehicleId": "vehicle-2b06892d53d8"
+          },
+          {
+            "etaSeconds": 1221,
+            "stopsAway": null,
+            "distanceMeters": null,
+            "vehicleId": "vehicle-a75847711c82"
+          },
+          {
+            "etaSeconds": null,
+            "stopsAway": null,
+            "distanceMeters": null,
+            "vehicleId": "vehicle-eac69c85c080"
+          }
+        ],
+        "issues": []
+      }
+    },
+    {
+      "provider": "chelaile",
+      "path": "/v1/lines/realtime",
+      "params": {
+        "city_id": "034",
+        "line_id": "21283603182",
+        "target_order": 12,
+        "station_id": "021-15222",
+        "lat": 31.209716,
+        "lng": 121.411326
+      },
+      "origin": "https://andydaodao.github.io",
+      "startedAt": "2026-12-15T13:53:04.844+00:00",
+      "requestBody": null,
+      "elapsedMs": 3720,
+      "fetchedAt": "2026-12-15T13:53:08.564+00:00",
+      "curlExitCode": 0,
+      "httpStatus": 200,
+      "headers": {
+        "date": "Tue, 15 Dec 2026 13:53:07 GMT",
+        "content-type": "application/json; charset=utf-8",
+        "access-control-allow-origin": "*",
+        "cache-control": "no-store",
+        "access-control-allow-headers": "Content-Type, X-API-Key, Authorization",
+        "access-control-allow-methods": "GET, HEAD, OPTIONS"
+      },
+      "body": {
+        "line": {
+          "lineId": "21283603182",
+          "name": "71",
+          "direction": 1,
+          "endSn": "延安东路外滩"
+        },
+        "targetOrder": 12,
+        "realData": true,
+        "buses": [
+          {
+            "busId": "vehicle-d0ae930e2d5d",
+            "order": 2,
+            "lat": 31.173071,
+            "lng": 121.332991,
+            "speed": 0,
+            "capacity": 0,
+            "distanceToWaitStn": 8624,
+            "eta": {
+              "travelTime": 1661,
+              "arrivalTime": 1797344448490,
+              "displayTime": "22:20"
+            }
+          },
+          {
+            "busId": "vehicle-75a64d82da67",
+            "order": 6,
+            "lat": 31.187478,
+            "lng": 121.360516,
+            "speed": 11.1,
+            "capacity": 0,
+            "distanceToWaitStn": 5505,
+            "eta": {
+              "travelTime": 1070,
+              "arrivalTime": 1797343857490,
+              "displayTime": "22:10"
+            }
+          },
+          {
+            "busId": "vehicle-7c3f947fa09c",
+            "order": 8,
+            "lat": 31.193766,
+            "lng": 121.379414,
+            "speed": 1.7,
+            "capacity": 0,
+            "distanceToWaitStn": 3573,
+            "eta": {
+              "travelTime": 759,
+              "arrivalTime": 1797343546490,
+              "displayTime": "22:05"
+            }
+          },
+          {
+            "busId": "vehicle-222885c74450",
+            "order": 12,
+            "lat": 31.209518,
+            "lng": 121.410353,
+            "speed": 5,
+            "capacity": 0,
+            "distanceToWaitStn": 103,
+            "eta": {
+              "travelTime": 16,
+              "arrivalTime": 1797342803490,
+              "displayTime": "21:53"
+            }
+          },
+          {
+            "busId": "vehicle-ddc5c46333c4",
+            "order": 14,
+            "lat": 31.213569,
+            "lng": 121.425606,
+            "speed": 0,
+            "capacity": 0,
+            "eta": null
+          },
+          {
+            "busId": "vehicle-9cfd9a4e900a",
+            "order": 18,
+            "lat": 31.223343,
+            "lng": 121.444312,
+            "speed": 1.7,
+            "capacity": 0,
+            "eta": null
+          },
+          {
+            "busId": "vehicle-df6258fee7a7",
+            "order": 22,
+            "lat": 31.227828,
+            "lng": 121.4687,
+            "speed": 4.7,
+            "capacity": 0,
+            "eta": null
+          }
+        ],
+        "note": "Upstream only predicts an ETA for the nearest bus heading to your stop. Buses farther down the line are still listed (with position) but their `eta` is null."
+      },
+      "corsHeaderAllowsOrigin": true,
+      "outcome": "ok",
+      "kind": "realtime",
+      "sampleIndex": 5,
+      "resolvedStop": {
+        "lineId": "21283603182",
+        "lineName": "71",
+        "direction": 1,
+        "destination": "延安东路外滩",
+        "stopName": "凯旋路",
+        "stationId": "021-15222",
+        "targetOrder": 12,
+        "lat": 31.209716,
+        "lng": 121.411326
+      },
+      "normalized": {
+        "provider": "chelaile",
+        "status": "ok",
+        "line": "71",
+        "stopName": "凯旋路",
+        "destination": "延安东路外滩",
+        "fetchedAt": "2026-12-15T13:53:08.564+00:00",
+        "sourceUpdatedAt": null,
+        "arrivals": [
+          {
+            "etaSeconds": 16,
+            "stopsAway": null,
+            "distanceMeters": null,
+            "vehicleId": "vehicle-222885c74450"
+          },
+          {
+            "etaSeconds": 759,
+            "stopsAway": null,
+            "distanceMeters": null,
+            "vehicleId": "vehicle-7c3f947fa09c"
+          },
+          {
+            "etaSeconds": 1070,
+            "stopsAway": null,
+            "distanceMeters": null,
+            "vehicleId": "vehicle-75a64d82da67"
+          },
+          {
+            "etaSeconds": 1661,
+            "stopsAway": null,
+            "distanceMeters": null,
+            "vehicleId": "vehicle-d0ae930e2d5d"
+          }
+        ],
+        "issues": []
+      }
+    },
+    {
+      "provider": "chelaile",
+      "path": "/v1/lines/realtime",
+      "params": {
+        "city_id": "034",
+        "line_id": "21283603183",
+        "target_order": 13,
+        "station_id": "021-15222",
+        "lat": 31.209916,
+        "lng": 121.410996
+      },
+      "origin": "https://andydaodao.github.io",
+      "startedAt": "2026-12-15T13:53:59.890+00:00",
+      "requestBody": null,
+      "elapsedMs": 2091,
+      "fetchedAt": "2026-12-15T13:54:01.981+00:00",
+      "curlExitCode": 0,
+      "httpStatus": 200,
+      "headers": {
+        "date": "Tue, 15 Dec 2026 13:54:01 GMT",
+        "content-type": "application/json; charset=utf-8",
+        "access-control-allow-origin": "*",
+        "cache-control": "no-store",
+        "access-control-allow-headers": "Content-Type, X-API-Key, Authorization",
+        "access-control-allow-methods": "GET, HEAD, OPTIONS"
+      },
+      "body": {
+        "line": {
+          "lineId": "21283603183",
+          "name": "71",
+          "direction": 0,
+          "endSn": "申昆路枢纽站"
+        },
+        "targetOrder": 13,
+        "realData": true,
+        "buses": [
+          {
+            "busId": "vehicle-a75847711c82",
+            "order": 4,
+            "lat": 31.225911,
+            "lng": 121.463158,
+            "speed": 3.3,
+            "capacity": 0,
+            "distanceToWaitStn": 5500,
+            "eta": {
+              "travelTime": 1152,
+              "arrivalTime": 1797343993553,
+              "displayTime": "22:13"
+            }
+          },
+          {
+            "busId": "vehicle-2b06892d53d8",
+            "order": 9,
+            "lat": 31.219697,
+            "lng": 121.433547,
+            "speed": 6.1,
+            "capacity": 0,
+            "distanceToWaitStn": 2510,
+            "eta": {
+              "travelTime": 471,
+              "arrivalTime": 1797343312553,
+              "displayTime": "22:01"
+            }
+          },
+          {
+            "busId": "vehicle-eac69c85c080",
+            "order": 14,
+            "lat": 31.208855,
+            "lng": 121.408385,
+            "speed": 5.8,
+            "capacity": 0,
+            "eta": null
+          },
+          {
+            "busId": "vehicle-ef459c7a2451",
+            "order": 17,
+            "lat": 31.193841,
+            "lng": 121.379037,
+            "speed": 11.1,
+            "capacity": 0,
+            "eta": null
+          },
+          {
+            "busId": "vehicle-140135087627",
+            "order": 20,
+            "lat": 31.18609,
+            "lng": 121.355841,
+            "speed": 3.6,
+            "capacity": 0,
+            "eta": null
+          },
+          {
+            "busId": "vehicle-24d43da150f6",
+            "order": 24,
+            "lat": 31.171568,
+            "lng": 121.329879,
+            "speed": 8.1,
+            "capacity": 0,
+            "eta": null
+          }
+        ],
+        "note": "Upstream only predicts an ETA for the nearest bus heading to your stop. Buses farther down the line are still listed (with position) but their `eta` is null."
+      },
+      "corsHeaderAllowsOrigin": true,
+      "outcome": "ok",
+      "kind": "realtime",
+      "sampleIndex": 6,
+      "resolvedStop": {
+        "lineId": "21283603183",
+        "lineName": "71",
+        "direction": 0,
+        "destination": "申昆路枢纽站",
+        "stopName": "凯旋路",
+        "stationId": "021-15222",
+        "targetOrder": 13,
+        "lat": 31.209916,
+        "lng": 121.410996
+      },
+      "normalized": {
+        "provider": "chelaile",
+        "status": "ok",
+        "line": "71",
+        "stopName": "凯旋路",
+        "destination": "申昆路枢纽站",
+        "fetchedAt": "2026-12-15T13:54:01.981+00:00",
+        "sourceUpdatedAt": null,
+        "arrivals": [
+          {
+            "etaSeconds": 471,
+            "stopsAway": null,
+            "distanceMeters": null,
+            "vehicleId": "vehicle-2b06892d53d8"
+          },
+          {
+            "etaSeconds": 1152,
+            "stopsAway": null,
+            "distanceMeters": null,
+            "vehicleId": "vehicle-a75847711c82"
+          }
+        ],
+        "issues": []
+      }
+    },
+    {
+      "provider": "chelaile",
+      "path": "/v1/lines/realtime",
+      "params": {
+        "city_id": "034",
+        "line_id": "21283603182",
+        "target_order": 12,
+        "station_id": "021-15222",
+        "lat": 31.209716,
+        "lng": 121.411326
+      },
+      "origin": "https://andydaodao.github.io",
+      "startedAt": "2026-12-15T13:54:02.991+00:00",
+      "requestBody": null,
+      "elapsedMs": 3179,
+      "fetchedAt": "2026-12-15T13:54:06.170+00:00",
+      "curlExitCode": 0,
+      "httpStatus": 200,
+      "headers": {
+        "date": "Tue, 15 Dec 2026 13:54:06 GMT",
+        "content-type": "application/json; charset=utf-8",
+        "access-control-allow-origin": "*",
+        "cache-control": "no-store",
+        "access-control-allow-headers": "Content-Type, X-API-Key, Authorization",
+        "access-control-allow-methods": "GET, HEAD, OPTIONS"
+      },
+      "body": {
+        "line": {
+          "lineId": "21283603182",
+          "name": "71",
+          "direction": 1,
+          "endSn": "延安东路外滩"
+        },
+        "targetOrder": 12,
+        "realData": true,
+        "buses": [
+          {
+            "busId": "vehicle-d0ae930e2d5d",
+            "order": 3,
+            "lat": 31.177349,
+            "lng": 121.339164,
+            "speed": 11.1,
+            "capacity": 0,
+            "distanceToWaitStn": 7866,
+            "eta": {
+              "travelTime": 1492,
+              "arrivalTime": 1797344337979,
+              "displayTime": "22:18"
+            }
+          },
+          {
+            "busId": "vehicle-75a64d82da67",
+            "order": 6,
+            "lat": 31.188879,
+            "lng": 121.364931,
+            "speed": 0.1,
+            "capacity": 0,
+            "distanceToWaitStn": 5057,
+            "eta": {
+              "travelTime": 993,
+              "arrivalTime": 1797343838979,
+              "displayTime": "22:10"
+            }
+          },
+          {
+            "busId": "vehicle-7c3f947fa09c",
+            "order": 9,
+            "lat": 31.195826,
+            "lng": 121.383139,
+            "speed": 1.9,
+            "capacity": 0,
+            "distanceToWaitStn": 3150,
+            "eta": {
+              "travelTime": 656,
+              "arrivalTime": 1797343501979,
+              "displayTime": "22:05"
+            }
+          },
+          {
+            "busId": "vehicle-222885c74450",
+            "order": 12,
+            "lat": 31.209739,
+            "lng": 121.411368,
+            "speed": 0.8,
+            "capacity": 0,
+            "distanceToWaitStn": 0,
+            "eta": null
+          },
+          {
+            "busId": "vehicle-ddc5c46333c4",
+            "order": 15,
+            "lat": 31.214813,
+            "lng": 121.426489,
+            "speed": 7.1,
+            "capacity": 0,
+            "eta": null
+          },
+          {
+            "busId": "vehicle-9cfd9a4e900a",
+            "order": 19,
+            "lat": 31.224684,
+            "lng": 121.44779,
+            "speed": 1,
+            "capacity": 0,
+            "eta": null
+          },
+          {
+            "busId": "vehicle-df6258fee7a7",
+            "order": 23,
+            "lat": 31.230818,
+            "lng": 121.474598,
+            "speed": 1.3,
+            "capacity": 0,
+            "eta": null
+          }
+        ],
+        "note": "Upstream only predicts an ETA for the nearest bus heading to your stop. Buses farther down the line are still listed (with position) but their `eta` is null."
+      },
+      "corsHeaderAllowsOrigin": true,
+      "outcome": "ok",
+      "kind": "realtime",
+      "sampleIndex": 6,
+      "resolvedStop": {
+        "lineId": "21283603182",
+        "lineName": "71",
+        "direction": 1,
+        "destination": "延安东路外滩",
+        "stopName": "凯旋路",
+        "stationId": "021-15222",
+        "targetOrder": 12,
+        "lat": 31.209716,
+        "lng": 121.411326
+      },
+      "normalized": {
+        "provider": "chelaile",
+        "status": "ok",
+        "line": "71",
+        "stopName": "凯旋路",
+        "destination": "延安东路外滩",
+        "fetchedAt": "2026-12-15T13:54:06.170+00:00",
+        "sourceUpdatedAt": null,
+        "arrivals": [
+          {
+            "etaSeconds": 656,
+            "stopsAway": null,
+            "distanceMeters": null,
+            "vehicleId": "vehicle-7c3f947fa09c"
+          },
+          {
+            "etaSeconds": 993,
+            "stopsAway": null,
+            "distanceMeters": null,
+            "vehicleId": "vehicle-75a64d82da67"
+          },
+          {
+            "etaSeconds": 1492,
+            "stopsAway": null,
+            "distanceMeters": null,
+            "vehicleId": "vehicle-d0ae930e2d5d"
+          },
+          {
+            "etaSeconds": null,
+            "stopsAway": null,
+            "distanceMeters": null,
+            "vehicleId": "vehicle-222885c74450"
+          }
+        ],
+        "issues": []
+      }
+    },
+    {
+      "provider": "chelaile",
+      "path": "/v1/lines/realtime",
+      "params": {
+        "city_id": "034",
+        "line_id": "21283603183",
+        "target_order": 13,
+        "station_id": "021-15222",
+        "lat": 31.209916,
+        "lng": 121.410996
+      },
+      "origin": "https://andydaodao.github.io",
+      "startedAt": "2026-12-15T13:54:59.893+00:00",
+      "requestBody": null,
+      "elapsedMs": 5827,
+      "fetchedAt": "2026-12-15T13:55:05.720+00:00",
+      "curlExitCode": 0,
+      "httpStatus": 200,
+      "headers": {
+        "date": "Tue, 15 Dec 2026 13:55:05 GMT",
+        "content-type": "application/json; charset=utf-8",
+        "access-control-allow-origin": "*",
+        "cache-control": "no-store",
+        "access-control-allow-headers": "Content-Type, X-API-Key, Authorization",
+        "access-control-allow-methods": "GET, HEAD, OPTIONS"
+      },
+      "body": {
+        "line": {
+          "lineId": "21283603183",
+          "name": "71",
+          "direction": 0,
+          "endSn": "申昆路枢纽站"
+        },
+        "targetOrder": 13,
+        "realData": true,
+        "buses": [
+          {
+            "busId": "vehicle-36ed67c4b481",
+            "order": 2,
+            "lat": 31.233378,
+            "lng": 121.481318,
+            "speed": 7.9,
+            "capacity": 0,
+            "distanceToWaitStn": 7448,
+            "eta": {
+              "travelTime": 1582,
+              "arrivalTime": 1797344487054,
+              "displayTime": "22:21"
+            }
+          },
+          {
+            "busId": "vehicle-a75847711c82",
+            "order": 4,
+            "lat": 31.225911,
+            "lng": 121.463158,
+            "speed": 0,
+            "capacity": 0,
+            "distanceToWaitStn": 5500,
+            "eta": {
+              "travelTime": 1153,
+              "arrivalTime": 1797344058054,
+              "displayTime": "22:14"
+            }
+          },
+          {
+            "busId": "vehicle-2b06892d53d8",
+            "order": 9,
+            "lat": 31.219697,
+            "lng": 121.433547,
+            "speed": 0.2,
+            "capacity": 0,
+            "distanceToWaitStn": 2510,
+            "eta": {
+              "travelTime": 465,
+              "arrivalTime": 1797343370054,
+              "displayTime": "22:02"
+            }
+          },
+          {
+            "busId": "vehicle-eac69c85c080",
+            "order": 14,
+            "lat": 31.204092,
+            "lng": 121.401252,
+            "speed": 10.3,
+            "capacity": 0,
+            "eta": null
+          },
+          {
+            "busId": "vehicle-ef459c7a2451",
+            "order": 18,
+            "lat": 31.193577,
+            "lng": 121.378428,
+            "speed": 0.4,
+            "capacity": 0,
+            "eta": null
+          },
+          {
+            "busId": "vehicle-140135087627",
+            "order": 21,
+            "lat": 31.185258,
+            "lng": 121.353694,
+            "speed": 5,
+            "capacity": 0,
+            "eta": null
+          },
+          {
+            "busId": "vehicle-24d43da150f6",
+            "order": 24,
+            "lat": 31.173568,
+            "lng": 121.333465,
+            "speed": 0,
+            "capacity": 0,
+            "eta": null
+          }
+        ],
+        "note": "Upstream only predicts an ETA for the nearest bus heading to your stop. Buses farther down the line are still listed (with position) but their `eta` is null."
+      },
+      "corsHeaderAllowsOrigin": true,
+      "outcome": "ok",
+      "kind": "realtime",
+      "sampleIndex": 7,
+      "resolvedStop": {
+        "lineId": "21283603183",
+        "lineName": "71",
+        "direction": 0,
+        "destination": "申昆路枢纽站",
+        "stopName": "凯旋路",
+        "stationId": "021-15222",
+        "targetOrder": 13,
+        "lat": 31.209916,
+        "lng": 121.410996
+      },
+      "normalized": {
+        "provider": "chelaile",
+        "status": "ok",
+        "line": "71",
+        "stopName": "凯旋路",
+        "destination": "申昆路枢纽站",
+        "fetchedAt": "2026-12-15T13:55:05.720+00:00",
+        "sourceUpdatedAt": null,
+        "arrivals": [
+          {
+            "etaSeconds": 465,
+            "stopsAway": null,
+            "distanceMeters": null,
+            "vehicleId": "vehicle-2b06892d53d8"
+          },
+          {
+            "etaSeconds": 1153,
+            "stopsAway": null,
+            "distanceMeters": null,
+            "vehicleId": "vehicle-a75847711c82"
+          },
+          {
+            "etaSeconds": 1582,
+            "stopsAway": null,
+            "distanceMeters": null,
+            "vehicleId": "vehicle-36ed67c4b481"
+          }
+        ],
+        "issues": []
+      }
+    },
+    {
+      "provider": "chelaile",
+      "path": "/v1/lines/realtime",
+      "params": {
+        "city_id": "034",
+        "line_id": "21283603182",
+        "target_order": 12,
+        "station_id": "021-15222",
+        "lat": 31.209716,
+        "lng": 121.411326
+      },
+      "origin": "https://andydaodao.github.io",
+      "startedAt": "2026-12-15T13:55:06.727+00:00",
+      "requestBody": null,
+      "elapsedMs": 2529,
+      "fetchedAt": "2026-12-15T13:55:09.256+00:00",
+      "curlExitCode": 0,
+      "httpStatus": 200,
+      "headers": {
+        "date": "Tue, 15 Dec 2026 13:55:09 GMT",
+        "content-type": "application/json; charset=utf-8",
+        "access-control-allow-origin": "*",
+        "cache-control": "no-store",
+        "access-control-allow-headers": "Content-Type, X-API-Key, Authorization",
+        "access-control-allow-methods": "GET, HEAD, OPTIONS"
+      },
+      "body": {
+        "line": {
+          "lineId": "21283603182",
+          "name": "71",
+          "direction": 1,
+          "endSn": "延安东路外滩"
+        },
+        "targetOrder": 12,
+        "realData": true,
+        "buses": [
+          {
+            "busId": "vehicle-a9fe78996d1d",
+            "order": 2,
+            "lat": 31.172799,
+            "lng": 121.328534,
+            "speed": 9.8,
+            "capacity": 0,
+            "distanceToWaitStn": 9390,
+            "eta": {
+              "travelTime": 1831,
+              "arrivalTime": 1797344739936,
+              "displayTime": "22:25"
+            }
+          },
+          {
+            "busId": "vehicle-d0ae930e2d5d",
+            "order": 3,
+            "lat": 31.177349,
+            "lng": 121.339164,
+            "speed": 5,
+            "capacity": 0,
+            "distanceToWaitStn": 7866,
+            "eta": {
+              "travelTime": 1493,
+              "arrivalTime": 1797344401936,
+              "displayTime": "22:20"
+            }
+          },
+          {
+            "busId": "vehicle-75a64d82da67",
+            "order": 7,
+            "lat": 31.19023,
+            "lng": 121.36931,
+            "speed": 4,
+            "capacity": 0,
+            "distanceToWaitStn": 4614,
+            "eta": {
+              "travelTime": 943,
+              "arrivalTime": 1797343851936,
+              "displayTime": "22:10"
+            }
+          },
+          {
+            "busId": "vehicle-7c3f947fa09c",
+            "order": 10,
+            "lat": 31.198693,
+            "lng": 121.387898,
+            "speed": 4.1,
+            "capacity": 0,
+            "distanceToWaitStn": 2595,
+            "eta": {
+              "travelTime": 604,
+              "arrivalTime": 1797343512936,
+              "displayTime": "22:05"
+            }
+          },
+          {
+            "busId": "vehicle-222885c74450",
+            "order": 13,
+            "lat": 31.209937,
+            "lng": 121.412425,
+            "speed": 5,
+            "capacity": 0,
+            "eta": null
+          },
+          {
+            "busId": "vehicle-ddc5c46333c4",
+            "order": 16,
+            "lat": 31.215982,
+            "lng": 121.428465,
+            "speed": 0.9,
+            "capacity": 0,
+            "eta": null
+          },
+          {
+            "busId": "vehicle-9cfd9a4e900a",
+            "order": 19,
+            "lat": 31.225093,
+            "lng": 121.448935,
+            "speed": 2.2,
+            "capacity": 0,
+            "eta": null
+          },
+          {
+            "busId": "vehicle-df6258fee7a7",
+            "order": 23,
+            "lat": 31.230818,
+            "lng": 121.474598,
+            "speed": 0.9,
+            "capacity": 0,
+            "eta": null
+          }
+        ],
+        "note": "Upstream only predicts an ETA for the nearest bus heading to your stop. Buses farther down the line are still listed (with position) but their `eta` is null."
+      },
+      "corsHeaderAllowsOrigin": true,
+      "outcome": "ok",
+      "kind": "realtime",
+      "sampleIndex": 7,
+      "resolvedStop": {
+        "lineId": "21283603182",
+        "lineName": "71",
+        "direction": 1,
+        "destination": "延安东路外滩",
+        "stopName": "凯旋路",
+        "stationId": "021-15222",
+        "targetOrder": 12,
+        "lat": 31.209716,
+        "lng": 121.411326
+      },
+      "normalized": {
+        "provider": "chelaile",
+        "status": "ok",
+        "line": "71",
+        "stopName": "凯旋路",
+        "destination": "延安东路外滩",
+        "fetchedAt": "2026-12-15T13:55:09.256+00:00",
+        "sourceUpdatedAt": null,
+        "arrivals": [
+          {
+            "etaSeconds": 604,
+            "stopsAway": null,
+            "distanceMeters": null,
+            "vehicleId": "vehicle-7c3f947fa09c"
+          },
+          {
+            "etaSeconds": 943,
+            "stopsAway": null,
+            "distanceMeters": null,
+            "vehicleId": "vehicle-75a64d82da67"
+          },
+          {
+            "etaSeconds": 1493,
+            "stopsAway": null,
+            "distanceMeters": null,
+            "vehicleId": "vehicle-d0ae930e2d5d"
+          },
+          {
+            "etaSeconds": 1831,
+            "stopsAway": null,
+            "distanceMeters": null,
+            "vehicleId": "vehicle-a9fe78996d1d"
+          }
+        ],
+        "issues": []
+      }
+    },
+    {
+      "provider": "chelaile",
+      "path": "/v1/lines/realtime",
+      "params": {
+        "city_id": "034",
+        "line_id": "21283603183",
+        "target_order": 13,
+        "station_id": "021-15222",
+        "lat": 31.209916,
+        "lng": 121.410996
+      },
+      "origin": "https://andydaodao.github.io",
+      "startedAt": "2026-12-15T13:55:59.893+00:00",
+      "requestBody": null,
+      "elapsedMs": 2814,
+      "fetchedAt": "2026-12-15T13:56:02.708+00:00",
+      "curlExitCode": 0,
+      "httpStatus": 200,
+      "headers": {
+        "date": "Tue, 15 Dec 2026 13:56:02 GMT",
+        "content-type": "application/json; charset=utf-8",
+        "access-control-allow-origin": "*",
+        "cache-control": "no-store",
+        "access-control-allow-headers": "Content-Type, X-API-Key, Authorization",
+        "access-control-allow-methods": "GET, HEAD, OPTIONS"
+      },
+      "body": {
+        "line": {
+          "lineId": "21283603183",
+          "name": "71",
+          "direction": 0,
+          "endSn": "申昆路枢纽站"
+        },
+        "targetOrder": 13,
+        "realData": true,
+        "buses": [
+          {
+            "busId": "vehicle-36ed67c4b481",
+            "order": 2,
+            "lat": 31.231967,
+            "lng": 121.476086,
+            "speed": 11.1,
+            "capacity": 0,
+            "distanceToWaitStn": 6911,
+            "eta": {
+              "travelTime": 1492,
+              "arrivalTime": 1797344454051,
+              "displayTime": "22:20"
+            }
+          },
+          {
+            "busId": "vehicle-a75847711c82",
+            "order": 5,
+            "lat": 31.225987,
+            "lng": 121.45877,
+            "speed": 11.1,
+            "capacity": 0,
+            "distanceToWaitStn": 5081,
+            "eta": {
+              "travelTime": 1081,
+              "arrivalTime": 1797344043051,
+              "displayTime": "22:14"
+            }
+          },
+          {
+            "busId": "vehicle-2b06892d53d8",
+            "order": 9,
+            "lat": 31.219697,
+            "lng": 121.433547,
+            "speed": 0,
+            "capacity": 0,
+            "distanceToWaitStn": 2510,
+            "eta": {
+              "travelTime": 461,
+              "arrivalTime": 1797343423051,
+              "displayTime": "22:03"
+            }
+          },
+          {
+            "busId": "vehicle-eac69c85c080",
+            "order": 14,
+            "lat": 31.203638,
+            "lng": 121.399399,
+            "speed": 0.9,
+            "capacity": 0,
+            "eta": null
+          },
+          {
+            "busId": "vehicle-ef459c7a2451",
+            "order": 18,
+            "lat": 31.193313,
+            "lng": 121.37776,
+            "speed": 1.3,
+            "capacity": 0,
+            "eta": null
+          },
+          {
+            "busId": "vehicle-140135087627",
+            "order": 21,
+            "lat": 31.184506,
+            "lng": 121.351638,
+            "speed": 4,
+            "capacity": 0,
+            "eta": null
+          },
+          {
+            "busId": "vehicle-24d43da150f6",
+            "order": 24,
+            "lat": 31.173432,
+            "lng": 121.333269,
+            "speed": 0.4,
+            "capacity": 0,
+            "eta": null
+          }
+        ],
+        "note": "Upstream only predicts an ETA for the nearest bus heading to your stop. Buses farther down the line are still listed (with position) but their `eta` is null."
+      },
+      "corsHeaderAllowsOrigin": true,
+      "outcome": "ok",
+      "kind": "realtime",
+      "sampleIndex": 8,
+      "resolvedStop": {
+        "lineId": "21283603183",
+        "lineName": "71",
+        "direction": 0,
+        "destination": "申昆路枢纽站",
+        "stopName": "凯旋路",
+        "stationId": "021-15222",
+        "targetOrder": 13,
+        "lat": 31.209916,
+        "lng": 121.410996
+      },
+      "normalized": {
+        "provider": "chelaile",
+        "status": "ok",
+        "line": "71",
+        "stopName": "凯旋路",
+        "destination": "申昆路枢纽站",
+        "fetchedAt": "2026-12-15T13:56:02.708+00:00",
+        "sourceUpdatedAt": null,
+        "arrivals": [
+          {
+            "etaSeconds": 461,
+            "stopsAway": null,
+            "distanceMeters": null,
+            "vehicleId": "vehicle-2b06892d53d8"
+          },
+          {
+            "etaSeconds": 1081,
+            "stopsAway": null,
+            "distanceMeters": null,
+            "vehicleId": "vehicle-a75847711c82"
+          },
+          {
+            "etaSeconds": 1492,
+            "stopsAway": null,
+            "distanceMeters": null,
+            "vehicleId": "vehicle-36ed67c4b481"
+          }
+        ],
+        "issues": []
+      }
+    },
+    {
+      "provider": "chelaile",
+      "path": "/v1/lines/realtime",
+      "params": {
+        "city_id": "034",
+        "line_id": "21283603182",
+        "target_order": 12,
+        "station_id": "021-15222",
+        "lat": 31.209716,
+        "lng": 121.411326
+      },
+      "origin": "https://andydaodao.github.io",
+      "startedAt": "2026-12-15T13:56:03.717+00:00",
+      "requestBody": null,
+      "elapsedMs": 8016,
+      "fetchedAt": "2026-12-15T13:56:11.733+00:00",
+      "curlExitCode": 28,
+      "httpStatus": 0,
+      "headers": {},
+      "body": null,
+      "nonJson": {
+        "bytes": 0,
+        "title": null
+      },
+      "corsHeaderAllowsOrigin": false,
+      "outcome": "transport_error",
+      "kind": "realtime",
+      "sampleIndex": 8,
+      "resolvedStop": {
+        "lineId": "21283603182",
+        "lineName": "71",
+        "direction": 1,
+        "destination": "延安东路外滩",
+        "stopName": "凯旋路",
+        "stationId": "021-15222",
+        "targetOrder": 12,
+        "lat": 31.209716,
+        "lng": 121.411326
+      },
+      "normalized": {
+        "status": "error",
+        "arrivals": [],
+        "issues": [
+          "transport_error"
+        ]
+      }
+    }
+  ],
+  "summary": {
+    "realtimeRequests": 16,
+    "http2xx": 13,
+    "validEtaResponses": 13,
+    "unknownResponses": 0,
+    "noVehicleResponses": 0,
+    "medianLatencyMs": 3908,
+    "p95LatencyMs": 8033,
+    "distinctRealtimeBodies": 13,
+    "longTermStabilityVerified": false,
+    "physicalArrivalAccuracyVerified": false,
+    "mainlandMobileNetworkVerified": false,
+    "userCommuteVerified": false
+  },
+  "resolvedStops": [
+    {
+      "lineId": "21283603183",
+      "lineName": "71",
+      "direction": 0,
+      "destination": "申昆路枢纽站",
+      "stopName": "凯旋路",
+      "stationId": "021-15222",
+      "targetOrder": 13,
+      "lat": 31.209916,
+      "lng": 121.410996
+    },
+    {
+      "lineId": "21283603182",
+      "lineName": "71",
+      "direction": 1,
+      "destination": "延安东路外滩",
+      "stopName": "凯旋路",
+      "stationId": "021-15222",
+      "targetOrder": 12,
+      "lat": 31.209716,
+      "lng": 121.411326
+    }
+  ],
+  "finishedAt": "2026-12-15T13:56:12.746+00:00"
+}

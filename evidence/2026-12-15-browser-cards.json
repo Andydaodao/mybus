@@ -1,0 +1,148 @@
+{
+  "browser" : "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko)",
+  "browserCors" : "PASS",
+  "directions" : [
+    {
+      "destination" : "申昆路枢纽站",
+      "direction" : 0,
+      "etaSeconds" : [
+        40
+      ],
+      "fetchedAt" : "2026-12-15T14:15:51.708Z",
+      "physicalStopId" : "2868ecd4156f42b4b4cd38bfbd5dcb00",
+      "realData" : true,
+      "sourceUpdatedAt" : null,
+      "state" : "ok",
+      "stationId" : "021-15232",
+      "targetOrder" : 2,
+      "vehicleCount" : 5
+    },
+    {
+      "destination" : "延安东路外滩",
+      "direction" : 1,
+      "etaSeconds" : [
+        177,
+        611,
+        1387,
+        2182,
+        2612,
+        3092
+      ],
+      "fetchedAt" : "2026-12-15T14:15:55.538Z",
+      "physicalStopId" : "a1b4b122613046b89ea3b92ea901c1e9",
+      "realData" : true,
+      "sourceUpdatedAt" : null,
+      "state" : "ok",
+      "stationId" : "021-15232",
+      "targetOrder" : 23,
+      "vehicleCount" : 6
+    }
+  ],
+  "finishedAt" : "2026-12-15T14:15:55.539Z",
+  "origin" : "http://127.0.0.1:8000",
+  "publicTestLine" : "上海 71 路",
+  "publicTestStop" : "西藏中路",
+  "realtimeEta" : "PASS",
+  "requests" : [
+    {
+      "browserReadSucceeded" : true,
+      "elapsedMs" : 2784,
+      "httpStatus" : 200,
+      "origin" : "http://127.0.0.1:8000",
+      "params" : {
+        "city_id" : "034",
+        "keyword" : "71"
+      },
+      "path" : "/v1/search",
+      "queriedAt" : "2026-12-15T14:15:45.113Z"
+    },
+    {
+      "browserReadSucceeded" : true,
+      "elapsedMs" : 792,
+      "httpStatus" : 200,
+      "origin" : "http://127.0.0.1:8000",
+      "params" : {
+        "city_id" : "034",
+        "line_id" : "21283603183"
+      },
+      "path" : "/v1/lines/detail",
+      "queriedAt" : "2026-12-15T14:15:49.202Z"
+    },
+    {
+      "browserReadSucceeded" : true,
+      "elapsedMs" : 710,
+      "httpStatus" : 200,
+      "origin" : "http://127.0.0.1:8000",
+      "params" : {
+        "city_id" : "034",
+        "lat" : "31.231006",
+        "line_id" : "21283603183",
+        "lng" : "121.474316",
+        "station_id" : "021-15232",
+        "target_order" : "2"
+      },
+      "path" : "/v1/lines/realtime",
+      "queriedAt" : "2026-12-15T14:15:50.997Z"
+    },
+    {
+      "browserReadSucceeded" : true,
+      "elapsedMs" : 755,
+      "httpStatus" : 200,
+      "origin" : "http://127.0.0.1:8000",
+      "params" : {
+        "city_id" : "034",
+        "line_id" : "21283603182"
+      },
+      "path" : "/v1/lines/detail",
+      "queriedAt" : "2026-12-15T14:15:52.712Z"
+    },
+    {
+      "browserReadSucceeded" : true,
+      "elapsedMs" : 1068,
+      "httpStatus" : 200,
+      "origin" : "http://127.0.0.1:8000",
+      "params" : {
+        "city_id" : "034",
+        "lat" : "31.230776",
+        "line_id" : "21283603182",
+        "lng" : "121.474546",
+        "station_id" : "021-15232",
+        "target_order" : "23"
+      },
+      "path" : "/v1/lines/realtime",
+      "queriedAt" : "2026-12-15T14:15:54.470Z"
+    }
+  ],
+  "sourceUpdatedAt" : null,
+  "sourceUpdateDescription" : "源更新时间未知",
+  "startedAt" : "2026-12-15T14:15:45.112Z",
+  "ui" : {
+    "cards" : [
+      {
+        "destination" : "申昆路枢纽站",
+        "direction" : 0,
+        "label" : "实时查询",
+        "next" : "下一班时间暂未提供",
+        "queriedAt" : "西藏中路站 · 查询于 22:15:51",
+        "state" : "ok",
+        "unit" : "",
+        "value" : "即将到站"
+      },
+      {
+        "destination" : "延安东路外滩",
+        "direction" : 1,
+        "label" : "实时查询",
+        "next" : "下一班 约 11 分钟",
+        "queriedAt" : "西藏中路站 · 查询于 22:15:55",
+        "state" : "ok",
+        "unit" : "分钟",
+        "value" : "3"
+      }
+    ],
+    "diagnosticsCollapsed" : true,
+    "diagnosticVisible" : true,
+    "documentWidth" : 390,
+    "title" : "MyBus · 我的公交站牌",
+    "viewportWidth" : 390
+  }
+}

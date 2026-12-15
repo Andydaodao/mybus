@@ -1,0 +1,182 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-12-15T13:52:01.843+00:00",
+  "provider": "apizero",
+  "testScope": "public_test_stop_only; not user commute",
+  "records": [
+    {
+      "provider": "apizero",
+      "path": "/api/bus-realtime",
+      "params": {},
+      "origin": "https://andydaodao.github.io",
+      "startedAt": "2026-12-15T13:52:01.844+00:00",
+      "requestBody": {
+        "type": "query",
+        "city": "上海",
+        "station": "凯旋路",
+        "direction": 1
+      },
+      "elapsedMs": 2548,
+      "fetchedAt": "2026-12-15T13:52:04.392+00:00",
+      "curlExitCode": 0,
+      "httpStatus": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "access-control-allow-origin": "https://andydaodao.github.io",
+        "access-control-allow-methods": "GET, POST, PUT, DELETE, OPTIONS",
+        "access-control-allow-headers": "Authorization, Content-Type, X-Request-Id, Accept, X-API-Key, X-Api-Key",
+        "date": "Tue, 15 Dec 2026 13:52:02 GMT",
+        "cache-control": "max-age=0"
+      },
+      "body": {
+        "code": 0,
+        "msg": "成功",
+        "data": {
+          "city": "上海",
+          "station": "凯旋路",
+          "station_id": "8a0209eac6d04851b9ac6826333be1f4",
+          "coord_type": "WGS-84",
+          "lat": 31.209916,
+          "lng": 121.410996,
+          "direction": 1,
+          "platform_count": 2,
+          "platforms": [
+            {
+              "direction": 1,
+              "station_id": "8a0209eac6d04851b9ac6826333be1f4",
+              "line_count": 3,
+              "lines": [
+                "1251路（71路支线2）路",
+                "71路",
+                "71路区间路"
+              ]
+            },
+            {
+              "direction": 2,
+              "station_id": "e8234fb434334b468e0a4e26954048aa",
+              "line_count": 3,
+              "lines": [
+                "1250路（71路支线1）路",
+                "71路",
+                "71路区间路"
+              ]
+            }
+          ],
+          "line_count": 4,
+          "lines": [
+            {
+              "line": "1251路（71路支线2）路",
+              "price": "1元",
+              "terminal": "水城路仙霞路",
+              "bus_count": 0,
+              "buses": [],
+              "first_time": "05:20",
+              "last_time": "23:20"
+            },
+            {
+              "line": "1251路（71路支线2）路",
+              "price": "1元",
+              "terminal": "凯旋路",
+              "bus_count": 1,
+              "buses": [
+                {
+                  "bus_id": "vehicle-e9465bd04a98",
+                  "arrival_time": "2026-12-15 21:58",
+                  "arrival_timestamp": 1797343089803,
+                  "travel_minutes": 6,
+                  "stops_remaining": 2,
+                  "status": "2站",
+                  "lat": null,
+                  "lng": null
+                }
+              ],
+              "first_time": "05:00",
+              "last_time": "22:40"
+            },
+            {
+              "line": "71路",
+              "price": "2元",
+              "terminal": "申昆路枢纽站",
+              "bus_count": 3,
+              "buses": [
+                {
+                  "bus_id": "vehicle-a51a9b5af90b",
+                  "arrival_time": "2026-12-15 21:52",
+                  "arrival_timestamp": 1797342771803,
+                  "travel_minutes": 1,
+                  "stops_remaining": 0,
+                  "status": "即将到站",
+                  "lat": null,
+                  "lng": null
+                },
+                {
+                  "bus_id": "vehicle-186e428956fc",
+                  "arrival_time": "2026-12-15 22:03",
+                  "arrival_timestamp": 1797343387803,
+                  "travel_minutes": 11,
+                  "stops_remaining": 5,
+                  "status": "5站",
+                  "lat": null,
+                  "lng": null
+                },
+                {
+                  "bus_id": "vehicle-cb260bc0b1c0",
+                  "arrival_time": "2026-12-15 22:13",
+                  "arrival_timestamp": 1797344001803,
+                  "travel_minutes": 21,
+                  "stops_remaining": 9,
+                  "status": "9站",
+                  "lat": null,
+                  "lng": null
+                }
+              ],
+              "first_time": "05:30",
+              "last_time": "23:30"
+            },
+            {
+              "line": "71路区间路",
+              "price": "2元",
+              "terminal": "丰虹路",
+              "bus_count": 1,
+              "buses": [
+                {
+                  "bus_id": "vehicle-69096206cafa",
+                  "arrival_time": "2026-12-15 21:57",
+                  "arrival_timestamp": 1797343055803,
+                  "travel_minutes": 6,
+                  "stops_remaining": 3,
+                  "status": "3站",
+                  "lat": null,
+                  "lng": null
+                }
+              ],
+              "first_time": "07:00",
+              "last_time": "21:00"
+            }
+          ],
+          "updated_at": "2026-12-15 21:52:03"
+        },
+        "tips": "极数本源 · https://apizero.cn",
+        "request_id": "mxorengc94b868b9"
+      },
+      "corsHeaderAllowsOrigin": true,
+      "outcome": "ok",
+      "kind": "availability"
+    }
+  ],
+  "summary": {
+    "realtimeRequests": 0,
+    "http2xx": 0,
+    "validEtaResponses": 0,
+    "unknownResponses": 0,
+    "noVehicleResponses": 0,
+    "medianLatencyMs": null,
+    "p95LatencyMs": null,
+    "distinctRealtimeBodies": 0,
+    "longTermStabilityVerified": false,
+    "physicalArrivalAccuracyVerified": false,
+    "mainlandMobileNetworkVerified": false,
+    "userCommuteVerified": false
+  },
+  "finishedAt": "2026-12-15T13:52:04.394+00:00"
+}

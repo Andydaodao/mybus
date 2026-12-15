@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-12-15T13:52:41.774+00:00",
+  "provider": "chelaile-vercel",
+  "testScope": "public_test_stop_only; not user commute",
+  "records": [
+    {
+      "provider": "chelaile-vercel",
+      "path": "/v1/search",
+      "params": {
+        "city_id": "034",
+        "keyword": "71"
+      },
+      "origin": "https://andydaodao.github.io",
+      "startedAt": "2026-12-15T13:52:41.774+00:00",
+      "requestBody": null,
+      "elapsedMs": 1212,
+      "fetchedAt": "2026-12-15T13:52:42.987+00:00",
+      "curlExitCode": 0,
+      "httpStatus": 402,
+      "headers": {
+        "cache-control": "public, max-age=0, must-revalidate",
+        "content-type": "text/plain; charset=utf-8",
+        "date": "Tue, 15 Dec 2026 13:52:42 GMT"
+      },
+      "body": null,
+      "nonJson": {
+        "bytes": 78,
+        "title": null
+      },
+      "corsHeaderAllowsOrigin": false,
+      "outcome": "http_error",
+      "kind": "discovery"
+    }
+  ],
+  "summary": {
+    "realtimeRequests": 0,
+    "http2xx": 0,
+    "validEtaResponses": 0,
+    "unknownResponses": 0,
+    "noVehicleResponses": 0,
+    "medianLatencyMs": null,
+    "p95LatencyMs": null,
+    "distinctRealtimeBodies": 0,
+    "longTermStabilityVerified": false,
+    "physicalArrivalAccuracyVerified": false,
+    "mainlandMobileNetworkVerified": false,
+    "userCommuteVerified": false
+  },
+  "stoppedBecause": "ValueError: line_search_failed",
+  "finishedAt": "2026-12-15T13:52:42.988+00:00"
+}
