@@ -6,6 +6,7 @@ export class RefreshSchedule {
     this.autoAfter = 0;
     this.manualAfter = 0;
     this.limitedUntil = 0;
+    this.connectionFailures = 0;
   }
 
   waitMs(now = Date.now()) { return Math.max(0, this.manualAfter - now, this.limitedUntil - now); }
@@ -20,10 +21,12 @@ export class RefreshSchedule {
     this.autoAfter = now + this.autoIntervalMs;
     return true;
   }
-  finish({ usable = true, now = Date.now() } = {}) {
+  finish({ usable = true, connectionFailed = false, now = Date.now() } = {}) {
     this.busy = false;
     if (!usable) this.manualAfter = now;
-    this.autoAfter = now + this.autoIntervalMs;
+    this.connectionFailures = connectionFailed ? this.connectionFailures + 1 : 0;
+    const multiplier = connectionFailed ? Math.min(5, 2 ** (this.connectionFailures - 1)) : 1;
+    this.autoAfter = now + this.autoIntervalMs * multiplier;
   }
   rateLimit(retryAfter, now = Date.now()) {
     let delay = retryAfter && /^\d+$/.test(retryAfter) ? Number(retryAfter) * 1000 : retryAfter ? Date.parse(retryAfter) - now : 60000;

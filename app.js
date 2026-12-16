@@ -1,6 +1,6 @@
 import { STORAGE_KEY, validateConfig, selectStop, activeTripId, etaPresentation } from './commute.mjs?v=6';
-import { RefreshSchedule } from './refresh.mjs?v=1';
-import { fetchTripArrivals } from './provider.mjs?v=1';
+import { RefreshSchedule } from './refresh.mjs?v=2';
+import { fetchTripArrivals } from './provider.mjs?v=2';
 
 const base = 'https://ts-api.tundrey.com';
 const $ = selector => document.querySelector(selector);
@@ -59,7 +59,7 @@ function render(trip, result) {
   let value = '—', unit = '', caption, label;
   if (state === 'loading') { caption = '正在查询下一辆车…'; label = '查询中'; }
   else if (state === 'pending') { value = '等待查询'; caption = '首次确认后，打开页面即自动查询'; label = '等待同意'; }
-  else if (state === 'error') { value = '查询失败'; caption = result.message; label = '连接异常'; }
+  else if (state === 'error') { value = '查询失败'; caption = result.message; label = '服务暂不可用'; }
   else if (state === 'no_vehicle') { value = '暂无车辆数据'; caption = '数据源返回空车辆列表，尚不能确认无车或停运'; label = '来源返回空'; }
   else if (state === 'unknown') {
     value = result.reason === 'timestamp_inconsistent' ? '数据时间异常' : '时间未知';
@@ -83,7 +83,7 @@ function etaLabel(seconds) { const p = etaPresentation(seconds); return p.unit ?
 function friendly(error) {
   if (error.httpStatus === 429) return '服务要求稍后重试，请等待限流提示结束';
   if (['TimeoutError', 'AbortError'].includes(error.name)) return '连接超时，稍后重试';
-  if (error instanceof TypeError) return '手机到公交服务的连接失败，可手动重试';
+  if (error instanceof TypeError) return '公交接口连接失败，可能是网络、服务拦截或跨域问题；暂时无法取得到站时间';
   if (error.code === 'identity_mismatch') return '返回的线路或站台不匹配，未采用该结果';
   return error.httpStatus ? `公交服务返回 HTTP ${error.httpStatus}，可重试` : '公交服务返回的数据无法确认，可重试';
 }
@@ -124,7 +124,10 @@ function request(path, params, report, cache = false, timeoutMs = 10000) {
 
 async function resolve(trip, report) {
   const age = Date.now() - Date.parse(trip.resolved?.resolvedAt);
-  if (trip.resolved && age >= -60000 && age < 86400000) return trip.resolved;
+  // Verified station identities are reusable for seven days. Realtime responses
+  // still validate line, direction and target stop on every query. Do not make
+  // healthy cached mappings wait on search/detail during a provider outage.
+  if (trip.resolved && age >= -60000 && age < 7 * 86400000) return trip.resolved;
   try {
     const data = await request('/v1/search', { city_id: config.cityId, keyword: trip.lineName }, report, true);
     const matches = data.lines?.filter(line => !line.isSubway && line.name.replace(/路$/, '') === trip.lineName.replace(/路$/, ''));
@@ -165,7 +168,7 @@ async function refresh({ manual = false } = {}) {
       else result.previous = lastGood.get(trip.id);
       results.set(trip.id, result); report.directions.push(result); render(trip, result);
     } catch (error) {
-      const result = { state: 'error', tripId: trip.id, message: friendly(error), error: error.name + ': ' + error.message, primaryError: error.primaryError, previous: lastGood.get(trip.id) };
+      const result = { state: 'error', tripId: trip.id, message: friendly(error), error: error.name + ': ' + error.message, httpStatus: error.httpStatus ?? null, connectionFailed: ['TypeError', 'TimeoutError', 'AbortError'].includes(error.name), primaryError: error.primaryError, previous: lastGood.get(trip.id) };
       report.directions.push(result); results.set(trip.id, result); render(trip, result);
     }
   }));
@@ -180,9 +183,10 @@ async function refresh({ manual = false } = {}) {
   $('#result').textContent = JSON.stringify({ current: report, recent: history }, null, 2);
   const failed = report.directions.filter(d => d.state === 'error').length;
   const complete = report.directions.every(d => d.state === 'ok');
-  $('#status').textContent = failed ? '查询遇到错误 · 可手动重试' : complete ? '已更新 · 每分钟自动查询，也可手动刷新' : '来源本次缺少到站预测 · 可手动重查';
+  const connectionFailed = report.directions.length > 0 && report.directions.every(d => d.state === 'error' && d.connectionFailed);
+  $('#status').textContent = failed ? connectionFailed ? '公交接口暂不可达 · 可手动重试，连续失败时自动重试会放缓' : '公交服务返回错误 · 可查看详情或稍后重试' : complete ? '已更新 · 每分钟自动查询，也可手动刷新' : '来源本次缺少到站预测 · 可手动重查';
   if (!storageAvailable) $('#status').textContent += ' · 当前浏览器无法保存设置';
-  schedule.finish({ usable: complete }); updateButton();
+  schedule.finish({ usable: complete, connectionFailed }); updateButton();
 }
 
 function updateButton() {
