@@ -1,11 +1,15 @@
 import { STORAGE_KEY, validateConfig, selectStop, activeTripId, etaPresentation } from './commute.mjs?v=6';
 import { RefreshSchedule } from './refresh.mjs?v=2';
 import { fetchTripArrivals } from './provider.mjs?v=2';
+import { ArrivalFailover, BackupQuota } from './redundancy.mjs?v=1';
 
 const base = 'https://ts-api.tundrey.com';
 const $ = selector => document.querySelector(selector);
 const cards = new Map(), results = new Map(), lastGood = new Map(), inFlight = new Map(), metadata = new Map();
 const schedule = new RefreshSchedule();
+const quotaStorage = { getItem: key => localStorage.getItem(key), setItem: (key, value) => localStorage.setItem(key, value) };
+const quotaLock = task => navigator.locks ? navigator.locks.request('mybus-backup-quota', task) : task();
+const providers = new ArrivalFailover(new BackupQuota(quotaStorage, () => Date.now(), quotaLock));
 let config, lastActive = '', storageAvailable = true;
 const clock = value => new Intl.DateTimeFormat('zh-CN', { timeZone: 'Asia/Shanghai', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }).format(new Date(value));
 window.probeResult = null;
@@ -74,14 +78,19 @@ function render(trip, result) {
   card.querySelector('.eta-caption').textContent = caption;
   card.querySelector('.arrival-clock').textContent = state === 'ok' ? '预计 ' + clock(Date.parse(result.fetchedAt) + result.etaSeconds[0] * 1000) + ' 到站' : '';
   card.querySelector('.next-arrival').textContent = result.previous && state !== 'ok' && state !== 'loading' ? `上次 ${clock(result.previous.fetchedAt)} 查得 ${etaLabel(result.previous.etaSeconds[0])}（旧数据）` : state === 'ok' && result.etaSeconds.length > 1 ? '再下一辆：' + etaLabel(result.etaSeconds[1]) : state === 'pending' ? '尚未查询实时数据' : state === 'loading' ? '正在获取班次信息…' : state === 'stale' ? '班次信息已过期' : '再下一辆时间暂未提供';
-  card.querySelector('.queried-at').textContent = result.fetchedAt ? '查询于 ' + clock(result.fetchedAt) : '';
+  card.querySelector('.queried-at').textContent = result.fetchedAt ? (result.sourceLabel ? result.sourceLabel + ' · ' : '') + '查询于 ' + clock(result.fetchedAt) + (result.reused ? ' · 保留本次查询时间' : '') : '';
+  if (result.backupStatus === 'backup_budget_exhausted') card.querySelector('.eta-caption').textContent += '；本时段应急免费次数已用完';
+  else if (result.backupStatus === 'inactive_trip') card.querySelector('.eta-caption').textContent += '；应急次数优先用于当前通勤方向';
+  else if (result.backupStatus === 'backup_cooldown') card.querySelector('.eta-caption').textContent += '；应急查询间隔至少一分钟';
+  else if (result.backupStatus) card.querySelector('.eta-caption').textContent += '；备用源本次也未取得有效结果';
   const stop = trip.resolved;
   card.querySelector('.service-hours').textContent = stop?.firstTime && stop?.lastTime ? `起点站发车 ${stop.firstTime}–${stop.lastTime} · 非本站首末班` : '';
 }
 
 function etaLabel(seconds) { const p = etaPresentation(seconds); return p.unit ? `约 ${p.value} ${p.unit}` : p.value; }
 function friendly(error) {
-  if (error.httpStatus === 429) return '服务要求稍后重试，请等待限流提示结束';
+  if (error.code === 'primary_cooldown') return '主公交服务暂不可用，正在等待重试';
+  if (error.httpStatus === 429) return '主公交服务已限流，正在等待服务允许重试';
   if (['TimeoutError', 'AbortError'].includes(error.name)) return '连接超时，稍后重试';
   if (error instanceof TypeError) return '公交接口连接失败，可能是网络、服务拦截或跨域问题；暂时无法取得到站时间';
   if (error.code === 'identity_mismatch') return '返回的线路或站台不匹配，未采用该结果';
@@ -105,7 +114,8 @@ function request(path, params, report, cache = false, timeoutMs = 10000) {
         if (response.status === 429) {
           const retry = response.headers.get('Retry-After');
           row.retryAfter = retry;
-          schedule.rateLimit(retry);
+          error.retryAfter = retry;
+          providers.blockPrimary(retry);
         }
         throw error;
       }
@@ -120,6 +130,27 @@ function request(path, params, report, cache = false, timeoutMs = 10000) {
   if (cache) metadata.set(key, task);
   task.finally(() => inFlight.delete(key)).catch(() => { if (cache) metadata.delete(key); });
   return task;
+}
+
+async function requestBackup(trip, report) {
+  const row = { provider: 'apizero', path: '/api/bus-realtime', params: { city: '上海', station: trip.stopName, direction: 1 }, queriedAt: new Date().toISOString() };
+  report.requests.push(row);
+  const started = performance.now();
+  try {
+    const response = await fetch('https://v1.apizero.cn/api/bus-realtime', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'omit',
+      body: JSON.stringify({ type: 'query', ...row.params }), signal: AbortSignal.timeout(10000), cache: 'no-store'
+    });
+    row.httpStatus = response.status;
+    const body = await response.json();
+    row.businessCode = body.code;
+    if (!response.ok || body.code !== 0) throw Object.assign(new Error('备用查询失败'), {
+      code: body.code === 4030 ? 'backup_budget_exhausted' : 'backup_unavailable', httpStatus: response.status, businessCode: body.code
+    });
+    row.browserReadSucceeded = true;
+    return body;
+  } catch (error) { row.error = error.name + ': ' + error.message; throw error; }
+  finally { row.elapsedMs = Math.round(performance.now() - started); }
 }
 
 async function resolve(trip, report) {
@@ -162,13 +193,16 @@ async function refresh({ manual = false } = {}) {
   await Promise.all(config.trips.map(async trip => {
     try {
       const stop = await resolve(trip, report);
-      const normalized = await fetchTripArrivals(trip, config.cityId, (path, params, timeout) => request(path, params, report, false, timeout));
+      const normalized = await providers.query(trip, {
+        primary: () => fetchTripArrivals(trip, config.cityId, (path, params, timeout) => request(path, params, report, false, timeout)),
+        backup: () => requestBackup(trip, report), active: trip.id === activeTripId()
+      });
       const result = { ...normalized, tripId: trip.id, destination: trip.towardsStop, stopName: trip.stopName, targetOrder: stop.targetOrder, physicalStopId: stop.physicalStopId, sourceUpdatedAt: null };
       if (result.state === 'ok') lastGood.set(trip.id, result);
       else result.previous = lastGood.get(trip.id);
       results.set(trip.id, result); report.directions.push(result); render(trip, result);
     } catch (error) {
-      const result = { state: 'error', tripId: trip.id, message: friendly(error), error: error.name + ': ' + error.message, httpStatus: error.httpStatus ?? null, connectionFailed: ['TypeError', 'TimeoutError', 'AbortError'].includes(error.name), primaryError: error.primaryError, previous: lastGood.get(trip.id) };
+      const result = { state: 'error', tripId: trip.id, message: friendly(error), error: error.name + ': ' + error.message, httpStatus: error.httpStatus ?? null, connectionFailed: ['TypeError', 'TimeoutError', 'AbortError'].includes(error.name) || error.code === 'primary_cooldown', primaryError: error.primaryError, backupStatus: error.backupStatus, previous: lastGood.get(trip.id) };
       report.directions.push(result); results.set(trip.id, result); render(trip, result);
     }
   }));
@@ -184,7 +218,8 @@ async function refresh({ manual = false } = {}) {
   const failed = report.directions.filter(d => d.state === 'error').length;
   const complete = report.directions.every(d => d.state === 'ok');
   const connectionFailed = report.directions.length > 0 && report.directions.every(d => d.state === 'error' && d.connectionFailed);
-  $('#status').textContent = failed ? connectionFailed ? '公交接口暂不可达 · 可手动重试，连续失败时自动重试会放缓' : '公交服务返回错误 · 可查看详情或稍后重试' : complete ? '已更新 · 每分钟自动查询，也可手动刷新' : '来源本次缺少到站预测 · 可手动重查';
+  const emergency = report.directions.some(d => d.source === 'apizero');
+  $('#status').textContent = emergency ? '已使用应急数据源 · 免费次数有限，结果时间见卡片' : failed ? connectionFailed ? '公交接口暂不可达 · 可手动重试，连续失败时自动重试会放缓' : '公交服务返回错误 · 可查看详情或稍后重试' : complete ? '已更新 · 每分钟自动查询，也可手动刷新' : '来源本次缺少到站预测 · 可手动重查';
   if (!storageAvailable) $('#status').textContent += ' · 当前浏览器无法保存设置';
   schedule.finish({ usable: complete, connectionFailed }); updateButton();
 }
