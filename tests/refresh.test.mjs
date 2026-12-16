@@ -48,3 +48,19 @@ test('慢请求完成后不会被自动计时器立刻重复触发', () => {
   assert.equal(schedule.canStart({ now: 70001 }), false);
   assert.equal(schedule.canStart({ manual: true, now: 70001 }), true);
 });
+
+test('连续连接失败放缓自动轮询，手动可重试，成功后恢复一分钟', () => {
+  const schedule = new RefreshSchedule();
+  for (const [index, delay] of [60000, 120000, 240000, 300000, 300000].entries()) {
+    const now = index * 1000000;
+    assert.equal(schedule.begin({ manual: true, now }), true);
+    schedule.finish({ usable: false, connectionFailed: true, now });
+    assert.equal(schedule.autoAfter, now + delay);
+    assert.equal(schedule.canStart({ manual: true, now }), true);
+    assert.equal(schedule.canStart({ now: now + delay - 1 }), false);
+  }
+  schedule.begin({ manual: true, now: 5000000 });
+  schedule.finish({ usable: true, now: 5000001 });
+  assert.equal(schedule.autoAfter, 5060001);
+  assert.equal(schedule.connectionFailures, 0);
+});

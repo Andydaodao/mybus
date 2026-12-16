@@ -28,16 +28,24 @@ test('主接口空列表时尝试最近来车接口，不把空列表断言为�
   assert.deepEqual(result.etaSeconds, [90]);
 });
 
-test('连接失败仅尝试一次备用路径，成功时使用上游值', async () => {
+test('主路径超时仅尝试一次备用路径，成功时使用上游值', async () => {
   const calls = [];
   const result = await fetchTripArrivals(trip, '034', async path => {
     calls.push(path);
-    if (path.endsWith('/realtime')) throw new TypeError('network unavailable');
+    if (path.endsWith('/realtime')) throw new DOMException('request timed out', 'TimeoutError');
     return { targetOrder: 4, buses: [bus(0)] };
   });
   assert.equal(calls.length, 2);
   assert.equal(result.state, 'ok');
   assert.deepEqual(result.etaSeconds, [0]);
+});
+
+test('浏览器网络或 CORS 失败不重复请求同一服务', async () => {
+  let count = 0;
+  await assert.rejects(fetchTripArrivals(trip, '034', async () => {
+    count++; throw new TypeError('Failed to fetch');
+  }), TypeError);
+  assert.equal(count, 1);
 });
 
 test('主接口限流或拒绝访问后不换路径继续请求', async () => {

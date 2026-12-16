@@ -10,7 +10,9 @@ export async function fetchTripArrivals(trip, cityId, get, now = () => Date.now(
       fetchedAt: new Date(now()).toISOString(), endpoint: '/v1/lines/realtime' };
     if (primary.state === 'ok') return primary;
   } catch (error) {
-    if ([401, 403, 429].includes(error.httpStatus) || error.code === 'identity_mismatch') throw error;
+    // Both endpoints use the same origin. A browser transport/CORS failure
+    // cannot be repaired by immediately issuing another request to that host.
+    if (error instanceof TypeError || [401, 403, 429].includes(error.httpStatus) || error.code === 'identity_mismatch') throw error;
     primaryError = error;
   }
   try {

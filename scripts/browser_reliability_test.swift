@@ -17,7 +17,8 @@ final class ReliabilityTest: NSObject, WKNavigationDelegate {
         let script = """
         const testConfig = \(config);
         const testMode = '\(mode)';
-        testConfig.trips.forEach(t => t.resolved.resolvedAt = new Date().toISOString());
+        // An older verified mapping must not force metadata calls before ETA.
+        testConfig.trips.forEach(t => t.resolved.resolvedAt = new Date(Date.now()-2*86400000).toISOString());
         window.__blockedRequests = 0;
         localStorage.setItem('mybus.provider-consent.v1', 'ts-api.tundrey.com');
         const originalFetch = fetch.bind(window);
@@ -79,7 +80,8 @@ final class ReliabilityTest: NSObject, WKNavigationDelegate {
                     self.view.evaluateJavaScript("document.querySelector('#test-chelaile').click(); null") { _, _ in self.poll() }
                     return
                 }
-                guard count == 8 else { fputs("Manual retry did not send a new bounded query\n", stderr); exit(2) }
+                let expectedCount = self.mode == "error" ? 4 : 8
+                guard count == expectedCount else { fputs("Manual retry did not send a new bounded query\n", stderr); exit(2) }
             }
             state["mode"] = self.mode
             state["testScope"] = "offline fault injection; no real bus API requests or ETA fixtures"
