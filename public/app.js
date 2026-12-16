@@ -1,7 +1,7 @@
 import { STORAGE_KEY, validateConfig, selectStop, activeTripId, etaPresentation } from './commute.mjs?v=6';
 import { RefreshSchedule } from './refresh.mjs?v=2';
 import { fetchTripArrivals } from './provider.mjs?v=2';
-import { ArrivalFailover, BackupQuota } from './redundancy.mjs?v=1';
+import { ArrivalFailover, BackupQuota } from './redundancy.mjs?v=2';
 
 const base = 'https://ts-api.tundrey.com';
 const $ = selector => document.querySelector(selector);
@@ -192,11 +192,14 @@ async function refresh({ manual = false } = {}) {
   const report = { startedAt: new Date().toISOString(), trigger: manual ? 'manual_or_foreground' : 'open_or_automatic', origin: location.origin, browser: navigator.userAgent, sourceUpdatedAt: null, requests: [], directions: [] };
   await Promise.all(config.trips.map(async trip => {
     try {
-      const stop = await resolve(trip, report);
       const normalized = await providers.query(trip, {
-        primary: () => fetchTripArrivals(trip, config.cityId, (path, params, timeout) => request(path, params, report, false, timeout)),
+        primary: async () => {
+          await resolve(trip, report);
+          return fetchTripArrivals(trip, config.cityId, (path, params, timeout) => request(path, params, report, false, timeout));
+        },
         backup: () => requestBackup(trip, report), active: trip.id === activeTripId()
       });
+      const stop = trip.resolved;
       const result = { ...normalized, tripId: trip.id, destination: trip.towardsStop, stopName: trip.stopName, targetOrder: stop.targetOrder, physicalStopId: stop.physicalStopId, sourceUpdatedAt: null };
       if (result.state === 'ok') lastGood.set(trip.id, result);
       else result.previous = lastGood.get(trip.id);

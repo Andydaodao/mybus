@@ -102,3 +102,14 @@ test('存储不可用时不冒险无上限调用匿名接口', async () => {
   const quota = new BackupQuota({ getItem() { throw new Error(); } }, () => now);
   await assert.rejects(async () => quota.reserve('am-home'), { code: 'backup_storage_unavailable' });
 });
+
+test('主源元数据服务故障仍可独立使用已核对站台；无站台身份时不浪费备用次数', async () => {
+  const gate = new ArrivalFailover(new BackupQuota(storage(), () => now), () => now);
+  let count = 0;
+  const backup = async () => { count++; return response(); };
+  const primary = async () => { throw Object.assign(new Error('metadata unavailable'), { httpStatus: 502 }); };
+  const result = await gate.query(trip, { primary, backup, active: true });
+  assert.equal(result.source, 'apizero');
+  await assert.rejects(gate.query({ ...trip, resolved: undefined }, { primary, backup, active: true }), { backupStatus: 'backup_mapping_unavailable' });
+  assert.equal(count, 1);
+});
