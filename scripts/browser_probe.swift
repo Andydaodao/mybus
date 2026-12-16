@@ -39,7 +39,7 @@ final class Probe: NSObject, WKNavigationDelegate {
         let argument = CommandLine.arguments.first(where: { $0.hasPrefix("--url=") })
         let url = URL(string: argument.map { String($0.dropFirst(6)) } ?? "http://127.0.0.1:8000/")!
         let local = url.scheme == "http" && ["127.0.0.1", "localhost"].contains(url.host ?? "")
-        let deployed = url.scheme == "https" && url.host == "andydaodao.github.io" && url.path == "/mybus/"
+        let deployed = url.scheme == "https" && url.host == "andydaodao.github.io" && ["/mybus", "/mybus/"].contains(url.path)
         guard local || deployed else { exit(2) }
         webView.load(URLRequest(url: url))
         DispatchQueue.main.asyncAfter(deadline: .now() + 110) {

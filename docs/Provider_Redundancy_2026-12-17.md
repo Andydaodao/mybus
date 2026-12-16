@@ -15,6 +15,8 @@
 
 这次证明备用服务在主服务失效时可以被浏览器读取，也取得过目标站点的有效 ETA。没有证明所有时段都有预测、连续稳定或实地到站准确；WebKit 本轮 `realtimeEta=NOT_CONFIRMED`、整体 `browserCors=NOT_CONFIRMED` 如实保留，不把单个备用请求成功说成两卡全部恢复。
 
+发布后又从真实 `https://andydaodao.github.io` Origin 用系统 WebKit 检查：主源超时/网络失败，备用 POST 可跨域读取并返回当前通勤方向的有效分钟预测，页面正确展示，`realtimeEta=PASS`。另一方向因保留应急配额仍为主源连接失败，因此整体 `browserCors=NOT_CONFIRMED`，测试器退出码 2 如实保留。此次线上实际分钟值、时间和完整脱敏请求只保留在私有证据中，不宣称另一方向或手机蜂窝网络已经通过。
+
 原始脱敏记录保存在 gitignored `evidence/private/`，不公开个人查询记录。
 
 ## 切换及额度策略
@@ -56,5 +58,6 @@ ApiZero 商品页显示黄金会员 ¥19/月起、每日 20,000 次；机器可�
 - 30 项 Node 单元测试、13 项 Python 工具测试通过。
 - 三组真实 WebKit 离线故障注入通过：网络失败、空列表、主源 429/备用额度耗尽；全部拦截外部请求，不以测试构造的 ETA 展示为现场证据。
 - 静态打包包含新增 redundancy.mjs，未包含诊断记录、Secret 或本地配置。
+- 八个线上文件均 HTTP 200 且与已测试本地版本逐字节一致；真实发布地址的 WebKit 检查得到有效备用 ETA。
 
 来源：[ApiZero 产品与套餐](https://apizero.cn/marketplace/bus-realtime)、[机器接入文档](https://apizero.cn/aidocs/bus-realtime/raw.md)、[随申行接入网关](https://open-web.shmaas.cn/docs/guide/)。
