@@ -105,6 +105,7 @@ export class ArrivalFailover {
       error.backupStatus = code; throw error;
     };
     if (!active) return unavailable('inactive_trip');
+    if (!trip.resolved?.physicalStopId) return unavailable('backup_mapping_unavailable');
     const key = [trip.id, trip.lineName, trip.stopName, trip.resolved?.physicalStopId].join('|');
     const cached = this.cache.get(key);
     if (cached && this.now() - Date.parse(cached.fetchedAt) < 60000) return { ...cached, reused: true };
