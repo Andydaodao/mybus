@@ -8,6 +8,7 @@ final class ReliabilityTest: NSObject, WKNavigationDelegate {
     let mode: String
     let output: URL
     var firstCount: Int?
+    var firstFinished: String?
 
     init(mode: String, output: URL, config: String) {
         self.mode = mode
@@ -27,6 +28,15 @@ final class ReliabilityTest: NSObject, WKNavigationDelegate {
           if (url.pathname.endsWith('/__local_config')) return Promise.resolve(new Response(JSON.stringify(testConfig), {headers:{'Content-Type':'application/json'}}));
           if (url.origin === location.origin) return originalFetch(input, options);
           window.__blockedRequests++;
+          if (url.hostname === 'v1.apizero.cn') {
+            if (testMode == 'limited') return Promise.resolve(new Response(JSON.stringify({code:4030}),{status:429,headers:{'Content-Type':'application/json'}}));
+            if (testMode == 'error') return Promise.reject(new TypeError('Offline injected backup connection failure'));
+            const payload = JSON.parse(options.body);
+            const trip = testConfig.trips.find(t=>t.stopName===payload.station);
+            const r = trip.resolved;
+            const updated = new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(new Date());
+            return Promise.resolve(new Response(JSON.stringify({code:0,data:{city:'上海',station:trip.stopName,station_id:r.physicalStopId,coord_type:'WGS-84',lat:r.lat,lng:r.lng,direction:1,updated_at:updated,lines:[{line:trip.lineName,terminal:r.sourceDestination,buses:[]}]}}),{headers:{'Content-Type':'application/json'}}));
+          }
           if (testMode === 'limited') return Promise.resolve(new Response('{}', {status:429,headers:{'Content-Type':'application/json','Retry-After':'120'}}));
           if (testMode === 'error') return Promise.reject(new TypeError('Offline injected connection failure'));
           const trip = testConfig.trips.find(t => String(t.resolved.targetOrder) === url.searchParams.get('target_order'));
@@ -54,6 +64,7 @@ final class ReliabilityTest: NSObject, WKNavigationDelegate {
     func poll() {
         let js = """
         JSON.stringify({completed:!!window.probeResult,blocked:window.__blockedRequests,
+          finished:window.probeResult?.finishedAt,
           disabled:document.querySelector('#test-chelaile').disabled,
           label:document.querySelector('#button-label').textContent,
           states:window.probeResult?.directions.map(d=>d.state),
@@ -65,24 +76,19 @@ final class ReliabilityTest: NSObject, WKNavigationDelegate {
                 fputs("Could not inspect browser retry state\n", stderr); exit(2)
             }
             let count = state["blocked"] as? Int ?? 0
-            if state["completed"] as? Bool != true || (self.firstCount != nil && count <= self.firstCount!) {
+            if state["completed"] as? Bool != true || (self.firstFinished != nil && state["finished"] as? String == self.firstFinished) {
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) { self.poll() }; return
             }
             let disabled = state["disabled"] as? Bool ?? true
-            if self.mode == "limited" {
-                guard disabled, (state["label"] as? String)?.contains("限流") == true, count == 2 else {
-                    fputs("429 policy failed\n", stderr); exit(2)
-                }
-            } else {
-                guard !disabled else { fputs("Failure/empty result incorrectly locked manual refresh\n", stderr); exit(2) }
-                if self.firstCount == nil {
-                    self.firstCount = count
-                    self.view.evaluateJavaScript("document.querySelector('#test-chelaile').click(); null") { _, _ in self.poll() }
-                    return
-                }
-                let expectedCount = self.mode == "error" ? 4 : 8
-                guard count == expectedCount else { fputs("Manual retry did not send a new bounded query\n", stderr); exit(2) }
+            guard !disabled else { fputs("Failure/empty result incorrectly locked manual refresh\n", stderr); exit(2) }
+            if self.firstCount == nil {
+                self.firstCount = count
+                self.firstFinished = state["finished"] as? String
+                self.view.evaluateJavaScript("document.querySelector('#test-chelaile').click(); null") { _, _ in self.poll() }
+                return
             }
+            let expectedCount = self.mode == "empty" ? 9 : 3
+            guard count == expectedCount else { fputs("Source cooldown or bounded backup policy failed: \(count)\n", stderr); exit(2) }
             state["mode"] = self.mode
             state["testScope"] = "offline fault injection; no real bus API requests or ETA fixtures"
             state["passed"] = true

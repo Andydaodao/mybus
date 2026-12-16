@@ -27,13 +27,13 @@
       <button id="test-chelaile" type="button" disabled><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M6.1 7a7 7 0 0 1 11.6-1L20 9M4 15l2.3 3A7 7 0 0 0 17.9 17"/></svg><span id="button-label">正在读取</span></button>
     </div>
     <section id="arrivals" class="arrivals" aria-label="早晚通勤到站信息"></section>
-    <aside id="query-consent" class="preview-note" hidden><strong>连接一次，以后打开就能看</strong><p>同意向 ts-api.tundrey.com 发送这两趟车的线路、站台 ID 和公交站坐标，查询实时到站；不读取你的实时定位。</p><button id="allow-query" type="button">同意并查询到站 <span aria-hidden="true">→</span></button></aside>
-    <div class="source-note"><span class="source-dot" aria-hidden="true"></span><p>来源：车来了候选服务<br><span>源更新时间未知 · 到站预测以实际车况为准</span></p></div>
-    <aside class="preview-note usage-note"><strong>两趟车，固定顺序。</strong><p>先早上，后晚上。打开自动查询，前台每分钟更新。</p></aside>
+    <aside id="query-consent" class="preview-note" hidden><strong>连接一次，以后打开就能看</strong><p>同意向 ts-api.tundrey.com 发送线路、站台 ID 和公交站坐标；主源缺数据时，向 v1.apizero.cn 发送城市、站名和站台序号进行应急查询。不读取你的实时定位。</p><button id="allow-query" type="button">同意并查询到站 <span aria-hidden="true">→</span></button></aside>
+    <div class="source-note"><span class="source-dot" aria-hidden="true"></span><p>主源：车来了公共服务 · 应急：极数本源<br><span>源更新时间未知 · 实际查询来源和时间见卡片</span></p></div>
+    <aside class="preview-note usage-note"><strong>两趟车，固定顺序。</strong><p>正常每分钟查询。主源异常时，备用优先查询当前通勤方向，本机每 24 小时最多早上 3 次、晚上 2 次；服务方另有共享额度限制。</p></aside>
     <details class="settings-panel"><summary>通勤设置</summary><div class="settings-actions"><button id="import-config" type="button">导入通勤设置</button><button id="export-config" type="button" hidden>导出通勤设置</button><input id="config-file" type="file" accept="application/json,.json" hidden><span>设置仅保存在本机浏览器</span></div></details>
     <details class="diagnostics"><summary>查看接口诊断</summary><p>区分连接失败、服务错误、空车辆列表和预测缺失。最近十次记录仅保存在本机。</p><button id="copy-diagnostics" type="button">复制诊断</button><span id="copy-status" role="status"></span><pre id="result">尚未查询</pre></details>
     <footer>MyBus · 少等一会儿，再出发。</footer>
   </main>
-  <script type="module" src="./app.js?v=7"></script>
+  <script type="module" src="./app.js?v=8"></script>
 </body>
 </html>
