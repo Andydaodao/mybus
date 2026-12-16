@@ -1,9 +1,12 @@
-import { STORAGE_KEY, validateConfig, selectStop, normalizeArrivals, activeTripId, etaPresentation } from './commute.mjs';
+import { STORAGE_KEY, validateConfig, selectStop, activeTripId, etaPresentation } from './commute.mjs?v=6';
+import { RefreshSchedule } from './refresh.mjs?v=1';
+import { fetchTripArrivals } from './provider.mjs?v=1';
 
 const base = 'https://ts-api.tundrey.com';
 const $ = selector => document.querySelector(selector);
-const cards = new Map(), results = new Map(), inFlight = new Map(), metadata = new Map();
-let config, busy = false, nextAllowedAt = 0, lastActive = '', storageAvailable = true;
+const cards = new Map(), results = new Map(), lastGood = new Map(), inFlight = new Map(), metadata = new Map();
+const schedule = new RefreshSchedule();
+let config, lastActive = '', storageAvailable = true;
 const clock = value => new Intl.DateTimeFormat('zh-CN', { timeZone: 'Asia/Shanghai', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }).format(new Date(value));
 window.probeResult = null;
 window.probeAutoStarted = false;
@@ -15,7 +18,7 @@ function save() {
 
 function buildCards() {
   $('#arrivals').replaceChildren();
-  cards.clear(); results.clear();
+  cards.clear(); results.clear(); lastGood.clear();
   for (const trip of config.trips) {
     const card = document.createElement('article');
     card.className = 'bus-card'; card.dataset.trip = trip.id;
@@ -57,16 +60,20 @@ function render(trip, result) {
   if (state === 'loading') { caption = '正在查询下一辆车…'; label = '查询中'; }
   else if (state === 'pending') { value = '等待查询'; caption = '首次确认后，打开页面即自动查询'; label = '等待同意'; }
   else if (state === 'error') { value = '查询失败'; caption = result.message; label = '连接异常'; }
-  else if (state === 'no_vehicle') { value = '暂无来车'; caption = '本次实时查询未返回车辆'; label = '已查询'; }
-  else if (state === 'unknown') { value = '时间未知'; caption = '来源暂未提供有效到站时间'; label = '暂无预测'; }
+  else if (state === 'no_vehicle') { value = '暂无车辆数据'; caption = '数据源返回空车辆列表，尚不能确认无车或停运'; label = '来源返回空'; }
+  else if (state === 'unknown') {
+    value = result.reason === 'timestamp_inconsistent' ? '数据时间异常' : '时间未知';
+    caption = result.reason === 'timestamp_inconsistent' ? '返回时间戳与查询时钟不一致，未采用该预测' : result.vehicleCount ? `线路返回 ${result.vehicleCount} 辆车，暂缺本站有效预测` : '来源暂未提供有效到站时间';
+    label = '预测缺失';
+  }
   else if (state === 'stale') { value = '数据过期'; caption = '请刷新后再判断出发时间'; label = '请刷新'; }
-  else { ({ value, unit } = etaPresentation(result.etaSeconds[0])); caption = '下一辆预计到站 · 以实际车况为准'; label = '实时查询'; }
+  else { ({ value, unit } = etaPresentation(result.etaSeconds[0])); caption = result.updating ? '正在更新，暂时显示上次查询结果' : '下一辆预计到站 · 以实际车况为准'; label = result.updating ? '更新中' : '实时查询'; }
   card.querySelector('.data-label').textContent = label;
   const metric = card.querySelector('.eta-value'); metric.textContent = value; metric.classList.toggle('is-text', value.length > 3 && !/^\d+$/.test(value));
   card.querySelector('.eta-unit').textContent = unit;
   card.querySelector('.eta-caption').textContent = caption;
   card.querySelector('.arrival-clock').textContent = state === 'ok' ? '预计 ' + clock(Date.parse(result.fetchedAt) + result.etaSeconds[0] * 1000) + ' 到站' : '';
-  card.querySelector('.next-arrival').textContent = state === 'ok' && result.etaSeconds.length > 1 ? '再下一辆：' + etaLabel(result.etaSeconds[1]) : state === 'pending' ? '尚未查询实时数据' : state === 'loading' ? '正在获取班次信息…' : state === 'stale' ? '班次信息已过期' : '再下一辆时间暂未提供';
+  card.querySelector('.next-arrival').textContent = result.previous && state !== 'ok' && state !== 'loading' ? `上次 ${clock(result.previous.fetchedAt)} 查得 ${etaLabel(result.previous.etaSeconds[0])}（旧数据）` : state === 'ok' && result.etaSeconds.length > 1 ? '再下一辆：' + etaLabel(result.etaSeconds[1]) : state === 'pending' ? '尚未查询实时数据' : state === 'loading' ? '正在获取班次信息…' : state === 'stale' ? '班次信息已过期' : '再下一辆时间暂未提供';
   card.querySelector('.queried-at').textContent = result.fetchedAt ? '查询于 ' + clock(result.fetchedAt) : '';
   const stop = trip.resolved;
   card.querySelector('.service-hours').textContent = stop?.firstTime && stop?.lastTime ? `起点站发车 ${stop.firstTime}–${stop.lastTime} · 非本站首末班` : '';
@@ -74,13 +81,14 @@ function render(trip, result) {
 
 function etaLabel(seconds) { const p = etaPresentation(seconds); return p.unit ? `约 ${p.value} ${p.unit}` : p.value; }
 function friendly(error) {
-  if (error.httpStatus === 429) return '查询较频繁，稍后自动恢复';
+  if (error.httpStatus === 429) return '服务要求稍后重试，请等待限流提示结束';
   if (['TimeoutError', 'AbortError'].includes(error.name)) return '连接超时，稍后重试';
-  if (error instanceof TypeError) return '暂时连不上公交服务，请检查网络';
-  return error.httpStatus ? '公交服务暂时不可用' : '暂时无法确认站台或到站信息';
+  if (error instanceof TypeError) return '手机到公交服务的连接失败，可手动重试';
+  if (error.code === 'identity_mismatch') return '返回的线路或站台不匹配，未采用该结果';
+  return error.httpStatus ? `公交服务返回 HTTP ${error.httpStatus}，可重试` : '公交服务返回的数据无法确认，可重试';
 }
 
-function request(path, params, report, cache = false) {
+function request(path, params, report, cache = false, timeoutMs = 10000) {
   const url = new URL(path, base); url.search = new URLSearchParams(params);
   const key = url.href;
   if (cache && metadata.has(key)) return metadata.get(key);
@@ -90,19 +98,19 @@ function request(path, params, report, cache = false) {
     report.requests.push(row);
     const started = performance.now();
     try {
-      const response = await fetch(url, { credentials: 'omit', signal: AbortSignal.timeout(15000), cache: 'no-store' });
+      const response = await fetch(url, { credentials: 'omit', signal: AbortSignal.timeout(timeoutMs), cache: 'no-store' });
       row.httpStatus = response.status;
       if (!response.ok) {
         const error = new Error('HTTP ' + response.status); error.httpStatus = response.status;
         if (response.status === 429) {
           const retry = response.headers.get('Retry-After');
-          const delay = retry && /^\d+$/.test(retry) ? Number(retry) * 1000 : retry ? Date.parse(retry) - Date.now() : 60000;
-          nextAllowedAt = Math.max(nextAllowedAt, Date.now() + (Number.isFinite(delay) ? Math.max(60000, delay) : 60000));
+          row.retryAfter = retry;
+          schedule.rateLimit(retry);
         }
         throw error;
       }
       const data = await response.json();
-      if (data.error) throw new Error('上游数据错误');
+      if (data.error) { const error = new Error('上游数据错误'); error.code = 'upstream_error'; throw error; }
       row.browserReadSucceeded = true;
       return data;
     } catch (error) { row.error = error.name + ': ' + error.message; throw error; }
@@ -117,35 +125,47 @@ function request(path, params, report, cache = false) {
 async function resolve(trip, report) {
   const age = Date.now() - Date.parse(trip.resolved?.resolvedAt);
   if (trip.resolved && age >= -60000 && age < 86400000) return trip.resolved;
-  const data = await request('/v1/search', { city_id: config.cityId, keyword: trip.lineName }, report, true);
-  const matches = data.lines?.filter(line => !line.isSubway && line.name.replace(/路$/, '') === trip.lineName.replace(/路$/, ''));
-  if (matches?.length !== 1 || !matches[0].directions?.length) throw new Error('线路不唯一');
-  const details = await Promise.all(matches[0].directions.map(async direction => {
-    const detail = await request('/v1/lines/detail', { city_id: config.cityId, line_id: direction.lineId }, report, true);
-    if (detail.line?.lineId !== direction.lineId || detail.line?.direction !== direction.direction || detail.line?.endSn !== direction.endSn) throw new Error('线路身份不匹配');
-    return detail;
-  }));
-  trip.resolved = selectStop(trip, details); save(); return trip.resolved;
+  try {
+    const data = await request('/v1/search', { city_id: config.cityId, keyword: trip.lineName }, report, true);
+    const matches = data.lines?.filter(line => !line.isSubway && line.name.replace(/路$/, '') === trip.lineName.replace(/路$/, ''));
+    if (matches?.length !== 1 || !matches[0].directions?.length) throw new Error('线路不唯一');
+    const details = await Promise.all(matches[0].directions.map(async direction => {
+      const detail = await request('/v1/lines/detail', { city_id: config.cityId, line_id: direction.lineId }, report, true);
+      if (detail.line?.lineId !== direction.lineId || detail.line?.direction !== direction.direction || detail.line?.endSn !== direction.endSn) throw new Error('线路身份不匹配');
+      return detail;
+    }));
+    trip.resolved = selectStop(trip, details); save(); return trip.resolved;
+  } catch (error) {
+    const temporary = ['TypeError', 'TimeoutError', 'AbortError', 'SyntaxError'].includes(error.name) || error.httpStatus >= 500 || error.code === 'upstream_error';
+    if (trip.resolved && age >= 0 && age < 7 * 86400000 && temporary) {
+      (report.mappingWarnings ??= []).push({ tripId: trip.id, reason: '沿用最近一次已核对站台；本次元数据校验失败', resolvedAt: trip.resolved.resolvedAt });
+      return trip.resolved;
+    }
+    throw error;
+  }
 }
 
-async function refresh() {
-  if (!config || busy || Date.now() < nextAllowedAt || !queryAuthorized) return;
-  busy = true; nextAllowedAt = Date.now() + 60000;
+async function refresh({ manual = false } = {}) {
+  if (!config || !queryAuthorized || !schedule.begin({ manual })) return;
   window.probeResult = null; window.probeAutoStarted = true;
   $('#button-label').textContent = '正在查询'; $('#test-chelaile').disabled = true;
   $('#status').textContent = '正在查询你的早晚两趟车…';
-  for (const trip of config.trips) { results.set(trip.id, { state: 'loading' }); render(trip, results.get(trip.id)); }
-  const report = { startedAt: new Date().toISOString(), origin: location.origin, browser: navigator.userAgent, sourceUpdatedAt: null, requests: [], directions: [] };
+  for (const trip of config.trips) {
+    const previous = lastGood.get(trip.id);
+    results.set(trip.id, previous ? { ...previous, updating: true } : { state: 'loading' });
+    render(trip, results.get(trip.id));
+  }
+  const report = { startedAt: new Date().toISOString(), trigger: manual ? 'manual_or_foreground' : 'open_or_automatic', origin: location.origin, browser: navigator.userAgent, sourceUpdatedAt: null, requests: [], directions: [] };
   await Promise.all(config.trips.map(async trip => {
     try {
       const stop = await resolve(trip, report);
-      const data = await request('/v1/lines/realtime', { city_id: config.cityId, line_id: stop.lineId, target_order: String(stop.targetOrder), station_id: stop.stationId, lat: String(stop.lat), lng: String(stop.lng) }, report);
-      const fetchedAt = new Date().toISOString();
-      const normalized = normalizeArrivals(data, stop, Date.parse(fetchedAt));
-      const result = { ...normalized, tripId: trip.id, destination: trip.towardsStop, stopName: trip.stopName, realData: data.realData === true, targetOrder: stop.targetOrder, physicalStopId: stop.physicalStopId, fetchedAt, sourceUpdatedAt: null };
+      const normalized = await fetchTripArrivals(trip, config.cityId, (path, params, timeout) => request(path, params, report, false, timeout));
+      const result = { ...normalized, tripId: trip.id, destination: trip.towardsStop, stopName: trip.stopName, targetOrder: stop.targetOrder, physicalStopId: stop.physicalStopId, sourceUpdatedAt: null };
+      if (result.state === 'ok') lastGood.set(trip.id, result);
+      else result.previous = lastGood.get(trip.id);
       results.set(trip.id, result); report.directions.push(result); render(trip, result);
     } catch (error) {
-      const result = { state: 'error', tripId: trip.id, message: friendly(error) };
+      const result = { state: 'error', tripId: trip.id, message: friendly(error), error: error.name + ': ' + error.message, primaryError: error.primaryError, previous: lastGood.get(trip.id) };
       report.directions.push(result); results.set(trip.id, result); render(trip, result);
     }
   }));
@@ -153,38 +173,43 @@ async function refresh() {
   report.browserCors = report.directions.every(d => d.state !== 'error') ? 'PASS' : 'NOT_CONFIRMED';
   report.realtimeEta = report.directions.some(d => d.state === 'ok') ? 'PASS' : 'NOT_CONFIRMED';
   window.probeResult = report;
-  $('#result').textContent = JSON.stringify(report, null, 2);
+  let history = [];
+  try { const saved = JSON.parse(localStorage.getItem('mybus.diagnostics.v1') ?? '[]'); if (Array.isArray(saved)) history = saved.slice(-9); } catch {}
+  history.push(report);
+  try { localStorage.setItem('mybus.diagnostics.v1', JSON.stringify(history)); } catch {}
+  $('#result').textContent = JSON.stringify({ current: report, recent: history }, null, 2);
   const failed = report.directions.filter(d => d.state === 'error').length;
-  $('#status').textContent = failed ? '部分查询暂未成功，稍后自动重试' : '已更新 · 页面在前台时每分钟查询';
+  const complete = report.directions.every(d => d.state === 'ok');
+  $('#status').textContent = failed ? '查询遇到错误 · 可手动重试' : complete ? '已更新 · 每分钟自动查询，也可手动刷新' : '来源本次缺少到站预测 · 可手动重查';
   if (!storageAvailable) $('#status').textContent += ' · 当前浏览器无法保存设置';
-  busy = false; updateButton();
+  schedule.finish({ usable: complete }); updateButton();
 }
 
 function updateButton() {
-  if (busy || !config || !queryAuthorized) return;
-  const remaining = Math.max(0, Math.ceil((nextAllowedAt - Date.now()) / 1000));
+  if (schedule.busy || !config || !queryAuthorized) return;
+  const remaining = Math.ceil(schedule.waitMs() / 1000);
   $('#test-chelaile').disabled = remaining > 0;
-  $('#button-label').textContent = remaining ? `${remaining} 秒后可刷新` : '刷新到站';
+  $('#button-label').textContent = remaining ? schedule.limitedUntil > Date.now() ? `限流 · ${remaining} 秒后重试` : `${remaining} 秒后可刷新` : '刷新到站';
 }
 
-$('#test-chelaile').addEventListener('click', refresh);
-document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
-window.addEventListener('pageshow', event => { if (event.persisted) refresh(); });
-window.addEventListener('online', refresh);
+$('#test-chelaile').addEventListener('click', () => refresh({ manual: true }));
+document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh({ manual: true }); });
+window.addEventListener('pageshow', event => { if (event.persisted) refresh({ manual: true }); });
+window.addEventListener('online', () => refresh({ manual: true }));
 setInterval(() => {
   updateButton(); orderCards();
   if (config) for (const trip of config.trips) if (results.has(trip.id)) render(trip, results.get(trip.id));
-  if (!document.hidden && config && Date.now() >= nextAllowedAt) refresh();
+  if (!document.hidden && config && queryAuthorized && schedule.canStart()) refresh();
 }, 1000);
 
 $('#import-config').addEventListener('click', () => $('#config-file').click());
 $('#config-file').addEventListener('change', async event => {
-  const file = event.target.files[0]; if (!file || busy) return;
+  const file = event.target.files[0]; if (!file || schedule.busy) return;
   try {
     if (file.size > 65536) throw new Error('设置文件过大');
     config = validateConfig(JSON.parse(await file.text()));
     for (const trip of config.trips) delete trip.resolved;
-    save(); lastActive = ''; nextAllowedAt = 0; activateConfig();
+    save(); lastActive = ''; schedule.autoAfter = 0; schedule.manualAfter = 0; activateConfig();
   } catch { $('#status').textContent = '设置文件无效，请选择导出的通勤设置 JSON'; }
   event.target.value = '';
 });
@@ -192,6 +217,10 @@ $('#export-config').addEventListener('click', () => {
   if (!config) return;
   const url = URL.createObjectURL(new Blob([JSON.stringify(config, null, 2)], { type: 'application/json' }));
   const a = document.createElement('a'); a.href = url; a.download = 'mybus-settings.json'; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+$('#copy-diagnostics')?.addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText($('#result').textContent); $('#copy-status').textContent = '已复制，可发给我排查；记录只保存在本机'; }
+  catch { $('#copy-status').textContent = '无法自动复制，可以长按选择下方诊断内容'; }
 });
 
 let queryAuthorized = false;

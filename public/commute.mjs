@@ -33,13 +33,33 @@ export function selectStop(trip, details, now = Date.now()) {
 }
 
 export function normalizeArrivals(data, resolved, now = Date.now()) {
-  if (data?.line?.lineId !== resolved.lineId || data.line.direction !== resolved.direction || data.line.endSn !== resolved.sourceDestination || data.targetOrder !== resolved.targetOrder || !Array.isArray(data.buses)) throw new Error('返回的线路或站台不匹配');
-  if (data.realData !== true) return { state: 'unknown', etaSeconds: [] };
-  if (!data.buses.length) return { state: 'no_vehicle', etaSeconds: [] };
-  const etaSeconds = data.buses.filter(bus => Number.isInteger(bus?.order) && bus.order >= 1 && bus.order <= resolved.targetOrder)
-    .filter(bus => !Number.isFinite(bus.eta?.arrivalTime) || bus.eta.arrivalTime <= 0 || Math.abs(bus.eta.arrivalTime - now - bus.eta.travelTime * 1000) <= 120000)
-    .map(bus => bus.eta?.travelTime).filter(seconds => Number.isFinite(seconds) && seconds >= 0 && seconds <= 86400).sort((a, b) => a - b);
-  return { state: etaSeconds.length ? 'ok' : 'unknown', etaSeconds };
+  if (data?.line?.lineId !== resolved.lineId || data.line.direction !== resolved.direction || data.line.endSn !== resolved.sourceDestination || data.targetOrder !== resolved.targetOrder || !Array.isArray(data.buses)) throw identityError();
+  if (data.realData !== true) return { state: 'unknown', etaSeconds: [], reason: 'realtime_not_confirmed', vehicleCount: data.buses.length };
+  return readPredictions(data.buses, resolved, now);
+}
+
+function identityError() { const error = new Error('返回的线路或站台不匹配'); error.code = 'identity_mismatch'; return error; }
+
+function readPredictions(buses, resolved, now) {
+  if (!buses.length) return { state: 'no_vehicle', etaSeconds: [], reason: 'empty_vehicle_list', vehicleCount: 0 };
+  const approaching = buses.filter(bus => Number.isInteger(bus?.order) && bus.order >= 1 && bus.order <= resolved.targetOrder);
+  let invalidTimestamps = 0;
+  const etaSeconds = approaching.filter(bus => {
+    const eta = bus.eta;
+    if (!Number.isFinite(eta?.travelTime) || eta.travelTime < 0 || eta.travelTime > 86400) return false;
+    if (Number.isFinite(eta.arrivalTime) && eta.arrivalTime > 0 && Math.abs(eta.arrivalTime - now - eta.travelTime * 1000) > 120000) { invalidTimestamps++; return false; }
+    return true;
+  }).map(bus => bus.eta.travelTime).sort((a, b) => a - b);
+  return { state: etaSeconds.length ? 'ok' : 'unknown', etaSeconds,
+    reason: etaSeconds.length ? null : invalidTimestamps ? 'timestamp_inconsistent' : 'no_target_prediction',
+    vehicleCount: buses.length, approachingVehicleCount: approaching.length, invalidTimestamps };
+}
+
+// The documented nearest-bus endpoint is bound by the verified request line ID
+// and echoes targetOrder; unlike /realtime it does not expose a realData field.
+export function normalizeBusList(data, resolved, now = Date.now()) {
+  if (data?.targetOrder !== resolved.targetOrder || !Array.isArray(data.buses)) throw identityError();
+  return readPredictions(data.buses, resolved, now);
 }
 
 export function activeTripId(now = new Date()) {

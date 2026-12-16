@@ -34,8 +34,8 @@ test('已过站车辆、非法 ETA 和时间戳矛盾均不成为下一辆', () 
   ] };
   assert.deepEqual(normalizeArrivals(data, resolved, now).etaSeconds, [0, 240]);
   assert.throws(() => normalizeArrivals({ ...data, targetOrder: 7 }, resolved, now));
-  assert.deepEqual(normalizeArrivals({ ...data, realData: false }, resolved, now), { state: 'unknown', etaSeconds: [] });
-  assert.deepEqual(normalizeArrivals({ ...data, buses: [] }, resolved, now), { state: 'no_vehicle', etaSeconds: [] });
+  assert.equal(normalizeArrivals({ ...data, realData: false }, resolved, now).reason, 'realtime_not_confirmed');
+  assert.equal(normalizeArrivals({ ...data, buses: [] }, resolved, now).reason, 'empty_vehicle_list');
 });
 
 test('北京时间早晚切换独立于运行机器的时区', () => {
