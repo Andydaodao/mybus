@@ -34,6 +34,11 @@ function buildCards() {
     card.querySelector('.scene-time').textContent = morning ? '早间通勤' : '晚间通勤';
     card.querySelector('.boarding-stop').textContent = trip.stopName;
     card.querySelector('.destination').textContent = '→  往 ' + trip.towardsStop;
+    const tripButton = document.createElement('button');
+    tripButton.type = 'button'; tripButton.className = 'trip-refresh'; tripButton.disabled = true;
+    tripButton.textContent = morning ? '单独刷新出发这趟' : '单独刷新回家这趟';
+    tripButton.addEventListener('click', () => refresh({ manual: true, tripId: trip.id }));
+    card.append(tripButton);
     $('#arrivals').append(card); cards.set(trip.id, card);
   }
   $('#line-title').textContent = '上海 · ' + [...new Set(config.trips.map(t => t.lineName.replace(/路$/, '') + ' 路'))].join(' / ');
@@ -63,7 +68,12 @@ function render(trip, result) {
   let value = '—', unit = '', caption, label;
   if (state === 'loading') { caption = '正在查询下一辆车…'; label = '查询中'; }
   else if (state === 'pending') { value = '等待查询'; caption = '首次确认后，打开页面即自动查询'; label = '等待同意'; }
-  else if (state === 'error') { value = '查询失败'; caption = result.message; label = '服务暂不可用'; }
+  else if (state === 'error') {
+    const deferred = result.backupStatus === 'inactive_trip';
+    value = deferred ? '可单独查询' : '查询失败';
+    caption = deferred ? '主源暂不可用；点击下方按钮可为这趟车使用应急查询' : result.message;
+    label = deferred ? '应急待查询' : '服务暂不可用';
+  }
   else if (state === 'no_vehicle') { value = '暂无车辆数据'; caption = '数据源返回空车辆列表，尚不能确认无车或停运'; label = '来源返回空'; }
   else if (state === 'unknown') {
     value = result.reason === 'timestamp_inconsistent' ? '数据时间异常' : '时间未知';
@@ -80,7 +90,7 @@ function render(trip, result) {
   card.querySelector('.next-arrival').textContent = result.previous && state !== 'ok' && state !== 'loading' ? `上次 ${clock(result.previous.fetchedAt)} 查得 ${etaLabel(result.previous.etaSeconds[0])}（旧数据）` : state === 'ok' && result.etaSeconds.length > 1 ? '再下一辆：' + etaLabel(result.etaSeconds[1]) : state === 'pending' ? '尚未查询实时数据' : state === 'loading' ? '正在获取班次信息…' : state === 'stale' ? '班次信息已过期' : '再下一辆时间暂未提供';
   card.querySelector('.queried-at').textContent = result.fetchedAt ? (result.sourceLabel ? result.sourceLabel + ' · ' : '') + '查询于 ' + clock(result.fetchedAt) + (result.reused ? ' · 保留本次查询时间' : '') : '';
   if (result.backupStatus === 'backup_budget_exhausted') card.querySelector('.eta-caption').textContent += '；本时段应急免费次数已用完';
-  else if (result.backupStatus === 'inactive_trip') card.querySelector('.eta-caption').textContent += '；应急次数优先用于当前通勤方向';
+  else if (result.backupStatus === 'inactive_trip' && state !== 'error') card.querySelector('.eta-caption').textContent += '；可点下方按钮单独使用应急查询';
   else if (result.backupStatus === 'backup_cooldown') card.querySelector('.eta-caption').textContent += '；应急查询间隔至少一分钟';
   else if (result.backupStatus) card.querySelector('.eta-caption').textContent += '；备用源本次也未取得有效结果';
   const stop = trip.resolved;
@@ -179,25 +189,28 @@ async function resolve(trip, report) {
   }
 }
 
-async function refresh({ manual = false } = {}) {
-  if (!config || !queryAuthorized || !schedule.begin({ manual })) return;
+async function refresh({ manual = false, tripId = null } = {}) {
+  if (!config || !queryAuthorized) return;
+  const requestedTrips = tripId ? config.trips.filter(trip => trip.id === tripId) : config.trips;
+  if (!requestedTrips.length || !schedule.begin({ manual })) return;
   window.probeResult = null; window.probeAutoStarted = true;
   $('#button-label').textContent = '正在查询'; $('#test-chelaile').disabled = true;
-  $('#status').textContent = '正在查询你的早晚两趟车…';
-  for (const trip of config.trips) {
+  for (const button of document.querySelectorAll('.trip-refresh')) button.disabled = true;
+  $('#status').textContent = tripId ? '正在单独查询这趟车…' : '正在查询你的早晚两趟车…';
+  for (const trip of requestedTrips) {
     const previous = lastGood.get(trip.id);
     results.set(trip.id, previous ? { ...previous, updating: true } : { state: 'loading' });
     render(trip, results.get(trip.id));
   }
-  const report = { startedAt: new Date().toISOString(), trigger: manual ? 'manual_or_foreground' : 'open_or_automatic', origin: location.origin, browser: navigator.userAgent, sourceUpdatedAt: null, requests: [], directions: [] };
-  await Promise.all(config.trips.map(async trip => {
+  const report = { startedAt: new Date().toISOString(), trigger: tripId ? 'manual_trip' : manual ? 'manual_or_foreground' : 'open_or_automatic', requestedTripId: tripId, origin: location.origin, browser: navigator.userAgent, sourceUpdatedAt: null, requests: [], directions: [] };
+  await Promise.all(requestedTrips.map(async trip => {
     try {
       const normalized = await providers.query(trip, {
         primary: async () => {
           await resolve(trip, report);
           return fetchTripArrivals(trip, config.cityId, (path, params, timeout) => request(path, params, report, false, timeout));
         },
-        backup: () => requestBackup(trip, report), active: trip.id === activeTripId()
+        backup: () => requestBackup(trip, report), active: trip.id === activeTripId() || trip.id === tripId
       });
       const stop = trip.resolved;
       const result = { ...normalized, tripId: trip.id, destination: trip.towardsStop, stopName: trip.stopName, targetOrder: stop.targetOrder, physicalStopId: stop.physicalStopId, sourceUpdatedAt: null };
@@ -231,6 +244,7 @@ function updateButton() {
   if (schedule.busy || !config || !queryAuthorized) return;
   const remaining = Math.ceil(schedule.waitMs() / 1000);
   $('#test-chelaile').disabled = remaining > 0;
+  for (const button of document.querySelectorAll('.trip-refresh')) button.disabled = remaining > 0;
   $('#button-label').textContent = remaining ? schedule.limitedUntil > Date.now() ? `限流 · ${remaining} 秒后重试` : `${remaining} 秒后可刷新` : '刷新到站';
 }
 

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#176449">
   <title>MyBus · 我的公交站牌</title>
-  <link rel="stylesheet" href="./style.css?v=4">
+  <link rel="stylesheet" href="./style.css?v=5">
 </head>
 <body>
   <main>
@@ -29,11 +29,11 @@
     <section id="arrivals" class="arrivals" aria-label="早晚通勤到站信息"></section>
     <aside id="query-consent" class="preview-note" hidden><strong>连接一次，以后打开就能看</strong><p>同意向 ts-api.tundrey.com 发送线路、站台 ID 和公交站坐标；主源缺数据时，向 v1.apizero.cn 发送城市、站名和站台序号进行应急查询。不读取你的实时定位。</p><button id="allow-query" type="button">同意并查询到站 <span aria-hidden="true">→</span></button></aside>
     <div class="source-note"><span class="source-dot" aria-hidden="true"></span><p>主源：车来了公共服务 · 应急：极数本源<br><span>源更新时间未知 · 实际查询来源和时间见卡片</span></p></div>
-    <aside class="preview-note usage-note"><strong>两趟车，固定顺序。</strong><p>正常每分钟查询。主源异常时，备用优先查询当前通勤方向，本机每 24 小时最多早上 3 次、晚上 2 次；服务方另有共享额度限制。</p></aside>
+    <aside class="preview-note usage-note"><strong>两趟车，固定顺序。</strong><p>正常每分钟查询。应急源自动优先查当前通勤方向，另一趟可点卡片下方单独查询；本机每 24 小时出发最多 3 次、回家最多 2 次，手动查询也计入，服务方另有共享额度限制。</p></aside>
     <details class="settings-panel"><summary>通勤设置</summary><div class="settings-actions"><button id="import-config" type="button">导入通勤设置</button><button id="export-config" type="button" hidden>导出通勤设置</button><input id="config-file" type="file" accept="application/json,.json" hidden><span>设置仅保存在本机浏览器</span></div></details>
     <details class="diagnostics"><summary>查看接口诊断</summary><p>区分连接失败、服务错误、空车辆列表和预测缺失。最近十次记录仅保存在本机。</p><button id="copy-diagnostics" type="button">复制诊断</button><span id="copy-status" role="status"></span><pre id="result">尚未查询</pre></details>
     <footer>MyBus · 少等一会儿，再出发。</footer>
   </main>
-  <script type="module" src="./app.js?v=9"></script>
+  <script type="module" src="./app.js?v=10"></script>
 </body>
 </html>
