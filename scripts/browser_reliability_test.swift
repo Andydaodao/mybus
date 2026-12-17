@@ -38,7 +38,7 @@ final class ReliabilityTest: NSObject, WKNavigationDelegate {
             return Promise.resolve(new Response(JSON.stringify({code:0,data:{city:'上海',station:trip.stopName,station_id:r.physicalStopId,coord_type:'WGS-84',lat:r.lat,lng:r.lng,direction:1,updated_at:updated,lines:[{line:trip.lineName,terminal:r.sourceDestination,buses:[]}]}}),{headers:{'Content-Type':'application/json'}}));
           }
           if (testMode === 'limited') return Promise.resolve(new Response('{}', {status:429,headers:{'Content-Type':'application/json','Retry-After':'120'}}));
-          if (testMode === 'error') return Promise.reject(new TypeError('Offline injected connection failure'));
+          if (testMode === 'error' || testMode === 'single') return Promise.reject(new TypeError('Offline injected connection failure'));
           const trip = testConfig.trips.find(t => String(t.resolved.targetOrder) === url.searchParams.get('target_order'));
           if (!trip) return Promise.reject(new Error('Unexpected test query'));
           const r = trip.resolved;
@@ -67,6 +67,9 @@ final class ReliabilityTest: NSObject, WKNavigationDelegate {
           finished:window.probeResult?.finishedAt,
           disabled:document.querySelector('#test-chelaile').disabled,
           label:document.querySelector('#button-label').textContent,
+          deferredLabel:document.querySelector('.bus-card:not(.is-active) .eta-value')?.textContent,
+          singleTripOnly:window.probeResult?.requestedTripId===window.__singleTarget && window.probeResult?.directions.length===1,
+          untouchedSame:!window.__singleBefore || window.__singleBefore===JSON.stringify({value:document.querySelector('.bus-card.is-active .eta-value').textContent,queried:document.querySelector('.bus-card.is-active .queried-at').textContent}),
           states:window.probeResult?.directions.map(d=>d.state),
           currentRequests:window.probeResult?.requests.length})
         """
@@ -84,11 +87,21 @@ final class ReliabilityTest: NSObject, WKNavigationDelegate {
             if self.firstCount == nil {
                 self.firstCount = count
                 self.firstFinished = state["finished"] as? String
-                self.view.evaluateJavaScript("document.querySelector('#test-chelaile').click(); null") { _, _ in self.poll() }
+                if self.mode == "single" {
+                    guard state["deferredLabel"] as? String == "可单独查询" else { fputs("Inactive trip was shown as a generic query failure\n", stderr); exit(2) }
+                    self.view.evaluateJavaScript("window.__singleBefore=JSON.stringify({value:document.querySelector('.bus-card.is-active .eta-value').textContent,queried:document.querySelector('.bus-card.is-active .queried-at').textContent});window.__singleTarget=document.querySelector('.bus-card:not(.is-active)').dataset.trip;document.querySelector('.bus-card:not(.is-active) .trip-refresh').click();null") { _, _ in self.poll() }
+                } else {
+                    self.view.evaluateJavaScript("document.querySelector('#test-chelaile').click(); null") { _, _ in self.poll() }
+                }
                 return
             }
-            let expectedCount = self.mode == "empty" ? 9 : 3
+            let expectedCount = self.mode == "single" ? 4 : self.mode == "empty" ? 9 : 3
             guard count == expectedCount else { fputs("Source cooldown or bounded backup policy failed: \(count)\n", stderr); exit(2) }
+            if self.mode == "single" {
+                guard state["singleTripOnly"] as? Bool == true, state["untouchedSame"] as? Bool == true, state["currentRequests"] as? Int == 1 else {
+                    fputs("Single-trip query changed the other card or queried extra trips\n", stderr); exit(2)
+                }
+            }
             state["mode"] = self.mode
             state["testScope"] = "offline fault injection; no real bus API requests or ETA fixtures"
             state["passed"] = true
@@ -102,7 +115,7 @@ final class ReliabilityTest: NSObject, WKNavigationDelegate {
 }
 
 let args = CommandLine.arguments
-guard args.count == 3, ["error", "empty", "limited"].contains(args[1]) else { exit(2) }
+guard args.count == 3, ["error", "empty", "limited", "single"].contains(args[1]) else { exit(2) }
 let config = try String(contentsOfFile: "public/config.default.json", encoding: .utf8)
 let application = NSApplication.shared
 application.setActivationPolicy(.prohibited)
